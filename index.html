@@ -94,8 +94,8 @@
   .has-dropdown > a::after { content: ' ▾'; font-size: 10px; }
 
   /* 햄버거 */
-  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
-  .nav-toggle span { display: block; width: 22px; height: 2px; background: #fff; margin: 4px 0; border-radius: 2px; transition: 0.3s; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; }
 
   /* 헤더 히어로 */
   .hero {
@@ -202,11 +202,13 @@
 
   /* 모바일 */
   @media (max-width: 640px) {
-    .nav-menu { display: none; flex-direction: column; position: absolute; top: 54px; left: 0; right: 0; background: var(--navy-deep); border-bottom: 1px solid rgba(200,168,107,0.2); padding: 8px 0; gap: 0; }
+    .nav-menu { display: none; flex-direction: column; position: absolute; top: 54px; left: 0; right: 0; background: var(--navy-deep); padding: 8px 0; gap: 0; }
     .nav-menu.open { display: flex; }
     .nav-menu a { padding: 12px 20px; border-radius: 0; }
     .dropdown-menu { position: static; box-shadow: none; border: none; border-left: 2px solid var(--gold); margin-left: 20px; border-radius: 0; display: block; }
-    .nav-toggle { display: block; }
+    .nav-menu li:hover .dropdown-menu { display: none; }
+    .nav-menu li.open .dropdown-menu { display: block; }
+    .hamburger { display: flex; }
     .has-dropdown > a::after { content: ''; }
     .hero h1 { font-size: 24px; }
     .shortcut-grid { grid-template-columns: 1fr 1fr; }
@@ -219,7 +221,7 @@
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">서대문<span>교회</span></a>
     <ul class="nav-menu" id="navMenu">
-      <li><a href="about.html" class="active">교회소개</a></li>
+      <li><a href="about.html">교회소개</a></li>
       <li><a href="worship.html">예배안내</a></li>
       <li class="has-dropdown">
         <a href="sunday.html">설교영상</a>
