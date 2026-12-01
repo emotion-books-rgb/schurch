@@ -44,29 +44,65 @@
 
   .content { max-width: 800px; margin: 0 auto; padding: 60px 20px 80px; }
 
+  /* 그룹 타이틀 */
+  .group-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    color: var(--navy);
+    border-left: 4px solid var(--gold);
+    padding-left: 14px;
+    margin: 0 0 20px;
+  }
+  .dept-group { margin-bottom: 48px; }
+
+  /* 카드 그리드 */
   .dept-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 20px;
   }
   .dept-card {
     background: #fff;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 2px 10px rgba(0,0,0,0.05);
     transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
   }
-  .dept-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+  .dept-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
   .dept-card-top {
-    background: var(--navy);
-    padding: 24px 20px 20px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    padding: 28px 20px 22px;
     text-align: center;
+    position: relative;
   }
-  .dept-icon { font-size: 36px; margin-bottom: 10px; }
-  .dept-name { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; color: #fff; }
-  .dept-card-body { padding: 18px 20px; }
-  .dept-desc { font-size: 13px; color: #3a4a6a; line-height: 1.7; }
+  .dept-card-top::after {
+    content: '';
+    display: block;
+    height: 3px;
+    background: var(--gold);
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+  }
+  .dept-icon { font-size: 38px; margin-bottom: 10px; display: block; }
+  .dept-name { font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 700; color: #fff; }
+  .dept-card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+  .dept-desc { font-size: 13px; color: #3a4a6a; line-height: 1.8; flex: 1; }
+  .dept-meta { display: flex; flex-direction: column; gap: 6px; }
+  .dept-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-sub);
+    background: var(--cream);
+    border-radius: 4px;
+    padding: 6px 10px;
+  }
+  .dept-meta-item .meta-icon { font-size: 13px; flex-shrink: 0; }
+  .dept-meta-item strong { color: var(--navy); font-weight: 600; }
 
   footer { background: var(--navy-deep); color: rgba(255,255,255,0.5); text-align: center; padding: 28px 16px; font-size: 12px; border-top: 2px solid var(--gold); }
   footer strong { color: rgba(255,255,255,0.8); }
@@ -103,80 +139,122 @@
 </div>
 
 <div class="content">
-  <div class="dept-grid">
-    <div class="dept-card">
-      <div class="dept-card-top">
-        <div class="dept-icon">🧒</div>
-        <div class="dept-name">유아부</div>
+
+  <!-- 교육부서 -->
+  <div class="dept-group">
+    <h2 class="group-title">교육부서</h2>
+    <div class="dept-grid">
+      <div class="dept-card">
+        <div class="dept-card-top">
+          <span class="dept-icon">🧒</span>
+          <div class="dept-name">유아부</div>
+        </div>
+        <div class="dept-card-body">
+          <p class="dept-desc">어린 아이들이 하나님을 처음 만나는 소중한 시간입니다. 말씀과 사랑으로 신앙의 첫 발걸음을 함께합니다.</p>
+          <div class="dept-meta">
+            <div class="dept-meta-item"><span class="meta-icon">👦</span><span><strong>대상</strong> 유치원생</span></div>
+            <div class="dept-meta-item"><span class="meta-icon">🕐</span><span><strong>모임</strong> 주일 주일학교 시간</span></div>
+          </div>
+        </div>
       </div>
-      <div class="dept-card-body">
-        <p class="dept-desc">3~7세 유아들이 하나님을 처음 만나는 소중한 시간을 함께합니다.</p>
+      <div class="dept-card">
+        <div class="dept-card-top">
+          <span class="dept-icon">📚</span>
+          <div class="dept-name">초등부</div>
+        </div>
+        <div class="dept-card-body">
+          <p class="dept-desc">초등학생들이 말씀 안에서 자라며 신앙의 기초를 세웁니다. 예배와 성경공부를 통해 하나님을 알아갑니다.</p>
+          <div class="dept-meta">
+            <div class="dept-meta-item"><span class="meta-icon">👦</span><span><strong>대상</strong> 초등학생</span></div>
+            <div class="dept-meta-item"><span class="meta-icon">🕐</span><span><strong>모임</strong> 주일 주일학교 시간</span></div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="dept-card">
-      <div class="dept-card-top">
-        <div class="dept-icon">📚</div>
-        <div class="dept-name">초등부</div>
+      <div class="dept-card">
+        <div class="dept-card-top">
+          <span class="dept-icon">🎒</span>
+          <div class="dept-name">중등부</div>
+        </div>
+        <div class="dept-card-body">
+          <p class="dept-desc">중학생들이 신앙 안에서 정체성을 세우고 함께 성장합니다. 말씀을 통해 삶의 방향을 세워갑니다.</p>
+          <div class="dept-meta">
+            <div class="dept-meta-item"><span class="meta-icon">👦</span><span><strong>대상</strong> 중학생</span></div>
+            <div class="dept-meta-item"><span class="meta-icon">🕐</span><span><strong>모임</strong> 주일 주일학교 시간</span></div>
+          </div>
+        </div>
       </div>
-      <div class="dept-card-body">
-        <p class="dept-desc">초등학생들이 말씀 안에서 자라며 신앙의 기초를 세워갑니다.</p>
+      <div class="dept-card">
+        <div class="dept-card-top">
+          <span class="dept-icon">🎓</span>
+          <div class="dept-name">고등부</div>
+        </div>
+        <div class="dept-card-body">
+          <p class="dept-desc">고등학생들이 말씀과 기도로 하나님과 깊은 관계를 형성합니다. 삶의 중요한 시기를 신앙으로 세워갑니다.</p>
+          <div class="dept-meta">
+            <div class="dept-meta-item"><span class="meta-icon">👦</span><span><strong>대상</strong> 고등학생</span></div>
+            <div class="dept-meta-item"><span class="meta-icon">🕐</span><span><strong>모임</strong> 주일 주일학교 시간</span></div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="dept-card">
-      <div class="dept-card-top">
-        <div class="dept-icon">🎒</div>
-        <div class="dept-name">중등부</div>
-      </div>
-      <div class="dept-card-body">
-        <p class="dept-desc">중학생들이 신앙 안에서 정체성을 세우고 함께 성장합니다.</p>
-      </div>
-    </div>
-    <div class="dept-card">
-      <div class="dept-card-top">
-        <div class="dept-icon">🎓</div>
-        <div class="dept-name">고등부</div>
-      </div>
-      <div class="dept-card-body">
-        <p class="dept-desc">고등학생들이 말씀과 기도로 하나님과의 깊은 관계를 형성합니다.</p>
-      </div>
-    </div>
-    <div class="dept-card">
-      <div class="dept-card-top">
-        <div class="dept-icon">✨</div>
-        <div class="dept-name">청년부</div>
-      </div>
-      <div class="dept-card-body">
-        <p class="dept-desc">새벽이슬같은 젊은 청년들의 모임. 토요일 오후 5시, 청년부실.</p>
-      </div>
-    </div>
-    <div class="dept-card">
-      <div class="dept-card-top">
-        <div class="dept-icon">🙌</div>
-        <div class="dept-name">찬양팀</div>
-      </div>
-      <div class="dept-card-body">
-        <p class="dept-desc">예배를 아름답게 드리기 위해 찬양으로 섬기는 팀입니다.</p>
-      </div>
-    </div>
-    <div class="dept-card">
-      <div class="dept-card-top">
-        <div class="dept-icon">🎙</div>
-        <div class="dept-name">방송팀</div>
-      </div>
-      <div class="dept-card-body">
-        <p class="dept-desc">예배 영상과 음향을 담당하며 온라인 예배를 지원합니다.</p>
-      </div>
-    </div>
-    <div class="dept-card">
-      <div class="dept-card-top">
-        <div class="dept-icon">🤝</div>
-        <div class="dept-name">봉사팀</div>
-      </div>
-      <div class="dept-card-body">
-        <p class="dept-desc">교회와 지역사회를 섬기며 그리스도의 사랑을 나눕니다.</p>
+      <div class="dept-card">
+        <div class="dept-card-top">
+          <span class="dept-icon">✨</span>
+          <div class="dept-name">청년부</div>
+        </div>
+        <div class="dept-card-body">
+          <p class="dept-desc">새벽이슬같은 젊은이들의 공동체입니다. 말씀과 교제로 하나님 나라의 일꾼으로 함께 세워져 갑니다.</p>
+          <div class="dept-meta">
+            <div class="dept-meta-item"><span class="meta-icon">👦</span><span><strong>대상</strong> 대학·청년</span></div>
+            <div class="dept-meta-item"><span class="meta-icon">🕐</span><span><strong>모임</strong> 토요일 17:00 청년부실</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- 사역팀 -->
+  <div class="dept-group">
+    <h2 class="group-title">사역팀</h2>
+    <div class="dept-grid">
+      <div class="dept-card">
+        <div class="dept-card-top">
+          <span class="dept-icon">🙌</span>
+          <div class="dept-name">찬양팀</div>
+        </div>
+        <div class="dept-card-body">
+          <p class="dept-desc">예배를 아름답게 드리기 위해 찬양으로 섬기는 팀입니다. 음악을 통해 하나님께 영광을 돌리며 성도들의 예배를 인도합니다.</p>
+          <div class="dept-meta">
+            <div class="dept-meta-item"><span class="meta-icon">🎵</span><span><strong>역할</strong> 주일예배 찬양 인도</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-card-top">
+          <span class="dept-icon">🎙</span>
+          <div class="dept-name">방송팀</div>
+        </div>
+        <div class="dept-card-body">
+          <p class="dept-desc">예배 영상과 음향을 담당합니다. 현장 예배와 온라인 예배 모두 최선을 다해 섬기며 말씀이 멀리 전해지도록 돕습니다.</p>
+          <div class="dept-meta">
+            <div class="dept-meta-item"><span class="meta-icon">📡</span><span><strong>역할</strong> 영상·음향·온라인 송출</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-card-top">
+          <span class="dept-icon">🤝</span>
+          <div class="dept-name">봉사팀</div>
+        </div>
+        <div class="dept-card-body">
+          <p class="dept-desc">교회 안팎을 섬기며 그리스도의 사랑을 나눕니다. 주일 예배 준비, 식사 봉사, 환경 관리 등 교회 전반을 돌봅니다.</p>
+          <div class="dept-meta">
+            <div class="dept-meta-item"><span class="meta-icon">❤️</span><span><strong>역할</strong> 예배 준비·식사·환경 관리</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <footer>
