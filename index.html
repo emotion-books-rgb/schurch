@@ -77,19 +77,8 @@
   .nav-menu a.external::after { content: ' ↗'; font-size: 10px; opacity: 0.6; }
 
   /* 드롭다운 */
-  .dropdown-menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    background: var(--navy-deep);
-    border: 1px solid rgba(200,168,107,0.2);
-    border-radius: 6px;
-    min-width: 130px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    z-index: 200;
-  }
-  .dropdown-menu a { padding: 10px 14px; font-size: 11px; }
+  .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: var(--navy-mid); border-top: 2px solid var(--gold); min-width: 130px; border-radius: 0 0 6px 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .dropdown-menu a { font-size: 12px; padding: 9px 14px; }
   .nav-menu li:hover .dropdown-menu { display: block; }
   .has-dropdown > a::after { content: ' ▾'; font-size: 10px; }
 
