@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>서대문교회</title>
+<meta name="description" content="서대문교회 — 말씀과 기도로 세워지는 공동체">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://schurch.kr">
+<meta property="og:title" content="서대문교회">
+<meta property="og:description" content="말씀과 기도로 세워지는 공동체">
+<meta property="og:locale" content="ko_KR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A2744;
+    --navy-deep: #0F1A30;
+    --navy-mid: #243459;
+    --gold: #C8A86B;
+    --gold-light: #E2C98A;
+    --cream: #F5F0E8;
+    --text-main: #1A2744;
+    --text-sub: #5a6a8a;
+    --border: #E2DDD5;
+    --white: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--cream); color: var(--text-main); }
+
+  /* 네비게이션 */
+  nav {
+    background: var(--navy-deep);
+    border-bottom: 2px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 54px;
+  }
+  .nav-logo {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 1px;
+  }
+  .nav-logo span { color: var(--gold-light); }
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    list-style: none;
+  }
+  .nav-menu li { position: relative; }
+  .nav-menu a {
+    display: block;
+    padding: 8px 11px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+  .nav-menu a:hover { color: var(--gold); background: rgba(255,255,255,0.06); }
+  .nav-menu a.external::after { content: ' ↗'; font-size: 10px; opacity: 0.6; }
+
+  /* 드롭다운 */
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--navy-deep);
+    border: 1px solid rgba(200,168,107,0.2);
+    border-radius: 6px;
+    min-width: 130px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    z-index: 200;
+  }
+  .dropdown-menu a { padding: 10px 14px; font-size: 13px; }
+  .nav-menu li:hover .dropdown-menu { display: block; }
+  .has-dropdown > a::after { content: ' ▾'; font-size: 10px; }
+
+  /* 햄버거 */
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .nav-toggle span { display: block; width: 22px; height: 2px; background: #fff; margin: 4px 0; border-radius: 2px; transition: 0.3s; }
+
+  /* 헤더 히어로 */
+  .hero {
+    background: var(--navy);
+    padding: 48px 20px 40px;
+    text-align: center;
+    border-bottom: 1px solid rgba(200,168,107,0.2);
+  }
+  .hero-label { font-size: 11px; letter-spacing: 3px; color: var(--gold); font-weight: 500; margin-bottom: 12px; }
+  .hero h1 { font-family: 'Noto Serif KR', serif; font-size: 32px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .hero h1 span { color: var(--gold-light); }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,0.5); font-weight: 300; margin-bottom: 20px; }
+  .hero-info { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+  .hero-info-item { font-size: 12px; color: rgba(255,255,255,0.45); }
+  .hero-info-item strong { color: rgba(255,255,255,0.75); display: block; font-size: 13px; margin-bottom: 2px; }
+
+  /* 메인 콘텐츠 */
+  .main { max-width: 760px; margin: 0 auto; padding: 32px 16px 60px; }
+
+  /* 주보 섹션 */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .section-title::before { content: ''; display: inline-block; width: 3px; height: 18px; background: var(--gold); border-radius: 2px; margin-right: 10px; vertical-align: middle; }
+
+  /* 주보 카드 */
+  .bulletin-list { display: flex; flex-direction: column; gap: 12px; }
+  .bulletin-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+  .bulletin-card:hover { box-shadow: 0 4px 16px rgba(26,39,68,0.10); }
+  .bulletin-card.open { border-color: var(--gold); }
+  .bulletin-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .bulletin-date { font-size: 11px; color: var(--gold); font-weight: 500; letter-spacing: 0.5px; }
+  .bulletin-title { font-family: 'Noto Serif KR', serif; font-size: 15px; font-weight: 600; color: var(--navy); flex: 1; }
+  .bulletin-arrow { font-size: 12px; color: var(--text-sub); transition: transform 0.2s; }
+  .bulletin-card.open .bulletin-arrow { transform: rotate(180deg); }
+  .bulletin-content {
+    display: none;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text-main);
+    line-height: 1.9;
+    white-space: pre-wrap;
+  }
+  .bulletin-card.open .bulletin-content { display: block; }
+
+  .status { text-align: center; padding: 40px 20px; color: var(--text-sub); font-size: 14px; }
+  .spinner { width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* 바로가기 */
+  .shortcut-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
+  .shortcut-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 18px;
+    text-decoration: none;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .shortcut-card:hover { box-shadow: 0 4px 16px rgba(26,39,68,0.10); transform: translateY(-2px); }
+  .shortcut-icon { font-size: 28px; }
+  .shortcut-title { font-family: 'Noto Serif KR', serif; font-size: 14px; font-weight: 700; color: var(--navy); }
+  .shortcut-desc { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
+
+  /* 푸터 */
+  footer {
+    background: var(--navy-deep);
+    border-top: 1px solid rgba(200,168,107,0.2);
+    padding: 28px 20px;
+    text-align: center;
+  }
+  .footer-logo { font-family: 'Noto Serif KR', serif; font-size: 16px; color: #fff; margin-bottom: 10px; }
+  .footer-logo span { color: var(--gold); }
+  .footer-info { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 2; }
+  .footer-info strong { color: rgba(255,255,255,0.6); }
+
+  /* 모바일 */
+  @media (max-width: 640px) {
+    .nav-menu { display: none; flex-direction: column; position: absolute; top: 54px; left: 0; right: 0; background: var(--navy-deep); border-bottom: 1px solid rgba(200,168,107,0.2); padding: 8px 0; gap: 0; }
+    .nav-menu.open { display: flex; }
+    .nav-menu a { padding: 12px 20px; border-radius: 0; }
+    .dropdown-menu { position: static; box-shadow: none; border: none; border-left: 2px solid var(--gold); margin-left: 20px; border-radius: 0; display: block; }
+    .nav-toggle { display: block; }
+    .has-dropdown > a::after { content: ''; }
+    .hero h1 { font-size: 24px; }
+    .shortcut-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="/">서대문<span>교회</span></a>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="메뉴">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="/about.html">교회소개</a></li>
+      <li><a href="/worship.html">예배안내</a></li>
+      <li class="has-dropdown">
+        <a href="#">설교영상</a>
+        <div class="dropdown-menu">
+          <a href="/sermon-sunday.html">주일설교</a>
+          <a href="/sermon-wednesday.html">수요모임</a>
+        </div>
+      </li>
+      <li><a href="/location.html">교회위치</a></li>
+      <li><a href="/ministry.html">부서</a></li>
+      <li><a href="https://febc.schurch.kr" target="_blank" class="external">극동방송</a></li>
+      <li><a href="https://book.schurch.kr" target="_blank" class="external">도서관</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">⛪ SEODAEMUN CHURCH</div>
+  <h1>서대문<span>교회</span></h1>
+  <div class="hero-sub">말씀과 기도로 세워지는 공동체</div>
+  <div class="hero-info">
+    <div class="hero-info-item"><strong>주일예배</strong>오전 11시</div>
+    <div class="hero-info-item"><strong>수요예배</strong>오후 7시 30분</div>
+    <div class="hero-info-item"><strong>금요기도회</strong>오후 7시 30분</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- 주보 -->
+  <div class="section-header">
+    <div class="section-title">주보</div>
+  </div>
+  <div class="bulletin-list" id="bulletinList">
+    <div class="status"><div class="spinner"></div>주보를 불러오는 중…</div>
+  </div>
+
+  <!-- 바로가기 -->
+  <div class="section-header" style="margin-top:40px;">
+    <div class="section-title">바로가기</div>
+  </div>
+  <div class="shortcut-grid">
+    <a class="shortcut-card" href="https://febc.schurch.kr" target="_blank">
+      <div class="shortcut-icon">📻</div>
+      <div>
+        <div class="shortcut-title">극동방송 설교</div>
+        <div class="shortcut-desc">빛을 따라서 — 최종태 목사</div>
+      </div>
+    </a>
+    <a class="shortcut-card" href="https://book.schurch.kr" target="_blank">
+      <div class="shortcut-icon">📚</div>
+      <div>
+        <div class="shortcut-title">와우서재</div>
+        <div class="shortcut-desc">서대문교회 도서관</div>
+      </div>
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-logo">서대문<span>교회</span></div>
+  <div class="footer-info">
+    <strong>서울특별시 서대문구</strong><br>
+    schurch.kr
+  </div>
+</footer>
+
+<script>
+const SHEET_ID = '1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0';
+const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=Sheet1`;
+
+async function loadBulletin() {
+  try {
+    const res = await fetch(SHEET_URL);
+    const text = await res.text();
+    const json = JSON.parse(text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\)/)[1]);
+    const rows = json.table.rows;
+
+    if (!rows || rows.length === 0) {
+      document.getElementById('bulletinList').innerHTML = '<div class="status">등록된 주보가 없습니다.</div>';
+      return;
+    }
+
+    const html = rows.map((row, i) => {
+      const date = row.c[0]?.v || '';
+      const title = row.c[1]?.v || '';
+      const content = row.c[2]?.v || '';
+      return `
+        <div class="bulletin-card" onclick="toggleCard(this)">
+          <div class="bulletin-top">
+            <div>
+              <div class="bulletin-date">${date}</div>
+              <div class="bulletin-title">${title}</div>
+            </div>
+            <div class="bulletin-arrow">▼</div>
+          </div>
+          <div class="bulletin-content">${content}</div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('bulletinList').innerHTML = html;
+  } catch(e) {
+    document.getElementById('bulletinList').innerHTML = '<div class="status">주보를 불러오지 못했습니다.</div>';
+  }
+}
+
+function toggleCard(card) {
+  card.classList.toggle('open');
+}
+
+function toggleNav() {
+  document.getElementById('navMenu').classList.toggle('open');
+}
+
+loadBulletin();
+</script>
+</body>
+</html>
