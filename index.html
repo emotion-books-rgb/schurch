@@ -161,6 +161,12 @@
   .spinner { width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
+  /* 암송구절 */
+  .memory-verse { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+  .memory-verse:last-child { border-bottom: none; padding-bottom: 0; }
+  .memory-ref { font-size: 13px; font-weight: 600; color: var(--gold); white-space: nowrap; min-width: 70px; padding-top: 1px; }
+  .memory-text { font-size: 14px; color: var(--navy); line-height: 1.8; }
+
   /* 바로가기 */
   .shortcut-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
   .shortcut-card {
@@ -252,24 +258,38 @@
     <div class="status"><div class="spinner"></div>주보를 불러오는 중…</div>
   </div>
 
+  <!-- 암송 -->
+  <div class="section-header" style="margin-top:40px;">
+    <div class="section-title">암송</div>
+  </div>
+  <div class="bulletin-list" id="memoryList">
+    <div class="status"><div class="spinner"></div>암송구절을 불러오는 중…</div>
+  </div>
+
   <!-- 바로가기 -->
   <div class="section-header" style="margin-top:40px;">
     <div class="section-title">바로가기</div>
   </div>
-  <div class="shortcut-grid">
-    <a class="shortcut-card" href="https://febc.schurch.kr" target="_blank">
-      <div class="shortcut-icon">📻</div>
-      <div>
-        <div class="shortcut-title">극동방송 설교</div>
-        <div class="shortcut-desc">빛을 따라서 — 최종태 목사</div>
+  <div class="bulletin-list">
+    <a class="bulletin-card" href="https://febc.schurch.kr" target="_blank" style="text-decoration:none; display:block;">
+      <div class="bulletin-top">
+        <div>
+          <div class="bulletin-date">📻 극동방송</div>
+          <div class="bulletin-title">극동방송 설교</div>
+        </div>
+        <div class="bulletin-arrow">→</div>
       </div>
+      <div style="display:block; margin-top:8px; font-size:13px; color:var(--text-sub);">빛을 따라서 — 최종태 목사</div>
     </a>
-    <a class="shortcut-card" href="https://book.schurch.kr" target="_blank">
-      <div class="shortcut-icon">📚</div>
-      <div>
-        <div class="shortcut-title">와우서재</div>
-        <div class="shortcut-desc">서대문교회 도서관</div>
+    <a class="bulletin-card" href="https://book.schurch.kr" target="_blank" style="text-decoration:none; display:block;">
+      <div class="bulletin-top">
+        <div>
+          <div class="bulletin-date">📚 도서관</div>
+          <div class="bulletin-title">와우서재</div>
+        </div>
+        <div class="bulletin-arrow">→</div>
       </div>
+      <div style="display:block; margin-top:8px; font-size:13px; color:var(--text-sub);">서대문교회 도서관</div>
     </a>
   </div>
 
@@ -286,6 +306,7 @@
 <script>
 const SHEET_ID = '1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0';
 const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1`;
+const MEMORY_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=암송`;
 
 async function loadBulletin() {
   try {
@@ -327,11 +348,50 @@ function toggleCard(card) {
   card.classList.toggle('open');
 }
 
+async function loadMemory() {
+  try {
+    const res = await fetch(MEMORY_URL);
+    const text = await res.text();
+    const json = JSON.parse(text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\)/)[1]);
+    const rows = json.table.rows;
+
+    if (!rows || rows.length === 0) {
+      document.getElementById('memoryList').innerHTML = '<div class="status">등록된 암송구절이 없습니다.</div>';
+      return;
+    }
+
+    // 가장 최근 주차 (첫 행) 의 구절들만 표시
+    const latestWeek = rows[0].c[0]?.v || '';
+    const weekRows = rows.filter(r => (r.c[0]?.v || '') === latestWeek);
+
+    const versesHtml = weekRows.map(row => {
+      const ref = row.c[1]?.v || '';
+      const verse = row.c[2]?.v || '';
+      return `<div class="memory-verse"><span class="memory-ref">${ref}</span><span class="memory-text">${verse}</span></div>`;
+    }).join('');
+
+    document.getElementById('memoryList').innerHTML = `
+      <div class="bulletin-card open">
+        <div class="bulletin-top">
+          <div>
+            <div class="bulletin-date">${latestWeek}</div>
+            <div class="bulletin-title">주간 암송구절</div>
+          </div>
+        </div>
+        <div class="bulletin-content" style="display:block;">${versesHtml}</div>
+      </div>
+    `;
+  } catch(e) {
+    document.getElementById('memoryList').innerHTML = '<div class="status">암송구절을 불러오지 못했습니다.</div>';
+  }
+}
+
 function toggleNav() {
   document.getElementById('navMenu').classList.toggle('open');
 }
 
 loadBulletin();
+loadMemory();
 </script>
 </body>
 </html>
