@@ -20,9 +20,9 @@
   .nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 54px; }
   .nav-logo { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 1px; }
   .nav-logo span { color: var(--gold-light); }
-  .nav-menu { display: flex; align-items: center; gap: 2px; list-style: none; }
+  .nav-menu { display: flex; align-items: center; gap: 1px; list-style: none; }
   .nav-menu li { position: relative; }
-  .nav-menu a { display: block; padding: 7px 8px; font-size: 12px; color: rgba(255,255,255,0.75); text-decoration: none; border-radius: 4px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+  .nav-menu a { display: block; padding: 6px 7px; font-size: 12px; color: rgba(255,255,255,0.75); text-decoration: none; border-radius: 4px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
   .nav-menu a:hover { color: var(--gold); background: rgba(255,255,255,0.06); }
   .live-menu { color: #ff4444 !important; font-weight: 600; }
   .live-menu:hover { color: #ff6666 !important; }
@@ -66,21 +66,21 @@
   }
   table { width: 100%; border-collapse: collapse; }
   thead { background: var(--navy); color: #fff; }
-  thead th { padding: 14px 16px; font-size: 13px; font-weight: 500; text-align: center; letter-spacing: 0.3px; }
+  thead th { padding: 14px 16px; font-size: 11px; font-weight: 500; text-align: center; letter-spacing: 0.3px; }
   tbody tr { border-bottom: 1px solid var(--border); }
   tbody tr:last-child { border-bottom: none; }
   tbody tr:hover { background: #faf8f4; }
   td { padding: 14px 16px; font-size: 14px; text-align: center; color: var(--text-main); vertical-align: middle; }
   td.category { font-weight: 600; color: var(--navy); font-family: 'Noto Serif KR', serif; }
-  td.sub { color: var(--text-sub); font-size: 13px; }
+  td.sub { color: var(--text-sub); font-size: 11px; }
   td.time { font-weight: 600; color: var(--navy-mid); }
-  td.note { text-align: left; font-size: 13px; color: var(--text-sub); line-height: 1.6; }
+  td.note { text-align: left; font-size: 11px; color: var(--text-sub); line-height: 1.6; }
   .group-row { background: #f8f6f2; }
-  .group-label { background: var(--navy-mid); color: rgba(255,255,255,0.9); font-weight: 600; font-size: 13px; text-align: left; padding: 10px 16px; letter-spacing: 0.5px; }
+  .group-label { background: var(--navy-mid); color: rgba(255,255,255,0.9); font-weight: 600; font-size: 11px; text-align: left; padding: 10px 16px; letter-spacing: 0.5px; }
 
   @media(max-width:600px) {
     thead th:last-child, td.note { display: none; }
-    td { padding: 12px 10px; font-size: 13px; }
+    td { padding: 12px 10px; font-size: 11px; }
   }
 
   /* 안내 박스 */
@@ -111,7 +111,7 @@
   .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border); }
   .intro-col h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); display: inline-block; }
   .intro-col ul, .intro-col ol { padding-left: 18px; }
-  .intro-col ul li, .intro-col ol li { font-size: 13px; color: #3a4a6a; line-height: 1.8; padding: 2px 0; }
+  .intro-col ul li, .intro-col ol li { font-size: 11px; color: #3a4a6a; line-height: 1.8; padding: 2px 0; }
   @media(max-width:580px) { .intro-grid { grid-template-columns: 1fr; } .worship-intro { padding: 24px; } }
 
   footer { background: var(--navy-deep); color: rgba(255,255,255,0.5); text-align: center; padding: 28px 16px; font-size: 12px; border-top: 2px solid var(--gold); }
@@ -135,6 +135,8 @@
       <li><a href="location.html">교회위치</a></li>
       <li><a href="ministry.html">부서</a></li>
       <li><a href="live.html" class="live-menu">🔴 라이브</a></li>
+      <li><a href="https://febc.schurch.kr" target="_blank">극동방송설교</a></li>
+      <li><a href="https://book.schurch.kr" target="_blank">도서관</a></li>
     </ul>
     <div class="hamburger" id="hamburger" onclick="toggleMenu()">
       <span></span><span></span><span></span>
@@ -274,6 +276,7 @@
   </div>
 
 </div>
+
 
 <footer>
   <strong>서대문교회</strong> &nbsp;|&nbsp; 서울시 마포구 와우산로 141 &nbsp;|&nbsp; Tel: 010-9117-0146<br>

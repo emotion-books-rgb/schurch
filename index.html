@@ -57,14 +57,14 @@
   .nav-menu {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 1px;
     list-style: none;
   }
   .nav-menu li { position: relative; }
   .nav-menu a {
     display: block;
-    padding: 8px 11px;
-    font-size: 13px;
+    padding: 6px 7px;
+    font-size: 11px;
     color: rgba(255,255,255,0.75);
     text-decoration: none;
     border-radius: 4px;
@@ -89,7 +89,7 @@
     box-shadow: 0 8px 24px rgba(0,0,0,0.3);
     z-index: 200;
   }
-  .dropdown-menu a { padding: 10px 14px; font-size: 13px; }
+  .dropdown-menu a { padding: 10px 14px; font-size: 11px; }
   .nav-menu li:hover .dropdown-menu { display: block; }
   .has-dropdown > a::after { content: ' ▾'; font-size: 10px; }
 
@@ -110,7 +110,7 @@
   .hero-sub { font-size: 14px; color: rgba(255,255,255,0.5); font-weight: 300; margin-bottom: 20px; }
   .hero-info { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
   .hero-info-item { font-size: 12px; color: rgba(255,255,255,0.45); }
-  .hero-info-item strong { color: rgba(255,255,255,0.75); display: block; font-size: 13px; margin-bottom: 2px; }
+  .hero-info-item strong { color: rgba(255,255,255,0.75); display: block; font-size: 11px; margin-bottom: 2px; }
 
   /* 메인 콘텐츠 */
   .main { max-width: 760px; margin: 0 auto; padding: 32px 16px 60px; }
@@ -166,7 +166,7 @@
   /* 암송구절 */
   .memory-verse { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
   .memory-verse:last-child { border-bottom: none; padding-bottom: 0; }
-  .memory-ref { font-size: 13px; font-weight: 600; color: var(--gold); white-space: nowrap; min-width: 70px; padding-top: 1px; }
+  .memory-ref { font-size: 11px; font-weight: 600; color: var(--gold); white-space: nowrap; min-width: 70px; padding-top: 1px; }
   .memory-text { font-size: 14px; color: var(--navy); line-height: 1.8; }
 
   /* 바로가기 */
@@ -219,7 +219,7 @@
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">서대문<span>교회</span></a>
     <ul class="nav-menu" id="navMenu">
-      <li><a href="about.html">교회소개</a></li>
+      <li><a href="about.html" class="active">교회소개</a></li>
       <li><a href="worship.html">예배안내</a></li>
       <li class="has-dropdown">
         <a href="sunday.html">설교영상</a>
@@ -231,6 +231,8 @@
       <li><a href="location.html">교회위치</a></li>
       <li><a href="ministry.html">부서</a></li>
       <li><a href="live.html" class="live-menu">🔴 라이브</a></li>
+      <li><a href="https://febc.schurch.kr" target="_blank">극동방송설교</a></li>
+      <li><a href="https://book.schurch.kr" target="_blank">도서관</a></li>
     </ul>
     <div class="hamburger" id="hamburger" onclick="toggleNav()">
       <span></span><span></span><span></span>

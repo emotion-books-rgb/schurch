@@ -20,9 +20,9 @@
   .nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 54px; }
   .nav-logo { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 1px; }
   .nav-logo span { color: var(--gold-light); }
-  .nav-menu { display: flex; align-items: center; gap: 2px; list-style: none; }
+  .nav-menu { display: flex; align-items: center; gap: 1px; list-style: none; }
   .nav-menu li { position: relative; }
-  .nav-menu a { display: block; padding: 7px 8px; font-size: 12px; color: rgba(255,255,255,0.75); text-decoration: none; border-radius: 4px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+  .nav-menu a { display: block; padding: 6px 7px; font-size: 12px; color: rgba(255,255,255,0.75); text-decoration: none; border-radius: 4px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
   .nav-menu a:hover { color: var(--gold); background: rgba(255,255,255,0.06); }
   .live-menu { color: #ff4444 !important; font-weight: 600; }
   .live-menu:hover { color: #ff6666 !important; }
@@ -51,7 +51,7 @@
   .toc { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0; padding: 24px 28px; margin-bottom: 48px; }
   .toc h3 { font-family: 'Noto Serif KR', serif; font-size: 15px; color: var(--navy); margin-bottom: 14px; }
   .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
-  .toc a { font-size: 13px; color: var(--text-sub); text-decoration: none; line-height: 1.8; }
+  .toc a { font-size: 11px; color: var(--text-sub); text-decoration: none; line-height: 1.8; }
   .toc a:hover { color: var(--gold); }
   @media(max-width:500px) { .toc-grid { grid-template-columns: 1fr; } }
 
@@ -91,14 +91,14 @@
   .belief-item h3 { font-family: 'Noto Serif KR', serif; font-size: 16px; color: var(--navy); margin-bottom: 12px; }
   .belief-item p { font-size: 13.5px; line-height: 1.9; color: #3a4a6a; margin-bottom: 10px; }
   .belief-item p:last-child { margin-bottom: 0; }
-  .verse { font-size: 13px; line-height: 1.85; color: #4a5a7a; font-style: italic; background: var(--cream); border-left: 3px solid var(--gold); padding: 12px 16px; border-radius: 0 4px 4px 0; margin-top: 10px; }
+  .verse { font-size: 11px; line-height: 1.85; color: #4a5a7a; font-style: italic; background: var(--cream); border-left: 3px solid var(--gold); padding: 12px 16px; border-radius: 0 4px 4px 0; margin-top: 10px; }
 
   /* 형제운동 섹션 */
   .history-box { background: var(--navy); border-radius: 10px; padding: 36px; color: #fff; }
   .history-box p { font-size: 14px; line-height: 2; color: rgba(255,255,255,0.85); margin-bottom: 16px; }
   .history-box p:last-child { margin-bottom: 0; }
   .history-box .quote-row { border-top: 1px solid rgba(255,255,255,0.15); margin-top: 24px; padding-top: 24px; display: flex; flex-direction: column; gap: 12px; }
-  .quote-item { font-size: 13px; line-height: 1.8; color: rgba(255,255,255,0.75); padding-left: 14px; border-left: 3px solid var(--gold); }
+  .quote-item { font-size: 11px; line-height: 1.8; color: rgba(255,255,255,0.75); padding-left: 14px; border-left: 3px solid var(--gold); }
   .quote-item strong { color: var(--gold-light); font-style: normal; }
 
   /* 마무리 */
@@ -126,6 +126,8 @@
       <li><a href="location.html">교회위치</a></li>
       <li><a href="ministry.html">부서</a></li>
       <li><a href="live.html" class="live-menu">🔴 라이브</a></li>
+      <li><a href="https://febc.schurch.kr" target="_blank">극동방송설교</a></li>
+      <li><a href="https://book.schurch.kr" target="_blank">도서관</a></li>
     </ul>
     <div class="hamburger" id="hamburger" onclick="toggleMenu()">
       <span></span><span></span><span></span>
@@ -329,6 +331,7 @@
   </div>
 
 </div>
+
 
 <footer>
   <strong>서대문교회</strong> &nbsp;|&nbsp; 서울시 마포구 와우산로 141 &nbsp;|&nbsp; Tel: 010-9117-0146<br>
