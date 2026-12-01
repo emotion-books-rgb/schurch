@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>부서 — 서대문교회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A2744; --navy-deep: #0F1A30; --navy-mid: #243459;
+    --gold: #C8A86B; --gold-light: #E2C98A;
+    --cream: #F5F0E8; --text-main: #1A2744; --text-sub: #5a6a8a;
+    --border: #E2DDD5; --white: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--cream); color: var(--text-main); }
+
+  nav { background: var(--navy-deep); border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 54px; }
+  .nav-logo { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 1px; }
+  .nav-logo span { color: var(--gold-light); }
+  .nav-menu { display: flex; align-items: center; gap: 2px; list-style: none; }
+  .nav-menu li { position: relative; }
+  .nav-menu a { display: block; padding: 8px 11px; font-size: 13px; color: rgba(255,255,255,0.75); text-decoration: none; border-radius: 4px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+  .nav-menu a:hover, .nav-menu a.active { color: var(--gold); background: rgba(255,255,255,0.06); }
+  .nav-menu a.external::after { content: ' ↗'; font-size: 10px; opacity: 0.6; }
+  .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: var(--navy-mid); border-top: 2px solid var(--gold); min-width: 130px; border-radius: 0 0 6px 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .dropdown-menu a { font-size: 12px; padding: 9px 14px; }
+  .nav-menu li:hover .dropdown-menu { display: block; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; }
+  @media(max-width:680px) {
+    .nav-menu { display: none; flex-direction: column; position: absolute; top: 54px; left: 0; right: 0; background: var(--navy-deep); padding: 8px 0; gap: 0; }
+    .nav-menu.open { display: flex; }
+    .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 16px; border-radius: 0; }
+    .nav-menu li:hover .dropdown-menu { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  .page-header { background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%); color: #fff; text-align: center; padding: 60px 20px 50px; border-bottom: 3px solid var(--gold); }
+  .page-header h1 { font-family: 'Noto Serif KR', serif; font-size: 32px; font-weight: 700; margin-bottom: 10px; }
+  .page-header p { color: rgba(255,255,255,0.65); font-size: 15px; }
+
+  .content { max-width: 800px; margin: 0 auto; padding: 60px 20px 80px; }
+
+  .dept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+  }
+  .dept-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .dept-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+  .dept-card-top {
+    background: var(--navy);
+    padding: 24px 20px 20px;
+    text-align: center;
+  }
+  .dept-icon { font-size: 36px; margin-bottom: 10px; }
+  .dept-name { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; color: #fff; }
+  .dept-card-body { padding: 18px 20px; }
+  .dept-desc { font-size: 13px; color: #3a4a6a; line-height: 1.7; }
+
+  footer { background: var(--navy-deep); color: rgba(255,255,255,0.5); text-align: center; padding: 28px 16px; font-size: 12px; border-top: 2px solid var(--gold); }
+  footer strong { color: rgba(255,255,255,0.8); }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">서대문<span>교회</span></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="about.html">교회소개</a></li>
+      <li><a href="worship.html">예배안내</a></li>
+      <li>
+        <a href="#">설교영상 ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="sunday.html">주일설교</a></li>
+          <li><a href="wednesday.html">수요모임</a></li>
+        </ul>
+      </li>
+      <li><a href="location.html">교회위치</a></li>
+      <li><a href="ministry.html" class="active">부서</a></li>
+      <li><a href="https://febc.schurch.kr" class="external" target="_blank">극동방송</a></li>
+      <li><a href="https://book.schurch.kr" class="external" target="_blank">도서관</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>부서</h1>
+  <p>함께 섬기는 공동체</p>
+</div>
+
+<div class="content">
+  <div class="dept-grid">
+    <div class="dept-card">
+      <div class="dept-card-top">
+        <div class="dept-icon">👶</div>
+        <div class="dept-name">영아부</div>
+      </div>
+      <div class="dept-card-body">
+        <p class="dept-desc">0~2세 영아와 함께하는 부서로, 말씀과 사랑으로 아이들을 돌봅니다.</p>
+      </div>
+    </div>
+    <div class="dept-card">
+      <div class="dept-card-top">
+        <div class="dept-icon">🧒</div>
+        <div class="dept-name">유아부</div>
+      </div>
+      <div class="dept-card-body">
+        <p class="dept-desc">3~7세 유아들이 하나님을 처음 만나는 소중한 시간을 함께합니다.</p>
+      </div>
+    </div>
+    <div class="dept-card">
+      <div class="dept-card-top">
+        <div class="dept-icon">📚</div>
+        <div class="dept-name">초등부</div>
+      </div>
+      <div class="dept-card-body">
+        <p class="dept-desc">초등학생들이 말씀 안에서 자라며 신앙의 기초를 세워갑니다.</p>
+      </div>
+    </div>
+    <div class="dept-card">
+      <div class="dept-card-top">
+        <div class="dept-icon">🎒</div>
+        <div class="dept-name">중등부</div>
+      </div>
+      <div class="dept-card-body">
+        <p class="dept-desc">중학생들이 신앙 안에서 정체성을 세우고 함께 성장합니다.</p>
+      </div>
+    </div>
+    <div class="dept-card">
+      <div class="dept-card-top">
+        <div class="dept-icon">🎓</div>
+        <div class="dept-name">고등부</div>
+      </div>
+      <div class="dept-card-body">
+        <p class="dept-desc">고등학생들이 말씀과 기도로 하나님과의 깊은 관계를 형성합니다.</p>
+      </div>
+    </div>
+    <div class="dept-card">
+      <div class="dept-card-top">
+        <div class="dept-icon">✨</div>
+        <div class="dept-name">청년부</div>
+      </div>
+      <div class="dept-card-body">
+        <p class="dept-desc">새벽이슬같은 젊은 청년들의 모임. 토요일 오후 5시, 청년부실.</p>
+      </div>
+    </div>
+    <div class="dept-card">
+      <div class="dept-card-top">
+        <div class="dept-icon">🙌</div>
+        <div class="dept-name">찬양팀</div>
+      </div>
+      <div class="dept-card-body">
+        <p class="dept-desc">예배를 아름답게 드리기 위해 찬양으로 섬기는 팀입니다.</p>
+      </div>
+    </div>
+    <div class="dept-card">
+      <div class="dept-card-top">
+        <div class="dept-icon">🎙</div>
+        <div class="dept-name">방송팀</div>
+      </div>
+      <div class="dept-card-body">
+        <p class="dept-desc">예배 영상과 음향을 담당하며 온라인 예배를 지원합니다.</p>
+      </div>
+    </div>
+    <div class="dept-card">
+      <div class="dept-card-top">
+        <div class="dept-icon">🤝</div>
+        <div class="dept-name">봉사팀</div>
+      </div>
+      <div class="dept-card-body">
+        <p class="dept-desc">교회와 지역사회를 섬기며 그리스도의 사랑을 나눕니다.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>서대문교회</strong> &nbsp;|&nbsp; 서울시 마포구 와우산로 141 &nbsp;|&nbsp; Tel: 010-9117-0146<br>
+  <span style="margin-top:6px;display:block;">© 2024 서대문교회. All rights reserved.</span>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navMenu').classList.toggle('open');
+}
+</script>
+</body>
+</html>

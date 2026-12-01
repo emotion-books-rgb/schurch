@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>예배안내 — 서대문교회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A2744; --navy-deep: #0F1A30; --navy-mid: #243459;
+    --gold: #C8A86B; --gold-light: #E2C98A;
+    --cream: #F5F0E8; --text-main: #1A2744; --text-sub: #5a6a8a;
+    --border: #E2DDD5; --white: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--cream); color: var(--text-main); }
+
+  nav { background: var(--navy-deep); border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 54px; }
+  .nav-logo { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 1px; }
+  .nav-logo span { color: var(--gold-light); }
+  .nav-menu { display: flex; align-items: center; gap: 2px; list-style: none; }
+  .nav-menu li { position: relative; }
+  .nav-menu a { display: block; padding: 8px 11px; font-size: 13px; color: rgba(255,255,255,0.75); text-decoration: none; border-radius: 4px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+  .nav-menu a:hover, .nav-menu a.active { color: var(--gold); background: rgba(255,255,255,0.06); }
+  .nav-menu a.external::after { content: ' ↗'; font-size: 10px; opacity: 0.6; }
+  .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: var(--navy-mid); border-top: 2px solid var(--gold); min-width: 130px; border-radius: 0 0 6px 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .dropdown-menu a { font-size: 12px; padding: 9px 14px; }
+  .nav-menu li:hover .dropdown-menu { display: block; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; }
+  @media(max-width:680px) {
+    .nav-menu { display: none; flex-direction: column; position: absolute; top: 54px; left: 0; right: 0; background: var(--navy-deep); padding: 8px 0; gap: 0; }
+    .nav-menu.open { display: flex; }
+    .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 16px; border-radius: 0; }
+    .nav-menu li:hover .dropdown-menu { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  .page-header { background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%); color: #fff; text-align: center; padding: 60px 20px 50px; border-bottom: 3px solid var(--gold); }
+  .page-header h1 { font-family: 'Noto Serif KR', serif; font-size: 32px; font-weight: 700; margin-bottom: 10px; }
+  .page-header p { color: rgba(255,255,255,0.65); font-size: 15px; }
+
+  .content { max-width: 800px; margin: 0 auto; padding: 60px 20px 80px; }
+
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    color: var(--navy);
+    border-left: 4px solid var(--gold);
+    padding-left: 14px;
+    margin-bottom: 24px;
+  }
+
+  /* 예배 테이블 */
+  .worship-table-wrap {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 48px;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: var(--navy); color: #fff; }
+  thead th { padding: 14px 16px; font-size: 13px; font-weight: 500; text-align: center; letter-spacing: 0.3px; }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #faf8f4; }
+  td { padding: 14px 16px; font-size: 14px; text-align: center; color: var(--text-main); vertical-align: middle; }
+  td.category { font-weight: 600; color: var(--navy); font-family: 'Noto Serif KR', serif; }
+  td.sub { color: var(--text-sub); font-size: 13px; }
+  td.time { font-weight: 600; color: var(--navy-mid); }
+  td.note { text-align: left; font-size: 13px; color: var(--text-sub); line-height: 1.6; }
+  .group-row { background: #f8f6f2; }
+  .group-label { background: var(--navy-mid); color: rgba(255,255,255,0.9); font-weight: 600; font-size: 13px; text-align: left; padding: 10px 16px; letter-spacing: 0.5px; }
+
+  @media(max-width:600px) {
+    thead th:last-child, td.note { display: none; }
+    td { padding: 12px 10px; font-size: 13px; }
+  }
+
+  /* 안내 박스 */
+  .notice-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 6px;
+    padding: 24px 28px;
+  }
+  .notice-box h3 { font-family: 'Noto Serif KR', serif; font-size: 16px; color: var(--navy); margin-bottom: 14px; }
+  .notice-box ul { list-style: none; }
+  .notice-box ul li { font-size: 14px; line-height: 1.8; color: #3a4a6a; padding: 3px 0 3px 16px; position: relative; }
+  .notice-box ul li::before { content: '•'; color: var(--gold); position: absolute; left: 0; }
+
+  /* 예배 소개 */
+  .worship-intro {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 36px;
+    margin-bottom: 48px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .intro-sub { font-size: 12px; color: var(--gold); letter-spacing: 1px; font-weight: 500; margin-bottom: 10px; }
+  .intro-verse { font-size: 15px; line-height: 1.8; color: var(--navy); font-weight: 500; margin-bottom: 6px; }
+  .intro-desc { font-size: 14px; line-height: 1.9; color: #3a4a6a; margin-top: 10px; }
+  .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .intro-col h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); display: inline-block; }
+  .intro-col ul, .intro-col ol { padding-left: 18px; }
+  .intro-col ul li, .intro-col ol li { font-size: 13px; color: #3a4a6a; line-height: 1.8; padding: 2px 0; }
+  @media(max-width:580px) { .intro-grid { grid-template-columns: 1fr; } .worship-intro { padding: 24px; } }
+
+  footer { background: var(--navy-deep); color: rgba(255,255,255,0.5); text-align: center; padding: 28px 16px; font-size: 12px; border-top: 2px solid var(--gold); }
+  footer strong { color: rgba(255,255,255,0.8); }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">서대문<span>교회</span></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="about.html">교회소개</a></li>
+      <li><a href="worship.html" class="active">예배안내</a></li>
+      <li>
+        <a href="#">설교영상 ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="sunday.html">주일설교</a></li>
+          <li><a href="wednesday.html">수요모임</a></li>
+        </ul>
+      </li>
+      <li><a href="location.html">교회위치</a></li>
+      <li><a href="ministry.html">부서</a></li>
+      <li><a href="https://febc.schurch.kr" class="external" target="_blank">극동방송</a></li>
+      <li><a href="https://book.schurch.kr" class="external" target="_blank">도서관</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>예배안내</h1>
+  <p>함께 드리는 예배로 하나 되는 공동체</p>
+</div>
+
+<div class="content">
+
+  <!-- 예배 소개 -->
+  <div class="worship-intro">
+    <div class="intro-text">
+      <p class="intro-sub">Worship Service Introduction</p>
+      <p class="intro-verse">예수님의 몸과 피를 기억하는 예배를 통해 하나님께 나아갑니다.<br>
+      하나님은 영이시니 예배하는 자가 영과 진리로 예배할지니라 (요4:24)</p>
+      <p class="intro-sub" style="margin-top:24px;">Our Worship</p>
+      <p class="intro-desc">예배는 교회의 가장 중심적인 교회의 목표중의 하나입니다. 서대문교회는 예배를 통해서 하나님의 임재 가운데 온 성도가 마음을 드림으로 하나님을 경험하는 은혜가 있기를 바라며 하나님과의 만남을 갖고 세상 가운데서 삶의 변화를 이루는 예배를 경험할 것입니다.</p>
+    </div>
+
+    <div class="intro-grid">
+      <div class="intro-col">
+        <h4>내용</h4>
+        <ul>
+          <li>그리스도의 언약을 기억하는 예배</li>
+          <li>하나님의 말씀을 통해 경험되어지는 예배</li>
+          <li>몸된 교회를 통해 함께 드리는 예배</li>
+          <li>우리에게 주신 은혜를 돌려드리는 예배</li>
+          <li>복음을 전하고 이웃을 사랑합니다</li>
+          <li>성도가 다 같이 드리는 예배</li>
+        </ul>
+      </div>
+      <div class="intro-col">
+        <h4>방법</h4>
+        <ol>
+          <li>모두가 참여하는 예배</li>
+          <li>말씀이 살아있는 예배</li>
+          <li>복음이 경험되는 예배</li>
+          <li>복음을 적용하는 예배</li>
+        </ol>
+        <h4 style="margin-top:20px;">목표</h4>
+        <ol>
+          <li>하나님을 기쁘시게 함</li>
+          <li>하나님의 영광을 찬미 (엡 1:1–14)</li>
+          <li>하나님을 예배하는 성도 (고전 10:31)</li>
+          <li>하나님을 찬양하는 백성 (벧전 2:9; 롬 15:8–11)</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">정기예배 시간 안내</h2>
+
+  <div class="worship-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>시간</th>
+          <th>장소</th>
+          <th>참고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 주일예배 -->
+        <tr>
+          <td class="group-label" colspan="4">주일예배</td>
+        </tr>
+        <tr>
+          <td class="sub">주의 만찬</td>
+          <td class="time">오전 10:30</td>
+          <td>본당</td>
+          <td class="note">주의 떡과 잔을 통해 주님을 기억합니다.</td>
+        </tr>
+        <tr>
+          <td class="sub">주일 말씀</td>
+          <td class="time">오전 11:30</td>
+          <td>본당</td>
+          <td class="note">교회에 선포되는 하나님의 말씀에 순종합니다.</td>
+        </tr>
+        <tr>
+          <td class="sub">점심 식사</td>
+          <td class="time">오후 12:30</td>
+          <td>본당</td>
+          <td class="note"></td>
+        </tr>
+        <tr>
+          <td class="sub">주일학교</td>
+          <td class="time">오후 1:30</td>
+          <td>본당</td>
+          <td class="note"></td>
+        </tr>
+        <!-- 주중 -->
+        <tr>
+          <td class="group-label" colspan="4">주중 예배 및 모임</td>
+        </tr>
+        <tr>
+          <td class="category">수요예배</td>
+          <td class="time">오후 7:30</td>
+          <td>본당</td>
+          <td class="note">말씀을 통해 하나님을 더 깊이 알아가는 예배입니다.</td>
+        </tr>
+        <tr>
+          <td class="category">화요일기도회</td>
+          <td class="time">오전 10:30</td>
+          <td>본당</td>
+          <td class="note">찬양과 말씀과 기도로 나아가는 기도모임입니다.</td>
+        </tr>
+        <tr>
+          <td class="category">토요일 새벽기도</td>
+          <td class="time">오전 6:00</td>
+          <td>본당</td>
+          <td class="note">주님을 새벽기도로 나아갑니다.</td>
+        </tr>
+        <tr>
+          <td class="category">토요일 청년</td>
+          <td class="time">오후 5:00</td>
+          <td>청년부실</td>
+          <td class="note">새벽이슬같은 젊은 청년들의 모임</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="notice-box">
+    <h3>예배 안내 사항</h3>
+    <ul>
+      <li>예배 10분 전까지 착석해 주시기 바랍니다.</li>
+      <li>예배 중에는 휴대전화를 무음으로 설정해 주세요.</li>
+      <li>주보는 입구에서 배부됩니다.</li>
+      <li>처음 오신 분들은 안내 데스크에서 환영합니다.</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  <strong>서대문교회</strong> &nbsp;|&nbsp; 서울시 마포구 와우산로 141 &nbsp;|&nbsp; Tel: 010-9117-0146<br>
+  <span style="margin-top:6px;display:block;">© 2024 서대문교회. All rights reserved.</span>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navMenu').classList.toggle('open');
+}
+</script>
+</body>
+</html>

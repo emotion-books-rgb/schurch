@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>주보 관리 — 서대문교회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A2744; --navy-deep: #0F1A30; --navy-mid: #243459;
+    --gold: #C8A86B; --gold-light: #E2C98A;
+    --cream: #F5F0E8; --text-main: #1A2744; --text-sub: #5a6a8a;
+    --border: #E2DDD5; --white: #fff;
+    --green: #2d7a4f; --red: #c0392b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: #f0ede8; color: var(--text-main); min-height: 100vh; }
+
+  header {
+    background: var(--navy-deep);
+    border-bottom: 3px solid var(--gold);
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-logo { font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 700; color: #fff; text-decoration: none; }
+  .header-logo span { color: var(--gold-light); }
+  .header-badge { font-size: 11px; background: var(--gold); color: var(--navy-deep); padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 36px 20px 60px; }
+
+  .page-title { font-family: 'Noto Serif KR', serif; font-size: 24px; color: var(--navy); margin-bottom: 6px; }
+  .page-sub { font-size: 13px; color: var(--text-sub); margin-bottom: 32px; }
+
+  /* 안내 카드 */
+  .guide-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    font-size: 13px;
+    color: #3a4a6a;
+    line-height: 1.8;
+  }
+  .guide-card h3 { font-size: 14px; color: var(--navy); margin-bottom: 10px; font-weight: 600; }
+  .guide-card a { color: var(--navy-mid); font-weight: 600; }
+
+  /* 현재 주보 목록 */
+  .section-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-sub);
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .bulletin-list {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 36px;
+  }
+  .bulletin-list-header {
+    background: var(--navy);
+    color: #fff;
+    display: grid;
+    grid-template-columns: 130px 1fr 80px;
+    padding: 12px 20px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  .bulletin-item {
+    display: grid;
+    grid-template-columns: 130px 1fr 80px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    font-size: 14px;
+    transition: background 0.15s;
+  }
+  .bulletin-item:last-child { border-bottom: none; }
+  .bulletin-item:hover { background: #faf8f4; }
+  .bulletin-date { color: var(--text-sub); font-size: 13px; }
+  .bulletin-title { font-weight: 500; color: var(--navy); }
+  .bulletin-actions { display: flex; gap: 6px; justify-content: flex-end; }
+  .btn-sm {
+    padding: 4px 10px;
+    font-size: 11px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+  }
+  .btn-edit { background: var(--navy); color: #fff; }
+  .btn-del { background: #fdf0f0; color: var(--red); border: 1px solid #f5c6c6; }
+  .btn-edit:hover { background: var(--navy-mid); }
+  .btn-del:hover { background: #fce4e4; }
+
+  .empty-state { text-align: center; padding: 48px 20px; color: var(--text-sub); }
+  .empty-state .icon { font-size: 40px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; }
+
+  /* 등록 폼 */
+  .form-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .form-card-header {
+    background: var(--navy-mid);
+    color: #fff;
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Noto Serif KR', serif;
+  }
+  .form-body { padding: 28px 24px; }
+  .form-group { margin-bottom: 20px; }
+  .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 7px; }
+  .form-label .req { color: var(--gold); margin-left: 2px; }
+  .form-input, .form-textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--text-main);
+    background: #fafaf8;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--navy-mid); background: #fff; }
+  .form-textarea { min-height: 160px; resize: vertical; line-height: 1.7; }
+  .form-hint { font-size: 12px; color: var(--text-sub); margin-top: 5px; }
+
+  .form-actions { display: flex; gap: 10px; justify-content: flex-end; padding-top: 4px; }
+  .btn-primary {
+    padding: 10px 28px;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Noto Sans KR', sans-serif;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--navy-mid); }
+  .btn-secondary {
+    padding: 10px 20px;
+    background: #fff;
+    color: var(--text-sub);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+
+  /* 알림 */
+  .toast {
+    display: none;
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 13px;
+    z-index: 999;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    white-space: nowrap;
+  }
+  .toast.show { display: block; }
+
+  @media(max-width:580px) {
+    .bulletin-list-header, .bulletin-item { grid-template-columns: 100px 1fr; }
+    .bulletin-list-header span:last-child, .bulletin-actions { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="header-logo">서대문<span>교회</span></a>
+  <span class="header-badge">관리자</span>
+</header>
+
+<div class="container">
+  <h1 class="page-title">주보 관리</h1>
+  <p class="page-sub">구글 시트에서 주보를 관리합니다. 아래 링크에서 직접 수정하세요.</p>
+
+  <div class="guide-card">
+    <h3>📋 주보 관리 방법</h3>
+    <p>주보는 <a href="https://docs.google.com/spreadsheets/d/1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0/edit" target="_blank">구글 시트 바로가기 ↗</a>에서 직접 편집할 수 있습니다.</p>
+    <p style="margin-top:8px;">• <strong>A열</strong>: 날짜 (예: 2024-12-01)<br>
+    • <strong>B열</strong>: 제목 (예: 2024년 12월 첫째 주 주보)<br>
+    • <strong>C열</strong>: 내용 (텍스트로 작성)</p>
+    <p style="margin-top:8px; color:#888;">시트를 저장하면 메인 홈페이지의 주보가 자동으로 업데이트됩니다.</p>
+  </div>
+
+  <p class="section-label">현재 등록된 주보</p>
+
+  <div class="bulletin-list" id="bulletinList">
+    <div class="bulletin-list-header">
+      <span>날짜</span>
+      <span>제목</span>
+      <span style="text-align:right;">관리</span>
+    </div>
+    <div id="bulletinItems">
+      <div class="empty-state">
+        <div class="icon">📄</div>
+        <p>불러오는 중...</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-card" id="formCard">
+    <div class="form-card-header" id="formTitle">➕ 새 주보 등록 (구글 시트에 직접 추가)</div>
+    <div class="form-body">
+      <div class="guide-card" style="margin-bottom: 20px;">
+        <p>주보는 <a href="https://docs.google.com/spreadsheets/d/1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0/edit" target="_blank"><strong>구글 시트에서 직접 추가</strong> ↗</a>하세요. 새 행을 추가하고 A열(날짜), B열(제목), C열(내용)을 입력하면 자동으로 반영됩니다.</p>
+      </div>
+      <a href="https://docs.google.com/spreadsheets/d/1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0/edit" target="_blank" class="btn-primary" style="display:inline-block; text-decoration:none; text-align:center;">구글 시트 열기 ↗</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SHEET_ID = '1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0';
+const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=Sheet1`;
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+async function loadBulletins() {
+  const container = document.getElementById('bulletinItems');
+  try {
+    const res = await fetch(SHEET_URL);
+    const text = await res.text();
+    const json = JSON.parse(text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\)/)[1]);
+    const rows = json.table.rows;
+
+    if (!rows || rows.length === 0) {
+      container.innerHTML = '<div class="empty-state"><div class="icon">📄</div><p>등록된 주보가 없습니다.</p></div>';
+      return;
+    }
+
+    const items = rows.map((row, i) => {
+      const date = row.c[0]?.v || '';
+      const title = row.c[1]?.v || '';
+      return `
+        <div class="bulletin-item">
+          <span class="bulletin-date">${date}</span>
+          <span class="bulletin-title">${title}</span>
+          <div class="bulletin-actions">
+            <button class="btn-sm btn-edit" onclick="openSheet()">수정</button>
+          </div>
+        </div>`;
+    }).reverse().join('');
+    container.innerHTML = items;
+  } catch(e) {
+    container.innerHTML = '<div class="empty-state"><div class="icon">⚠️</div><p>주보를 불러올 수 없습니다.<br>구글 시트가 공개로 설정되어 있는지 확인하세요.</p></div>';
+  }
+}
+
+function openSheet() {
+  window.open(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit`, '_blank');
+}
+
+loadBulletins();
+</script>
+</body>
+</html>

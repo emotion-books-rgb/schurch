@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>신앙 고백 — 서대문교회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A2744; --navy-deep: #0F1A30; --navy-mid: #243459;
+    --gold: #C8A86B; --gold-light: #E2C98A;
+    --cream: #F5F0E8; --text-main: #1A2744; --text-sub: #5a6a8a;
+    --border: #E2DDD5; --white: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--cream); color: var(--text-main); }
+
+  nav { background: var(--navy-deep); border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 54px; }
+  .nav-logo { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 1px; }
+  .nav-logo span { color: var(--gold-light); }
+  .nav-menu { display: flex; align-items: center; gap: 2px; list-style: none; }
+  .nav-menu li { position: relative; }
+  .nav-menu a { display: block; padding: 8px 11px; font-size: 13px; color: rgba(255,255,255,0.75); text-decoration: none; border-radius: 4px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+  .nav-menu a:hover, .nav-menu a.active { color: var(--gold); background: rgba(255,255,255,0.06); }
+  .nav-menu a.external::after { content: ' ↗'; font-size: 10px; opacity: 0.6; }
+  .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: var(--navy-mid); border-top: 2px solid var(--gold); min-width: 130px; border-radius: 0 0 6px 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .dropdown-menu a { font-size: 12px; padding: 9px 14px; }
+  .nav-menu li:hover .dropdown-menu { display: block; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; }
+  @media(max-width:680px) {
+    .nav-menu { display: none; flex-direction: column; position: absolute; top: 54px; left: 0; right: 0; background: var(--navy-deep); padding: 8px 0; gap: 0; }
+    .nav-menu.open { display: flex; }
+    .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 16px; border-radius: 0; }
+    .nav-menu li:hover .dropdown-menu { display: none; }
+    .nav-menu li.open .dropdown-menu { display: block; }
+    .hamburger { display: flex; }
+  }
+
+  .page-header { background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%); color: #fff; text-align: center; padding: 60px 20px 50px; border-bottom: 3px solid var(--gold); }
+  .page-header h1 { font-family: 'Noto Serif KR', serif; font-size: 32px; font-weight: 700; margin-bottom: 10px; }
+  .page-header p { color: rgba(255,255,255,0.65); font-size: 15px; }
+
+  .content { max-width: 800px; margin: 0 auto; padding: 60px 20px 80px; }
+
+  /* 목차 */
+  .toc { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0; padding: 24px 28px; margin-bottom: 48px; }
+  .toc h3 { font-family: 'Noto Serif KR', serif; font-size: 15px; color: var(--navy); margin-bottom: 14px; }
+  .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+  .toc a { font-size: 13px; color: var(--text-sub); text-decoration: none; line-height: 1.8; }
+  .toc a:hover { color: var(--gold); }
+  @media(max-width:500px) { .toc-grid { grid-template-columns: 1fr; } }
+
+  /* 섹션 */
+  .section { margin-bottom: 48px; }
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    color: var(--navy);
+    border-left: 4px solid var(--gold);
+    padding-left: 14px;
+    margin-bottom: 32px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  /* 교리 카드 */
+  .belief-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  }
+  .belief-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .belief-num::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .belief-item h3 { font-family: 'Noto Serif KR', serif; font-size: 16px; color: var(--navy); margin-bottom: 12px; }
+  .belief-item p { font-size: 13.5px; line-height: 1.9; color: #3a4a6a; margin-bottom: 10px; }
+  .belief-item p:last-child { margin-bottom: 0; }
+  .verse { font-size: 13px; line-height: 1.85; color: #4a5a7a; font-style: italic; background: var(--cream); border-left: 3px solid var(--gold); padding: 12px 16px; border-radius: 0 4px 4px 0; margin-top: 10px; }
+
+  /* 형제운동 섹션 */
+  .history-box { background: var(--navy); border-radius: 10px; padding: 36px; color: #fff; }
+  .history-box p { font-size: 14px; line-height: 2; color: rgba(255,255,255,0.85); margin-bottom: 16px; }
+  .history-box p:last-child { margin-bottom: 0; }
+  .history-box .quote-row { border-top: 1px solid rgba(255,255,255,0.15); margin-top: 24px; padding-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .quote-item { font-size: 13px; line-height: 1.8; color: rgba(255,255,255,0.75); padding-left: 14px; border-left: 3px solid var(--gold); }
+  .quote-item strong { color: var(--gold-light); font-style: normal; }
+
+  /* 마무리 */
+  .closing { background: var(--cream); border: 1px solid var(--border); border-radius: 8px; padding: 28px; text-align: center; }
+  .closing p { font-size: 14px; line-height: 1.95; color: #3a4a6a; }
+
+  footer { background: var(--navy-deep); color: rgba(255,255,255,0.5); text-align: center; padding: 28px 16px; font-size: 12px; border-top: 2px solid var(--gold); }
+  footer strong { color: rgba(255,255,255,0.8); }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">서대문<span>교회</span></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="about.html" class="active">교회소개</a></li>
+      <li><a href="worship.html">예배안내</a></li>
+      <li>
+        <a href="#">설교영상 ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="sunday.html">주일설교</a></li>
+          <li><a href="wednesday.html">수요모임</a></li>
+        </ul>
+      </li>
+      <li><a href="location.html">교회위치</a></li>
+      <li><a href="ministry.html">부서</a></li>
+      <li><a href="https://febc.schurch.kr" class="external" target="_blank">극동방송</a></li>
+      <li><a href="https://book.schurch.kr" class="external" target="_blank">도서관</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>신앙 고백</h1>
+  <p>성경이 무엇을 말하는가 — 우리가 믿는 것</p>
+</div>
+
+<div class="content">
+
+  <!-- 목차 -->
+  <div class="toc">
+    <h3>목차</h3>
+    <div class="toc-grid">
+      <a href="#b1">1. 성경은 하나님의 말씀</a>
+      <a href="#b2">2. 삼위일체이신 하나님</a>
+      <a href="#b3">3. 구주이신 예수 그리스도</a>
+      <a href="#b4">4. 부활 승천하신 예수 그리스도</a>
+      <a href="#b5">5. 성령님의 인도</a>
+      <a href="#b6">6. 믿음으로 말미암는 구원</a>
+      <a href="#b7">7. 영원한 구원</a>
+      <a href="#b8">8. 교회는 주님의 몸</a>
+      <a href="#b9">9. 성도는 곧 성전</a>
+      <a href="#b11">10. 만찬을 통한 예배</a>
+      <a href="#b12">11. 교회에서의 여성의 위치</a>
+      <a href="#b13">12. 교회의 재정</a>
+      <a href="#b14">13. 모든 성도는 제사장</a>
+      <a href="#b15">14. 교회의 직임</a>
+      <a href="#b16">15. 교회의 휴거</a>
+      <a href="#b17">16. 전무후무한 환난</a>
+      <a href="#b18">17. 지상재림과 천년왕국</a>
+      <a href="#b19">18. 최후의 심판</a>
+      <a href="#b20">19. 성도의 소망</a>
+      <a href="#history">형제운동의 시작</a>
+    </div>
+  </div>
+
+  <!-- 신앙 고백 -->
+  <div class="section">
+    <h2 class="section-title">성경이 무엇을 말하는가</h2>
+
+    <div class="belief-item" id="b1">
+      <div class="belief-num">01</div>
+      <h3>성경은 하나님의 말씀</h3>
+      <p>모든 신구약 성경은 성령의 감동으로 기록된 하나님의 말씀으로서, 오류가 없습니다. 성경은 인생을 구원하시려는 하나님의 경륜이 완전하게 계시되어 있는, 신앙 생활의 최종적 권위입니다. 성경의 권위는 어떤 신조나 헌법이나 전통보다 우선하는 것입니다.</p>
+      <div class="verse">"예언은 언제든지 사람의 뜻으로 낸 것이 아니요 오직 성령의 감동하심을 입은 사람들이 하나님께 받아 말한 것임이니라" (벧후1:21) &nbsp;|&nbsp; "모든 성경은 하나님의 감동으로 된 것으로 …" (딤후3:16)</div>
+    </div>
+
+    <div class="belief-item" id="b2">
+      <div class="belief-num">02</div>
+      <h3>삼위일체이신 하나님</h3>
+      <p>하나님은 만유의 창조주로서 영원하시고 무한하시며 한 분이신 동시에 성부 성자 성령의 삼위로 계십니다. 이 삼위일체의 진리는 하나님의 신비로 만물 가운데 그와 같은 유형을 찾아볼 수도 없으며 사람의 예대로 설명할 수도 없으나 성경에 기록된 대로 믿을 수 있습니다.</p>
+      <div class="verse">"주 예수 그리스도의 은혜와 하나님의 사랑과 성령의 교통하심이 너희 무리와 함께 있을지어다" (고후13:13)</div>
+    </div>
+
+    <div class="belief-item" id="b3">
+      <div class="belief-num">03</div>
+      <h3>구주이신 예수 그리스도</h3>
+      <p>예수 그리스도는 하나님의 아들 곧 참 하나님이신 동시에 참 사람이십니다. 예수님은 성경대로 하나님의 뜻을 좇아 그 몸으로 십자가에서 우리 죄를 위하여 완전하고 영원한 제물이 되어 주셨습니다.</p>
+      <div class="verse">"이 뜻을 좇아 예수 그리스도의 몸을 단번에 드리심으로 말미암아 우리가 거룩함을 얻었노라" (히10:10)</div>
+    </div>
+
+    <div class="belief-item" id="b4">
+      <div class="belief-num">04</div>
+      <h3>부활 승천하신 예수 그리스도</h3>
+      <p>예수 그리스도는 죽은 자 가운데서 다시 살아 잠자는 자들의 첫 열매가 되셨으며, 지금은 우리의 대제사장으로, 대언자로 계십니다.</p>
+      <div class="verse">"예수는 우리 범죄함을 위하여 내어 줌이 되고 또한 우리를 의롭다 하심을 위하여 살아나셨느니라" (롬4:25) &nbsp;|&nbsp; "그러므로 우리에게 큰 대제사장이 있으니 승천하신 자 곧 하나님 아들 예수시라…" (히4:14)</div>
+    </div>
+
+    <div class="belief-item" id="b5">
+      <div class="belief-num">05</div>
+      <h3>성령님의 인도</h3>
+      <p>성령님은 예수 그리스도를 영화롭게 하시며 사람으로 죄를 깨닫게 하시고 믿음으로 죄인들을 거듭나게 하십니다. 성령님은 성도의 심령에 내주하셔서 예배하도록 인도하시며, 기도하도록 감동하시며, 전도하도록 힘을 주시며, 봉사하도록 은사를 주시며, 진리를 깨달을 수 있도록 지혜를 주십니다. 교회는 모든 활동에서 성령님의 인도하심에 복종해야 합니다.</p>
+      <div class="verse">"보혜사 곧 아버지께서 내 이름으로 보내실 성령 그가 너희에게 모든 것을 가르치시고 내가 너희에게 말한 모든 것을 생각나게 하시리라" (요14:26)</div>
+    </div>
+
+    <div class="belief-item" id="b6">
+      <div class="belief-num">06</div>
+      <h3>믿음으로 말미암는 구원</h3>
+      <p>사람은 하나님의 형상대로 지음을 받았으나 범죄로 말미암아 심판을 받고 멸망을 당할 수밖에 없습니다. 그러나 진심으로 회개하고 예수 그리스도를 믿음으로, 성령님에 의해 거듭나게 되며 영생을 얻게 됩니다. 선행은 구원의 열매이지 구원의 조건이 아닙니다.</p>
+      <div class="verse">"너희가 그 은혜를 인하여 믿음으로 말미암아 구원을 얻었나니 이것이 너희에게서 난 것이 아니요 하나님의 선물이라 행위에서 난 것이 아니니 이는 누구든지 자랑치 못하게 함이니라" (엡2:8-9)</div>
+    </div>
+
+    <div class="belief-item" id="b7">
+      <div class="belief-num">07</div>
+      <h3>영원한 구원</h3>
+      <p>참으로 거듭난 사람은 결코 구원을 잃어버릴 수 없습니다. 아무 피조물이라도 구원 받은 사람을 예수 그리스도 안에 있는 하나님의 사랑에서 끊을 수 없습니다.</p>
+      <div class="verse">"내가 저희에게 영생을 주노니 영원히 멸망치 아니할 터이요 또 저희를 내 손에서 빼앗을 자가 없느니라" (요10:28) &nbsp;|&nbsp; "사망이나 생명이나 … 다른 아무 피조물이라도 우리를 우리 주 그리스도 예수 안에 있는 하나님의 사랑에서 끊을 수 없으리라" (롬8:38-39)</div>
+    </div>
+
+    <div class="belief-item" id="b8">
+      <div class="belief-num">08</div>
+      <h3>교회는 주님의 몸</h3>
+      <p>각 지역교회는 그리스도를 머리로 하는 한 몸이며 모든 성도는 그 몸의 지체들입니다. 따라서 사랑으로 서로 도와야 하지만, 타 교회를 간섭하거나 다스리는 조직과 제도는 합당치 않습니다. 그러므로 지도자나 민족이나 교리에 따라 파명을 달리하여 모이는 것은 옳지 않습니다.</p>
+      <div class="verse">"그를 만물 위에 교회의 머리로 주셨느니라 교회는 그의 몸이니 만물 안에서 만물을 충만케 하시는 자의 충만이니라" (엡1:22-23)</div>
+    </div>
+
+    <div class="belief-item" id="b9">
+      <div class="belief-num">09</div>
+      <h3>성도는 곧 성전</h3>
+      <p>예수님을 믿어 거듭난 무리들이 하나님의 성전이며 하나님의 교회입니다. 따라서 집회 장소는 신앙 활동을 위해 아주 중요하지만 예루살렘 성전처럼 신성시할 대상은 아닙니다.</p>
+      <div class="verse">"너희가 하나님의 성전인 것과 하나님의 성령이 너희 안에 거하시는 것을 알지 못하느뇨" (고전3:16)</div>
+    </div>
+
+    <div class="belief-item" id="b11">
+      <div class="belief-num">10</div>
+      <h3>만찬을 통한 예배</h3>
+      <p>성도들은 주님의 분부와 사도들의 본을 좇아 매주일 주님을 기념하며 예배를 드립니다. 예배는 죄를 위한 제사도 구원의 방편도 은혜나 상급의 조건도 아닙니다. 다만 주님을 기념하는 것이므로 예배드리는 우리의 심령은 주님께만 향해 있어야 합니다.</p>
+      <div class="verse">"안식 후 첫날에 우리가 떡을 떼려 하여 모였더니…" (행20:7) &nbsp;|&nbsp; "너희가 이 떡을 먹으며 이 잔을 마실 때마다 주의 죽으심을 오실 때까지 전하는 것이니라" (고전11:26)</div>
+    </div>
+
+    <div class="belief-item" id="b12">
+      <div class="belief-num">11</div>
+      <h3>교회에서의 여성의 위치</h3>
+      <p>여자는 교회에서 잠잠해야 하며 너울을 쓰는 것이 합당합니다.</p>
+      <div class="verse">"모든 성도의 교회에서 함과 같이 여자는 교회에서 잠잠하라 저희의 말하는 것을 허락함이 없나니 율법에 이른 것같이 오직 복종할 것이요" (고전14:34)</div>
+    </div>
+
+    <div class="belief-item" id="b13">
+      <div class="belief-num">12</div>
+      <h3>교회의 재정</h3>
+      <p>교회의 재정은 감동을 받아 은밀하게 자원하여 드리는 연보로 운영되어야 합니다. 믿음을 따라 힘대로 할 뿐 아니라 힘에 지나도록 헌신하는 것이 마땅하지만 공개하는 것은 합당치 않습니다.</p>
+      <div class="verse">"각각 그 마음에 정한 대로 할 것이요 인색함으로나 억지로 하지 말지니 하나님은 즐겨 내는 자를 사랑하시느니라" (고후9:7)</div>
+    </div>
+
+    <div class="belief-item" id="b14">
+      <div class="belief-num">13</div>
+      <h3>모든 성도는 제사장</h3>
+      <p>모든 성도는 제사장으로서 다양한 은사를 따라 전도, 기도, 교육, 교제, 예배, 헌신, 봉사의 의무와 특권이 있습니다.</p>
+      <div class="verse">"오직 너희는 택하신 족속이요 왕 같은 제사장들이요 거룩한 나라요 그의 소유된 백성이니…" (벧전2:9)</div>
+    </div>
+
+    <div class="belief-item" id="b15">
+      <div class="belief-num">14</div>
+      <h3>교회의 직임</h3>
+      <p>교회에는 장로와 집사가 있습니다. 장로는 성도들을 보살피고 돌보는 사람이며, 집사는 은사대로 섬기는 사람입니다. 장로나 집사는 사회적 신분이나 직위에 상관없이 성숙된 인격을 자격으로 하고 있습니다.</p>
+      <div class="verse">"너희 중에 있는 하나님의 양 무리를 치되 부득이함으로 하지 말고 오직 하나님의 뜻을 좇아 자원함으로 하며 … 오직 양 무리의 본이 되라" (벧전5:2-3)</div>
+    </div>
+
+    <div class="belief-item" id="b16">
+      <div class="belief-num">15</div>
+      <h3>교회의 휴거</h3>
+      <p>예수님이 오실 때 죽었던 성도들이 부활하고, 살아 있는 성도들은 갑자기 변화되어 구름 속으로 끌어 올려져, 공중에서 주님을 맞이할 것입니다. 그리하여 그리스도의 몸이요 신부요 성전인 교회는 모두 휴거될 것입니다.</p>
+      <div class="verse">"그리스도 안에서 죽은 자들이 먼저 일어나고 그 후에 우리 살아 남은 자도 저희와 함께 구름 속으로 끌어 올려 공중에서 주를 영접하게 하시리니 그리하여 우리가 항상 주와 함께 있으리라" (살전4:16-17)</div>
+    </div>
+
+    <div class="belief-item" id="b17">
+      <div class="belief-num">16</div>
+      <h3>전무후무한 환난</h3>
+      <p>성도들이 휴거된 후, 온 세상에는 전무후무할 큰 환난이 있을 것이며 남아 있는 자들은 고난을 받을 것입니다.</p>
+      <div class="verse">"이는 그 때에 큰 환난이 있겠음이라 창세로부터 지금까지 이런 환난이 없었고 후에도 없으리라" (마24:21)</div>
+    </div>
+
+    <div class="belief-item" id="b18">
+      <div class="belief-num">17</div>
+      <h3>지상재림과 천년왕국</h3>
+      <p>큰 환난 후에 예수 그리스도는 지상에 재림하실 것이며 열방을 심판하신 후, 성도들과 함께 천 년 동안 다스리실 것입니다.</p>
+      <div class="verse">"이 첫째 부활에 참여하는 자들은 복이 있고 거룩하도다 … 그들이 하나님과 그리스도의 제사장이 되어 천 년 동안 그리스도로 더불어 왕 노릇 하리라" (계20:6)</div>
+    </div>
+
+    <div class="belief-item" id="b19">
+      <div class="belief-num">18</div>
+      <h3>최후의 심판</h3>
+      <p>크고 흰 보좌에서 최후의 심판이 있을 것입니다. 믿지 않는 자들은 그들의 행실대로 심판을 받고 둘째 사망 곧 불못에서 세세토록 고난을 당할 것입니다.</p>
+      <div class="verse">"누구든지 생명책에 기록되지 못한 자는 불못에 던지우더라" (계20:15)</div>
+    </div>
+
+    <div class="belief-item" id="b20">
+      <div class="belief-num">19</div>
+      <h3>성도의 소망</h3>
+      <p>성도들에게는 영광스러운 새 하늘과 새 땅이 예비되어 있습니다. 그러므로 성도들은 소망 중에 즐거워하며 환난 중에 참으며 슬픔 중에 위로를 받으며, 주님의 다시 오심을 고대하며 주님을 충성스럽게 섬기시기 바랍니다.</p>
+      <div class="verse">"또 내가 새 하늘과 새 땅을 보니 처음 하늘과 처음 땅이 없어졌고 바다도 다시 있지 않더라" (계21:1)</div>
+    </div>
+
+    <div class="closing" style="margin-top:8px;">
+      <p>노아가 방주를 지을 때에도, 모세가 성막을 지을 때에도 그들은 하나님께서 그들에게 보이신 식양대로 준행하였습니다. 그러므로 우리도 성경에서 가르치는 대로, 초대 교회가 순종했던 바를 유의하여 본받아야 하겠습니다. 우리가 어디에서 어떤 사람들과 교제해야 할 것인가를 분별함에 있어서 하나님의 말씀을 유일무이한 지침으로 삼아 성경이 지시하는 대로 결정하는 것이 마땅합니다. <strong>단번에 주신 믿음의 도를 위하여 힘써 싸우시고 올바른 교훈을 굳게 잡으시기 바랍니다.</strong></p>
+    </div>
+  </div>
+
+  <!-- 형제운동 -->
+  <div class="section">
+    <h2 class="section-title" id="history">형제운동의 시작</h2>
+    <div class="history-box">
+      <p>19세기 초엽 영국의 기성 교회는 침체해 있었고 많은 성도들은 국교를 떠나 따로 모이고 있었습니다. 교회사는 끊임없는 개혁의 역사인데 루터, 칼빈, 웨슬레를 통한 부흥이나 이와 유사한 개혁이 있었음에도 불구하고 시간이 흐르면서 또 다시 냉냉한 형식주의로 전락해 갔습니다.</p>
+      <p>나폴레옹이 일으켰던 전쟁으로 성도들은 성경의 예언에 깊은 관심을 갖게 되었고, 주님의 오심이 가깝다는 진리가 새롭게 주목을 끌게 되었습니다. 또한 고고학적 발견은 고등비평을 궁지로 몰아 넣었고 성경의 권위를 회복시켜 갔습니다.</p>
+      <p><strong style="color:var(--gold-light);">1825년, 아일랜드의 수도 더블린에서</strong> 몇몇 그리스도인들이 모여 성경을 연구하기 시작했습니다. 이들은 성경을 상고하면 상고할수록 당시의 교회가 성경의 가르침을 떠나 형식과 전통에 얽매어 있음을 깨닫게 되었습니다. 그리하여 1827년, 마침내 몇몇 신앙 동지들이 국교를 떠나 따로 모이기 시작했습니다.</p>
+      <p>이러한 운동은 아일랜드를 비롯해 영국은 물론 프랑스, 이탈리아, 독일, 스위스 등 유럽 대부분의 지역과 미국, 캐나다, 오스트레일리아, 남 아메리카, 아프리카, 중국, 인도 등 세계 전역에서 거의 동시에 일어났습니다. 후세에 교회의 역사는 이를 가리켜 <strong style="color:var(--gold-light);">형제 운동(Brethren Movement)</strong>이라 부르고 있습니다.</p>
+      <p>성경학자 다비(J.N.Darby), 조지 뮐러(George Muller), 매킨토쉬(C.H.Mackintosh), 켈리(William Kelly) 등 천여 명의 교계 석학과 지도자들이 오직 주 예수 그리스도의 이름으로 모이게 됨으로써 당시의 기독교계에 커다란 감동과 영향을 끼쳤습니다.</p>
+      <div class="quote-row">
+        <div class="quote-item"><strong>그리피스(Thomas Griffith):</strong> "이들이야 말로 하나님의 자녀 중에서 진리를 가장 바르게 해석한 사람들이었다"</div>
+        <div class="quote-item"><strong>무디(D.L.Moody):</strong> "전세계의 책이 다 타버릴지라도 나에게 한 권의 성경과 매킨토쉬의 모세 오경 주해만 있으면 충분하다"</div>
+        <div class="quote-item"><strong>판톤(Panton):</strong> "형제 운동의 영향력은 종교 개혁보다 훨씬 컸다"</div>
+      </div>
+      <p style="margin-top:24px;">세상에서는 이들을 가리켜 형제교회(Brethren), 플리머스 형제교회(Plymouth Brethren) 등으로 불렀으나 그들 스스로는 파명을 사용한 적이 없었고 어떤 계급적 호칭도 배격했습니다. 거룩해졌으니 성도로, 믿음을 가졌으니 신자로, 사랑을 인하여 형제로, 순종을 인하여 제자로, 그리스도에게 속했으니 그리스도인으로 자처했을 뿐입니다.</p>
+      <p><strong style="color:var(--gold-light);">우리는 앞서간 이들을 주 안에서 본 받아 오직 하나님의 말씀대로, 오로지 성령의 인도하심에 따라 하나님을 섬기고자 힘쓰고 있습니다.</strong></p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>서대문교회</strong> &nbsp;|&nbsp; 서울시 마포구 와우산로 141 &nbsp;|&nbsp; Tel: 010-9117-0146<br>
+  <span style="margin-top:6px;display:block;">© 2024 서대문교회. All rights reserved.</span>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navMenu').classList.toggle('open');
+}
+</script>
+</body>
+</html>

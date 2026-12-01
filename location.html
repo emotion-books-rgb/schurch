@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>교회위치 — 서대문교회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A2744; --navy-deep: #0F1A30; --navy-mid: #243459;
+    --gold: #C8A86B; --gold-light: #E2C98A;
+    --cream: #F5F0E8; --text-main: #1A2744; --text-sub: #5a6a8a;
+    --border: #E2DDD5; --white: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--cream); color: var(--text-main); }
+
+  nav { background: var(--navy-deep); border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 54px; }
+  .nav-logo { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 1px; }
+  .nav-logo span { color: var(--gold-light); }
+  .nav-menu { display: flex; align-items: center; gap: 2px; list-style: none; }
+  .nav-menu li { position: relative; }
+  .nav-menu a { display: block; padding: 8px 11px; font-size: 13px; color: rgba(255,255,255,0.75); text-decoration: none; border-radius: 4px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+  .nav-menu a:hover, .nav-menu a.active { color: var(--gold); background: rgba(255,255,255,0.06); }
+  .nav-menu a.external::after { content: ' ↗'; font-size: 10px; opacity: 0.6; }
+  .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: var(--navy-mid); border-top: 2px solid var(--gold); min-width: 130px; border-radius: 0 0 6px 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .dropdown-menu a { font-size: 12px; padding: 9px 14px; }
+  .nav-menu li:hover .dropdown-menu { display: block; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; }
+  @media(max-width:680px) {
+    .nav-menu { display: none; flex-direction: column; position: absolute; top: 54px; left: 0; right: 0; background: var(--navy-deep); padding: 8px 0; gap: 0; }
+    .nav-menu.open { display: flex; }
+    .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 16px; border-radius: 0; }
+    .nav-menu li:hover .dropdown-menu { display: none; }
+    .nav-menu li.open .dropdown-menu { display: block; }
+    .hamburger { display: flex; }
+  }
+
+  .page-header { background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%); color: #fff; text-align: center; padding: 60px 20px 50px; border-bottom: 3px solid var(--gold); }
+  .page-header h1 { font-family: 'Noto Serif KR', serif; font-size: 32px; font-weight: 700; margin-bottom: 10px; }
+  .page-header p { color: rgba(255,255,255,0.65); font-size: 15px; }
+
+  .content { max-width: 760px; margin: 0 auto; padding: 60px 20px 80px; }
+
+  /* 구글 지도 */
+  .map-wrap {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .map-wrap iframe { width: 100%; height: 320px; border: none; display: block; }
+  .map-btn-row {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+  }
+  .map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .map-btn:hover { opacity: 0.8; }
+  .map-btn.google { background: #4285F4; color: #fff; }
+  .map-btn.naver { background: #03C75A; color: #fff; }
+
+  /* 주소 */
+  .info-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .info-box-title {
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 24px;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-row { display: flex; align-items: flex-start; gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--border); }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .info-row .text strong { display: block; font-size: 12px; color: var(--text-sub); margin-bottom: 4px; letter-spacing: 0.3px; }
+  .info-row .text span { font-size: 15px; color: var(--navy); font-weight: 500; line-height: 1.6; }
+
+  /* 대중교통 */
+  .transport-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .transport-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 20px 20px 16px; }
+  .transport-card h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .transport-card ul { list-style: none; }
+  .transport-card ul li { font-size: 13px; color: #3a4a6a; padding: 4px 0; line-height: 1.65; padding-left: 12px; position: relative; }
+  .transport-card ul li::before { content: '—'; color: var(--gold); position: absolute; left: 0; font-size: 11px; top: 5px; }
+
+  footer { background: var(--navy-deep); color: rgba(255,255,255,0.5); text-align: center; padding: 28px 16px; font-size: 12px; border-top: 2px solid var(--gold); }
+  footer strong { color: rgba(255,255,255,0.8); }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">서대문<span>교회</span></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="about.html">교회소개</a></li>
+      <li><a href="worship.html">예배안내</a></li>
+      <li>
+        <a href="#">설교영상 ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="sunday.html">주일설교</a></li>
+          <li><a href="wednesday.html">수요모임</a></li>
+        </ul>
+      </li>
+      <li><a href="location.html" class="active">교회위치</a></li>
+      <li><a href="ministry.html">부서</a></li>
+      <li><a href="https://febc.schurch.kr" class="external" target="_blank">극동방송</a></li>
+      <li><a href="https://book.schurch.kr" class="external" target="_blank">도서관</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>교회위치</h1>
+  <p>서대문교회로 오시는 길</p>
+</div>
+
+<div class="content">
+
+  <!-- 구글 지도 -->
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3163.3!2d126.9263!3d37.5509!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357c98f0b9b9b9b9%3A0x0!2z7ISc7Jq47Yq567OE7IucIOy1nOud66+87YSw!5e0!3m2!1sko!2skr!4v1700000000000!5m2!1sko!2skr&q=서울시+마포구+와우산로+141"
+      allowfullscreen
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <div class="map-btn-row">
+      <a href="https://maps.google.com/?q=서울시+마포구+와우산로+141" class="map-btn google" target="_blank">🗺 구글 지도 앱으로 보기</a>
+      <a href="https://map.naver.com/v5/search/서울시+마포구+와우산로+141" class="map-btn naver" target="_blank">📍 네이버 지도</a>
+    </div>
+  </div>
+
+  <!-- 주소 -->
+  <div class="info-box">
+    <div class="info-box-title">📍 주소 및 연락처</div>
+    <div class="info-row">
+      <div class="icon">🏛</div>
+      <div class="text">
+        <strong>주소</strong>
+        <span>서울시 마포구 와우산로 141 (우)04053</span>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="icon">📞</div>
+      <div class="text">
+        <strong>연락처</strong>
+        <span>010-9117-0146</span>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="icon">💬</div>
+      <div class="text">
+        <strong>인사말</strong>
+        <span>서대문 교회에 오신 것을 환영합니다.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 대중교통 -->
+  <div class="info-box">
+    <div class="info-box-title">🚇 대중교통 안내</div>
+    <div style="padding: 20px 24px;">
+      <div class="transport-grid">
+        <div class="transport-card">
+          <h4>🚇 지하철</h4>
+          <ul>
+            <li>홍대입구역 2호선 8번출구 도보 10분</li>
+            <li>홍대입구역 경의중앙선·공항철도 6번출구 도보 8분</li>
+            <li>신촌역 2호선 8번출구 도보 12분</li>
+            <li>상수역 6호선 2번출구 도보 16분</li>
+          </ul>
+        </div>
+        <div class="transport-card">
+          <h4>🚌 버스</h4>
+          <ul>
+            <li>신촌역 8번출구 마을버스<br>마포O8, 마포O9번 환승 후</li>
+            <li>한국영화 아카데미 하차<br>20M 전방에 위치</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>서대문교회</strong> &nbsp;|&nbsp; 서울특별시 서대문구 &nbsp;|&nbsp; Tel: 010-9117-0146<br>
+  <span style="margin-top:6px;display:block;">© 2024 서대문교회. All rights reserved.</span>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navMenu').classList.toggle('open');
+}
+</script>
+</body>
+</html>
