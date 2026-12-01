@@ -23,7 +23,9 @@
   .nav-menu { display: flex; align-items: center; gap: 2px; list-style: none; }
   .nav-menu li { position: relative; }
   .nav-menu a { display: block; padding: 8px 11px; font-size: 13px; color: rgba(255,255,255,0.75); text-decoration: none; border-radius: 4px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
-  .nav-menu a:hover, .nav-menu a.active { color: var(--gold); background: rgba(255,255,255,0.06); }
+  .nav-menu a:hover { color: var(--gold); background: rgba(255,255,255,0.06); }
+  .live-menu { color: #ff4444 !important; font-weight: 600; }
+  .live-menu:hover { color: #ff6666 !important; }
   .nav-menu a.external::after { content: ' ↗'; font-size: 10px; opacity: 0.6; }
   .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: var(--navy-mid); border-top: 2px solid var(--gold); min-width: 130px; border-radius: 0 0 6px 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
   .dropdown-menu a { font-size: 12px; padding: 9px 14px; }
@@ -123,8 +125,7 @@
       </li>
       <li><a href="location.html">교회위치</a></li>
       <li><a href="ministry.html">부서</a></li>
-      <li><a href="https://febc.schurch.kr" class="external" target="_blank">극동방송</a></li>
-      <li><a href="https://book.schurch.kr" class="external" target="_blank">도서관</a></li>
+      <li><a href="live.html" class="live-menu">🔴 라이브</a></li>
     </ul>
     <div class="hamburger" id="hamburger" onclick="toggleMenu()">
       <span></span><span></span><span></span>

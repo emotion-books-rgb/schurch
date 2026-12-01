@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>라이브 방송 — 서대문교회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A2744; --navy-deep: #0F1A30; --navy-mid: #243459;
+    --gold: #C8A86B; --gold-light: #E2C98A;
+    --cream: #F5F0E8; --text-main: #1A2744; --text-sub: #5a6a8a;
+    --border: #E2DDD5; --white: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--cream); color: var(--text-main); }
+
+  nav { background: var(--navy-deep); border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 54px; }
+  .nav-logo { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 1px; }
+  .nav-logo span { color: var(--gold-light); }
+  .nav-menu { display: flex; align-items: center; gap: 2px; list-style: none; }
+  .nav-menu li { position: relative; }
+  .nav-menu a { display: block; padding: 8px 11px; font-size: 13px; color: rgba(255,255,255,0.75); text-decoration: none; border-radius: 4px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+  .nav-menu a:hover { color: var(--gold); background: rgba(255,255,255,0.06); }
+  .live-menu { color: #ff4444 !important; font-weight: 600; }
+  .live-menu:hover { color: #ff6666 !important; }
+  .live-menu.active { color: #ff4444 !important; }
+  .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: var(--navy-mid); border-top: 2px solid var(--gold); min-width: 130px; border-radius: 0 0 6px 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .dropdown-menu a { font-size: 12px; padding: 9px 14px; }
+  .nav-menu li:hover .dropdown-menu { display: block; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; }
+  @media(max-width:680px) {
+    .nav-menu { display: none; flex-direction: column; position: absolute; top: 54px; left: 0; right: 0; background: var(--navy-deep); padding: 8px 0; gap: 0; }
+    .nav-menu.open { display: flex; }
+    .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 16px; border-radius: 0; }
+    .nav-menu li:hover .dropdown-menu { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  .page-header { background: linear-gradient(135deg, #1a0a0a 0%, #3a1010 100%); color: #fff; text-align: center; padding: 60px 20px 50px; border-bottom: 3px solid #ff4444; }
+  .page-header .live-badge { display: inline-flex; align-items: center; gap: 8px; background: #ff4444; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 2px; padding: 5px 14px; border-radius: 20px; margin-bottom: 18px; }
+  .live-dot { width: 8px; height: 8px; background: #fff; border-radius: 50%; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .page-header h1 { font-family: 'Noto Serif KR', serif; font-size: 32px; font-weight: 700; margin-bottom: 10px; }
+  .page-header p { color: rgba(255,255,255,0.65); font-size: 15px; }
+
+  .content { max-width: 900px; margin: 0 auto; padding: 50px 20px 80px; }
+
+  /* 라이브 중 */
+  .live-wrap {
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 0 3px #ff4444, 0 8px 32px rgba(255,68,68,0.3);
+    margin-bottom: 40px;
+  }
+  .live-video-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background: #000;
+  }
+  .live-video-wrap iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+  .live-info {
+    background: #111;
+    color: #fff;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .live-badge-sm { background: #ff4444; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 4px; letter-spacing: 1px; white-space: nowrap; }
+  .live-info-title { font-family: 'Noto Serif KR', serif; font-size: 16px; }
+
+  /* 오프라인 상태 */
+  .offline-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 60px 32px;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .offline-icon { font-size: 56px; margin-bottom: 20px; }
+  .offline-title { font-family: 'Noto Serif KR', serif; font-size: 22px; color: var(--navy); margin-bottom: 12px; }
+  .offline-desc { color: var(--text-sub); font-size: 14px; line-height: 1.8; margin-bottom: 28px; }
+  .schedule-box {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 28px;
+    margin-bottom: 28px;
+  }
+  .schedule-row { display: flex; gap: 16px; align-items: center; font-size: 14px; }
+  .schedule-label { font-weight: 600; color: var(--navy); min-width: 70px; }
+  .schedule-time { color: var(--text-sub); }
+  .channel-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ff4444;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .channel-btn:hover { background: #cc2222; }
+
+  .section-title { font-family: 'Noto Serif KR', serif; font-size: 20px; color: var(--navy); border-left: 4px solid var(--gold); padding-left: 14px; margin-bottom: 24px; }
+
+  /* 최근 영상 */
+  .sermon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .sermon-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; text-decoration: none; color: var(--text-main); transition: transform 0.2s, box-shadow 0.2s; display: block; }
+  .sermon-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+  .sermon-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: var(--navy-mid); display: block; }
+  .sermon-card-body { padding: 14px 16px; }
+  .sermon-card-title { font-family: 'Noto Serif KR', serif; font-size: 14px; font-weight: 600; color: var(--navy); line-height: 1.5; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sermon-card-date { font-size: 12px; color: var(--text-sub); }
+
+  .loading { text-align: center; color: var(--text-sub); padding: 40px; font-size: 14px; }
+
+  footer { background: var(--navy-deep); color: rgba(255,255,255,0.5); text-align: center; padding: 32px 20px; font-size: 12px; line-height: 2; border-top: 2px solid var(--gold); }
+
+  @media(max-width:600px) {
+    .live-info { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .sermon-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .offline-box { padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">서대문<span>교회</span></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="about.html">교회소개</a></li>
+      <li><a href="worship.html">예배안내</a></li>
+      <li class="has-dropdown">
+        <a href="sunday.html">설교영상</a>
+        <div class="dropdown-menu">
+          <a href="sunday.html">주일설교</a>
+          <a href="wednesday.html">수요모임</a>
+        </div>
+      </li>
+      <li><a href="location.html">교회위치</a></li>
+      <li><a href="ministry.html">부서</a></li>
+      <li><a href="live.html" class="live-menu active">🔴 라이브</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="document.getElementById('navMenu').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="live-badge"><span class="live-dot"></span> LIVE</div>
+  <h1>라이브 방송</h1>
+  <p>서대문교회 유튜브 실시간 예배</p>
+</div>
+
+<div class="content">
+
+  <!-- 라이브 영상 영역 -->
+  <div id="liveSection"></div>
+
+  <!-- 최근 영상 -->
+  <div id="recentSection" style="display:none;">
+    <div class="section-title">최근 방송</div>
+    <div class="sermon-grid" id="recentGrid">
+      <div class="loading" style="grid-column:1/-1">영상을 불러오는 중…</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  서대문교회 · 서울시 서대문구<br>
+  주일예배 오전 10시 30분 · 수요예배 오후 7시 30분
+</footer>
+
+<script>
+const CHANNEL_ID = 'UC'; // 채널 ID (아래에서 자동 감지)
+const CHANNEL_URL = 'https://www.youtube.com/@서대문교회방송';
+// 채널 라이브 embed URL — 라이브 중이면 자동 재생됨
+const CHANNEL_LIVE_EMBED = 'https://www.youtube.com/embed/live_stream?channel=UCh7gqGEY3CpxIj8ccGXcNUQ';
+const PLAYLIST_ID = 'PLrXjhLhkfyV7Ux_Cn8mHv8jpHJvwtixVG'; // 주일설교 플레이리스트
+
+async function init() {
+  // 채널 라이브 iframe을 먼저 보여주고,
+  // RSS로 최근 영상도 함께 불러옴
+  showLiveEmbed();
+  loadRecentVideos();
+}
+
+function showLiveEmbed() {
+  document.getElementById('liveSection').innerHTML = `
+    <div class="live-wrap" style="margin-bottom:50px;">
+      <div class="live-video-wrap">
+        <iframe
+          src="${CHANNEL_LIVE_EMBED}&autoplay=1"
+          allowfullscreen
+          allow="autoplay; encrypted-media"
+          loading="eager">
+        </iframe>
+      </div>
+      <div class="live-info">
+        <div class="live-badge-sm">🔴 LIVE</div>
+        <div class="live-info-title">서대문교회 실시간 예배</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-bottom:40px;">
+      <a href="${CHANNEL_URL}" target="_blank" class="channel-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 7.76A2.37 2.37 0 0 0 17.95 6c-1.56-.42-7.95-.42-7.95-.42s-6.39 0-7.95.42A2.37 2.37 0 0 0 .41 7.76C0 9.33 0 12 0 12s0 2.67.41 4.24A2.37 2.37 0 0 0 2.05 18c1.56.42 7.95.42 7.95.42s6.39 0 7.95-.42a2.37 2.37 0 0 0 1.64-1.76C20 14.67 20 12 20 12s0-2.67-.41-4.24zM8 15V9l5.33 3L8 15z"/></svg>
+        유튜브 채널에서 보기
+      </a>
+    </div>
+  `;
+}
+
+async function loadRecentVideos() {
+  try {
+    const rssUrl = `https://www.youtube.com/feeds/videos.xml?playlist_id=${PLAYLIST_ID}`;
+    const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`;
+    const res = await fetch(proxyUrl);
+    const data = await res.json();
+    const parser = new DOMParser();
+    const xml = parser.parseFromString(data.contents, 'text/xml');
+    const entries = Array.from(xml.querySelectorAll('entry')).slice(0, 6);
+
+    if (!entries.length) return;
+
+    const grid = entries.map(entry => {
+      const id = entry.querySelector('videoId')?.textContent;
+      const title = entry.querySelector('title')?.textContent;
+      const date = new Date(entry.querySelector('published')?.textContent).toLocaleDateString('ko-KR', {year:'numeric', month:'long', day:'numeric'});
+      const thumb = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+      return `
+        <a href="https://www.youtube.com/watch?v=${id}" target="_blank" class="sermon-card">
+          <img src="${thumb}" alt="${title}" class="sermon-thumb" loading="lazy">
+          <div class="sermon-card-body">
+            <div class="sermon-card-title">${title}</div>
+            <div class="sermon-card-date">${date}</div>
+          </div>
+        </a>
+      `;
+    }).join('');
+
+    document.getElementById('recentGrid').innerHTML = grid;
+    document.getElementById('recentSection').style.display = 'block';
+  } catch(e) {
+    // 실패해도 라이브 화면은 유지
+  }
+}
+
+init();
+</script>
+</body>
+</html>
