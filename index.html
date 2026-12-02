@@ -190,11 +190,12 @@
   .footer-info strong { color: rgba(255,255,255,0.6); }
 
   /* 모바일 */
-  @media (max-width: 640px) {
+  @media (max-width: 680px) {
     .nav-menu { display: none; flex-direction: column; position: absolute; top: 54px; left: 0; right: 0; background: var(--navy-deep); padding: 8px 0; gap: 0; }
     .nav-menu.open { display: flex; }
     .nav-menu a { padding: 14px 20px; border-radius: 0; font-size: 14px; }
-    .dropdown-menu { position: static; box-shadow: none; border: none; border-left: 2px solid var(--gold); margin-left: 20px; border-radius: 0; display: block; }
+    .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 16px; border-radius: 0; display: none; }
+    .dropdown-menu a { padding: 12px 20px; font-size: 14px; }
     .nav-menu li:hover .dropdown-menu { display: none; }
     .nav-menu li.open .dropdown-menu { display: block; }
     .hamburger { display: flex; }
