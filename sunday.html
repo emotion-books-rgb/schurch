@@ -241,11 +241,14 @@
     .latest-info { padding: 20px; }
     .latest-info h2 { font-size: 18px; }
     .sermon-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-    .player-info { padding: 16px; }
-    .player-title { font-size: 15px; }
+    .player-info { padding: 14px 16px; flex-wrap: wrap; gap: 8px; }
+    .player-title { font-size: 14px; }
+    .player-date { font-size: 12px; }
+    .player-close { align-self: flex-start; }
   }
   @media(max-width:400px) {
-    .sermon-grid { grid-column: 1fr; }
+    .sermon-grid { grid-template-columns: 1fr; }
+    .player-title { font-size: 13px; }
   }
 </style>
 
