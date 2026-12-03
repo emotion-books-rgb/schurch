@@ -185,6 +185,18 @@
 
   .loading { text-align: center; color: var(--text-sub); padding: 40px; font-size: 14px; }
 
+  /* 인라인 플레이어 */
+  .player-section { display: none; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.12); margin-bottom: 32px; }
+  .player-section.active { display: block; }
+  .player-wrap { position: relative; width: 100%; padding-top: 56.25%; background: #000; }
+  .player-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+  .player-info { padding: 20px 24px; display: flex; align-items: flex-start; justify-content: space-between; }
+  .player-title { font-family: 'Noto Serif KR', serif; font-size: 17px; color: var(--navy); font-weight: 600; }
+  .player-date { font-size: 13px; color: var(--text-sub); margin-top: 6px; }
+  .player-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-sub); padding: 4px; }
+  .sermon-card { cursor: pointer; }
+  .sermon-card.playing { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+
   footer { background: var(--navy-deep); color: rgba(255,255,255,0.5); text-align: center; padding: 32px 20px; font-size: 12px; line-height: 2; border-top: 2px solid var(--gold); }
 
   @media(max-width:600px) {
@@ -236,6 +248,20 @@
 
 <div class="content">
 
+  <!-- 인라인 플레이어 -->
+  <div class="player-section" id="playerSection">
+    <div class="player-wrap">
+      <iframe id="playerIframe" src="" allowfullscreen></iframe>
+    </div>
+    <div class="player-info">
+      <div>
+        <div class="player-title" id="playerTitle"></div>
+        <div class="player-date" id="playerDate"></div>
+      </div>
+      <button class="player-close" onclick="closePlayer()">✕</button>
+    </div>
+  </div>
+
   <!-- 최신 수요 말씀 -->
   <div class="section-title">최신 수요 말씀</div>
   <div class="latest-sermon" id="latestSermon">
@@ -249,9 +275,9 @@
       <div class="loading" style="grid-column:1/-1">영상 목록을 불러오는 중…</div>
     </div>
     <div class="more-link">
-      <a href="https://www.youtube.com/playlist?list=PLrXjhLhkfyV6TX0lMnmreI-v_i8bmu34n" target="_blank">
+      <a href="https://sermon.schurch.kr" target="_blank">
         <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M19.59 7.76A2.37 2.37 0 0 0 17.95 6c-1.56-.42-7.95-.42-7.95-.42s-6.39 0-7.95.42A2.37 2.37 0 0 0 .41 7.76C0 9.33 0 12 0 12s0 2.67.41 4.24A2.37 2.37 0 0 0 2.05 18c1.56.42 7.95.42 7.95.42s6.39 0 7.95-.42a2.37 2.37 0 0 0 1.64-1.76C20 14.67 20 12 20 12s0-2.67-.41-4.24zM8 15V9l5.33 3L8 15z"/></svg>
-        유튜브에서 전체 수요말씀 보기
+        전체 설교 보기 (sermon.schurch.kr)
       </a>
     </div>
   </div>
@@ -268,6 +294,23 @@
 <script>
 const PLAYLIST_ID = 'PLrXjhLhkfyV6TX0lMnmreI-v_i8bmu34n';
 const API_KEY = 'AIzaSyAtXb5ByorpX1zB2a1P-yLLDzwI-aszJ9g';
+
+function playVideo(id, title, date) {
+  document.getElementById('playerIframe').src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+  document.getElementById('playerTitle').textContent = title;
+  document.getElementById('playerDate').textContent = date;
+  const section = document.getElementById('playerSection');
+  section.classList.add('active');
+  document.querySelectorAll('.sermon-card').forEach(c => c.classList.remove('playing'));
+  const clicked = document.querySelector(`.sermon-card[onclick*="${id}"]`);
+  if (clicked) clicked.classList.add('playing');
+  section.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function closePlayer() {
+  document.getElementById('playerSection').classList.remove('active');
+  document.getElementById('playerIframe').src = '';
+  document.querySelectorAll('.sermon-card').forEach(c => c.classList.remove('playing'));
+}
 
 function formatDate(str) {
   if (!str) return '';
@@ -290,8 +333,11 @@ async function loadSermons() {
     const latestDate = formatDate(first.publishedAt);
 
     document.getElementById('latestSermon').innerHTML = `
-      <div class="latest-video-wrap">
-        <iframe src="https://www.youtube.com/embed/${latestId}?rel=0" allowfullscreen loading="lazy"></iframe>
+      <div class="latest-video-wrap" style="cursor:pointer" onclick="playVideo('${latestId}','${latestTitle.replace(/'/g,"\\'")}','${latestDate}')">
+        <img src="https://i.ytimg.com/vi/${latestId}/maxresdefault.jpg" onerror="this.src='https://i.ytimg.com/vi/${latestId}/hqdefault.jpg'" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;">
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;background:rgba(0,0,0,0.7);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 24 24" fill="white" width="30" height="30"><path d="M8 5v14l11-7z"/></svg>
+        </div>
       </div>
       <div class="latest-info">
         <div class="latest-label">LATEST</div>
@@ -300,10 +346,10 @@ async function loadSermons() {
           <span>📅 ${latestDate}</span>
           <span>📍 서대문교회</span>
         </div>
-        <a href="https://www.youtube.com/playlist?list=${PLAYLIST_ID}" target="_blank" class="playlist-btn">
-          <svg viewBox="0 0 24 24"><path d="M19.59 7.76A2.37 2.37 0 0 0 17.95 6c-1.56-.42-7.95-.42-7.95-.42s-6.39 0-7.95.42A2.37 2.37 0 0 0 .41 7.76C0 9.33 0 12 0 12s0 2.67.41 4.24A2.37 2.37 0 0 0 2.05 18c1.56.42 7.95.42 7.95.42s6.39 0 7.95-.42a2.37 2.37 0 0 0 1.64-1.76C20 14.67 20 12 20 12s0-2.67-.41-4.24zM8 15V9l5.33 3L8 15z"/></svg>
-          전체 설교 목록 보기
-        </a>
+        <button onclick="playVideo('${latestId}','${latestTitle.replace(/'/g,"\\'")}','${latestDate}')" class="playlist-btn" style="border:none;cursor:pointer;">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          재생하기
+        </button>
       </div>
     `;
 
@@ -314,14 +360,16 @@ async function loadSermons() {
       const thumb = (s.thumbnails && (s.thumbnails.medium || s.thumbnails.default))
         ? (s.thumbnails.medium || s.thumbnails.default).url
         : `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+      const title = s.title.replace(/"/g, '&quot;');
+      const date = formatDate(s.publishedAt);
       return `
-        <a href="https://www.youtube.com/watch?v=${id}" target="_blank" class="sermon-card">
+        <div class="sermon-card" onclick="playVideo('${id}','${s.title.replace(/'/g,"\\'")}','${date}')">
           <img src="${thumb}" alt="${s.title}" class="sermon-thumb" loading="lazy">
           <div class="sermon-card-body">
             <div class="sermon-card-title">${s.title}</div>
-            <div class="sermon-card-date">${formatDate(s.publishedAt)}</div>
+            <div class="sermon-card-date">${date}</div>
           </div>
-        </a>
+        </div>
       `;
     }).join('');
     document.getElementById('sermonGrid').innerHTML = grid;
