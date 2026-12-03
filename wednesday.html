@@ -266,28 +266,27 @@
 
 <script>
 const PLAYLIST_ID = 'PLrXjhLhkfyV6TX0lMnmreI-v_i8bmu34n';
+const API_KEY = 'AIzaSyAtXb5ByorpX1zB2a1P-yLLDzwI-aszJ9g';
 
-// YouTube oEmbed로 최신 영상 ID 가져오기 (API 키 불필요)
-// 플레이리스트 RSS 피드 활용
+function formatDate(str) {
+  if (!str) return '';
+  return new Date(str).toLocaleDateString('ko-KR', {year:'numeric', month:'long', day:'numeric'});
+}
+
 async function loadSermons() {
   try {
-    // YouTube 플레이리스트 RSS
-    const rssUrl = `https://www.youtube.com/feeds/videos.xml?playlist_id=${PLAYLIST_ID}`;
-    const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`;
-
-    const res = await fetch(proxyUrl);
+    const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=10&playlistId=${PLAYLIST_ID}&key=${API_KEY}`;
+    const res = await fetch(url);
     const data = await res.json();
-    const parser = new DOMParser();
-    const xml = parser.parseFromString(data.contents, 'text/xml');
-    const entries = xml.querySelectorAll('entry');
-
-    if (!entries.length) throw new Error('no entries');
+    if (data.error) throw new Error(data.error.message);
+    const items = data.items || [];
+    if (!items.length) throw new Error('no items');
 
     // 최신 수요 말씀 (첫 번째)
-    const latest = entries[0];
-    const latestId = latest.querySelector('videoId')?.textContent;
-    const latestTitle = latest.querySelector('title')?.textContent;
-    const latestDate = new Date(latest.querySelector('published')?.textContent).toLocaleDateString('ko-KR', {year:'numeric', month:'long', day:'numeric'});
+    const first = items[0].snippet;
+    const latestId = first.resourceId.videoId;
+    const latestTitle = first.title;
+    const latestDate = formatDate(first.publishedAt);
 
     document.getElementById('latestSermon').innerHTML = `
       <div class="latest-video-wrap">
@@ -308,27 +307,26 @@ async function loadSermons() {
     `;
 
     // 최근 수요 말씀 목록 (2~10번째)
-    const recentEntries = Array.from(entries).slice(1, 10);
-    const grid = recentEntries.map(entry => {
-      const id = entry.querySelector('videoId')?.textContent;
-      const title = entry.querySelector('title')?.textContent;
-      const date = new Date(entry.querySelector('published')?.textContent).toLocaleDateString('ko-KR', {year:'numeric', month:'long', day:'numeric'});
-      const thumb = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+    const grid = items.slice(1).map(item => {
+      const s = item.snippet;
+      const id = s.resourceId.videoId;
+      const thumb = (s.thumbnails && (s.thumbnails.medium || s.thumbnails.default))
+        ? (s.thumbnails.medium || s.thumbnails.default).url
+        : `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
       return `
         <a href="https://www.youtube.com/watch?v=${id}" target="_blank" class="sermon-card">
-          <img src="${thumb}" alt="${title}" class="sermon-thumb" loading="lazy">
+          <img src="${thumb}" alt="${s.title}" class="sermon-thumb" loading="lazy">
           <div class="sermon-card-body">
-            <div class="sermon-card-title">${title}</div>
-            <div class="sermon-card-date">${date}</div>
+            <div class="sermon-card-title">${s.title}</div>
+            <div class="sermon-card-date">${formatDate(s.publishedAt)}</div>
           </div>
         </a>
       `;
     }).join('');
-
     document.getElementById('sermonGrid').innerHTML = grid;
 
   } catch(e) {
-    // RSS 실패 시 플레이리스트 임베드로 폴백
+    // 실패 시 플레이리스트 임베드로 폴백
     document.getElementById('latestSermon').innerHTML = `
       <div class="latest-video-wrap">
         <iframe src="https://www.youtube.com/embed/videoseries?list=${PLAYLIST_ID}&rel=0" allowfullscreen loading="lazy"></iframe>
@@ -336,9 +334,7 @@ async function loadSermons() {
       <div class="latest-info">
         <div class="latest-label">수요말씀</div>
         <h2>서대문교회 수요 말씀</h2>
-        <div class="latest-meta">
-          <span>📍 서대문교회</span>
-        </div>
+        <div class="latest-meta"><span>📍 서대문교회</span></div>
         <a href="https://www.youtube.com/playlist?list=${PLAYLIST_ID}" target="_blank" class="playlist-btn">
           <svg viewBox="0 0 24 24"><path d="M19.59 7.76A2.37 2.37 0 0 0 17.95 6c-1.56-.42-7.95-.42-7.95-.42s-6.39 0-7.95.42A2.37 2.37 0 0 0 .41 7.76C0 9.33 0 12 0 12s0 2.67.41 4.24A2.37 2.37 0 0 0 2.05 18c1.56.42 7.95.42 7.95.42s6.39 0 7.95-.42a2.37 2.37 0 0 0 1.64-1.76C20 14.67 20 12 20 12s0-2.67-.41-4.24zM8 15V9l5.33 3L8 15z"/></svg>
           전체 설교 목록 보기
@@ -348,8 +344,6 @@ async function loadSermons() {
     document.getElementById('sermonGrid').innerHTML = '';
   }
 }
-
-
 
 loadSermons();
 // 모바일 드롭다운
