@@ -458,7 +458,7 @@ async function loadFeatured() {
       date:  r.c[0]?.v || '',
       title: r.c[1]?.v || '',
       url:   r.c[2]?.v || ''
-    })).filter(i => i.url);
+    })).filter(i => i.url && !i.url.includes('YouTube URL'));
 
     if (items.length === 0) return;
 
