@@ -439,12 +439,12 @@ document.addEventListener('click', function(e) {
   }
 });
 
+const FEATURED_SHEET_ID = '1Lkql_LHbPZXQxsmkmBKhJCDozRYhsqSxOTpeTMRgRKI';
+const FEATURED_URL = `https://docs.google.com/spreadsheets/d/${FEATURED_SHEET_ID}/gviz/tq?tqx=out:json`;
+
 loadBulletin();
 loadMemory();
 loadFeatured();
-
-const FEATURED_SHEET_ID = '1Lkql_LHbPZXQxsmkmBKhJCDozRYhsqSxOTpeTMRgRKI';
-const FEATURED_URL = `https://docs.google.com/spreadsheets/d/${FEATURED_SHEET_ID}/gviz/tq?tqx=out:json`;
 
 async function loadFeatured() {
   try {
