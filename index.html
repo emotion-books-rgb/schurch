@@ -278,8 +278,16 @@
 
 <div class="main">
 
+  <!-- 행사안내 -->
+  <div id="eventSection" style="display:none;">
+    <div class="section-header">
+      <div class="section-title">행사안내</div>
+    </div>
+    <div id="eventList" class="bulletin-list"></div>
+  </div>
+
   <!-- 주보 -->
-  <div class="section-header">
+  <div class="section-header" id="bulletinHeader" style="margin-top:40px;">
     <div class="section-title">주보</div>
   </div>
   <div class="bulletin-list" id="bulletinList">
@@ -439,12 +447,46 @@ document.addEventListener('click', function(e) {
   }
 });
 
+const EVENT_SHEET_ID = '1C2Zwxrlbi7J70HDnlbcZ0j7h4k06V0GH7-DlRiVyM94';
+const EVENT_URL = `https://docs.google.com/spreadsheets/d/${EVENT_SHEET_ID}/gviz/tq?tqx=out:json&headers=1`;
+
 const FEATURED_SHEET_ID = '1Lkql_LHbPZXQxsmkmBKhJCDozRYhsqSxOTpeTMRgRKI';
 const FEATURED_URL = `https://docs.google.com/spreadsheets/d/${FEATURED_SHEET_ID}/gviz/tq?tqx=out:json&headers=1`;
 
+loadEvents();
 loadBulletin();
 loadMemory();
 loadFeatured();
+
+async function loadEvents() {
+  try {
+    const res = await fetch(EVENT_URL);
+    const text = await res.text();
+    const json = JSON.parse(text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\)/)[1]);
+    const rows = json.table?.rows || [];
+    if (rows.length === 0) return;
+
+    const items = rows.map(r => ({
+      date:    r.c[0]?.v || '',
+      title:   r.c[1]?.v || '',
+      content: r.c[2]?.v || ''
+    })).filter(i => i.title);
+
+    if (items.length === 0) return;
+
+    document.getElementById('eventSection').style.display = '';
+    document.getElementById('bulletinHeader').style.marginTop = '40px';
+    document.getElementById('eventList').innerHTML = items.map(item => `
+      <div class="bulletin-card" onclick="this.classList.toggle('open')">
+        <div class="bulletin-top">
+          <div class="bulletin-date">${item.date}</div>
+          <div class="bulletin-title">${item.title}</div>
+          <div class="bulletin-arrow">▼</div>
+        </div>
+        ${item.content ? `<div class="bulletin-content">${item.content.replace(/\n/g, '<br>')}</div>` : ''}
+      </div>`).join('');
+  } catch(e) {}
+}
 
 async function loadFeatured() {
   try {
