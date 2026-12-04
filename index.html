@@ -552,22 +552,33 @@ function loadBibleReading() {
   const [qtMain, qtSub, tdMain, tdSub] = data;
 
   // 책 이름이 비어있으면 이전 날짜에서 거슬러 올라가 책 이름 찾기
+  // 뼈대 값에서 책이름만 추출 (예: "요한일서 1" → "요한일서", "역대상17-18" → "역대상")
+  function extractBookName(val) {
+    if (!val) return '';
+    // 한글+숫자 혼합 없이 한글만 (공백 전까지)
+    return val.replace(/\s*[\d\-~]+.*$/, '').trim();
+  }
+
   function findBookName(m, d, colIndex) {
     for (let i = 0; i < 60; i++) {
       let pm = m, pd = d - i;
       while (pd < 1) { pm--; if (pm < 1) pm = 12; pd += new Date(2026, pm, 0).getDate(); }
       const prev = BIBLE_READING[`${pm}-${pd}`];
-      if (prev && prev[colIndex]) return prev[colIndex];
+      if (prev && prev[colIndex]) return extractBookName(prev[colIndex]);
     }
     return '';
   }
 
   function fullPassage(main, sub, colIndex) {
-    const bookName = main || findBookName(month, day, colIndex);
-    const chapter = sub || '';
+    const mainBookName = main ? extractBookName(main) : '';
+    const bookName = mainBookName || findBookName(month, day, colIndex);
+    // chapter: sub 우선, 없으면 main에서 숫자 부분 추출
+    const chapterFromMain = main ? main.replace(/^[가-힣\s]+/, '').trim() : '';
+    const chapter = sub || chapterFromMain;
     if (!bookName && !chapter) return '';
-    if (bookName && chapter) return `${bookName} ${chapter}`;
-    return bookName || chapter;
+    const chapterDisplay = chapter.replace(/-/g, '~');
+    if (bookName && chapterDisplay) return `${bookName} ${chapterDisplay}장`;
+    return bookName || chapterDisplay;
   }
 
   const qtFull = fullPassage(qtMain, qtSub, 0);
