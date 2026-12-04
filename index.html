@@ -465,7 +465,7 @@ async function loadFeatured() {
     document.getElementById('featuredSection').style.display = '';
     document.getElementById('featuredList').innerHTML = items.map(item => {
       const videoId = extractVideoId(item.url);
-      const thumb = videoId ? `https://img.youtube.com/vi/${videoId}/mqdefault.jpg` : '';
+      const thumb = videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : '';
       return `
         <div class="featured-card">
           <div class="featured-thumb" onclick="playFeatured(this, '${videoId}')">
