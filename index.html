@@ -158,6 +158,34 @@
   .memory-ref { font-size: 11px; font-weight: 600; color: var(--gold); white-space: nowrap; min-width: 70px; padding-top: 1px; }
   .memory-text { font-size: 14px; color: var(--navy); line-height: 1.8; }
 
+  /* 추천영상 */
+  .featured-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .featured-thumb {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background: var(--navy);
+    cursor: pointer;
+  }
+  .featured-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .featured-play {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.25);
+    transition: background 0.2s;
+  }
+  .featured-thumb:hover .featured-play { background: rgba(0,0,0,0.4); }
+  .featured-play svg { width: 56px; height: 56px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4)); }
+  .featured-info { padding: 16px 20px; }
+  .featured-date { font-size: 11px; color: var(--gold); font-weight: 500; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .featured-title { font-family: 'Noto Serif KR', serif; font-size: 15px; font-weight: 600; color: var(--navy); line-height: 1.5; }
+  .featured-iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+
   /* 바로가기 */
   .shortcut-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
   .shortcut-card {
@@ -264,6 +292,14 @@
   </div>
   <div class="bulletin-list" id="memoryList">
     <div class="status"><div class="spinner"></div>암송구절을 불러오는 중…</div>
+  </div>
+
+  <!-- 추천영상 -->
+  <div id="featuredSection" style="display:none; margin-top:40px;">
+    <div class="section-header">
+      <div class="section-title">추천영상</div>
+    </div>
+    <div id="featuredList" class="bulletin-list"></div>
   </div>
   </div>
 
@@ -405,6 +441,60 @@ document.addEventListener('click', function(e) {
 
 loadBulletin();
 loadMemory();
+loadFeatured();
+
+const FEATURED_SHEET_ID = '1Lkql_LHbPZXQxsmkmBKhJCDozRYhsqSxOTpeTMRgRKI';
+const FEATURED_URL = `https://docs.google.com/spreadsheets/d/${FEATURED_SHEET_ID}/gviz/tq?tqx=out:json`;
+
+async function loadFeatured() {
+  try {
+    const res = await fetch(FEATURED_URL);
+    const text = await res.text();
+    const json = JSON.parse(text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\)/)[1]);
+    const rows = json.table?.rows || [];
+    if (rows.length === 0) return;
+
+    const items = rows.map(r => ({
+      date:  r.c[0]?.v || '',
+      title: r.c[1]?.v || '',
+      url:   r.c[2]?.v || ''
+    })).filter(i => i.url);
+
+    if (items.length === 0) return;
+
+    document.getElementById('featuredSection').style.display = '';
+    document.getElementById('featuredList').innerHTML = items.map(item => {
+      const videoId = extractVideoId(item.url);
+      const thumb = videoId ? `https://img.youtube.com/vi/${videoId}/mqdefault.jpg` : '';
+      return `
+        <div class="featured-card">
+          <div class="featured-thumb" onclick="playFeatured(this, '${videoId}')">
+            ${thumb ? `<img src="${thumb}" alt="${item.title}">` : ''}
+            <div class="featured-play">
+              <svg viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="34" cy="34" r="34" fill="white" fill-opacity="0.9"/>
+                <polygon points="27,20 54,34 27,48" fill="#1A2744"/>
+              </svg>
+            </div>
+          </div>
+          <div class="featured-info">
+            <div class="featured-date">${item.date}</div>
+            <div class="featured-title">${item.title}</div>
+          </div>
+        </div>`;
+    }).join('');
+  } catch(e) {}
+}
+
+function extractVideoId(url) {
+  const m = url.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
+function playFeatured(el, videoId) {
+  if (!videoId) return;
+  el.innerHTML = `<iframe class="featured-iframe" src="https://www.youtube.com/embed/${videoId}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+}
 </script>
 </body>
 </html>
