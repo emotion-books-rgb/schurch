@@ -183,16 +183,16 @@
   }
   .bible-reading-row:last-child { border-bottom: none; }
   .bible-reading-label {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     color: var(--white);
     background: var(--navy);
     border-radius: 4px;
-    padding: 3px 7px;
+    padding: 5px 12px;
     white-space: nowrap;
-    min-width: 60px;
+    min-width: 50px;
     text-align: center;
-    line-height: 1.6;
+    line-height: 1.4;
   }
   .bible-reading-label.qt { background: var(--gold); }
   .bible-reading-passages {
@@ -551,36 +551,45 @@ function loadBibleReading() {
 
   const [qtMain, qtSub, tdMain, tdSub] = data;
 
-  function renderPassage(main, sub) {
-    if (!main && !sub) return '';
-    if (main && sub) return `<span class="main">${main}</span> <span class="sub">/ ${sub}</span>`;
-    return `<span class="main">${main || sub}</span>`;
+  // 책 이름이 비어있으면 이전 날짜에서 거슬러 올라가 책 이름 찾기
+  function findBookName(m, d, colIndex) {
+    for (let i = 0; i < 60; i++) {
+      let pm = m, pd = d - i;
+      while (pd < 1) { pm--; if (pm < 1) pm = 12; pd += new Date(2026, pm, 0).getDate(); }
+      const prev = BIBLE_READING[`${pm}-${pd}`];
+      if (prev && prev[colIndex]) return prev[colIndex];
+    }
+    return '';
   }
+
+  function fullPassage(main, sub, colIndex) {
+    const bookName = main || findBookName(month, day, colIndex);
+    const chapter = sub || '';
+    if (!bookName && !chapter) return '';
+    if (bookName && chapter) return `${bookName} ${chapter}`;
+    return bookName || chapter;
+  }
+
+  const qtFull = fullPassage(qtMain, qtSub, 0);
+  const tdFull = fullPassage(tdMain, tdSub, 2);
 
   let rows = '';
-
-  // 큐티 (신약)
-  const qtPassage = renderPassage(qtMain, qtSub);
-  if (qtPassage) {
+  if (qtFull) {
     rows += `<div class="bible-reading-row">
-      <div class="bible-reading-label qt">큐티<br>신약</div>
-      <div class="bible-reading-passages">${qtPassage}</div>
+      <div class="bible-reading-label qt">신약</div>
+      <div class="bible-reading-passages"><span class="main">${qtFull}</span></div>
     </div>`;
   }
-
-  // 통독 (구약)
-  const tdPassage = renderPassage(tdMain, tdSub);
-  if (tdPassage) {
+  if (tdFull) {
     rows += `<div class="bible-reading-row">
-      <div class="bible-reading-label">통독<br>구약</div>
-      <div class="bible-reading-passages">${tdPassage}</div>
+      <div class="bible-reading-label">구약</div>
+      <div class="bible-reading-passages"><span class="main">${tdFull}</span></div>
     </div>`;
   }
 
   card.innerHTML = `
     <div class="bible-reading-date">📖 ${dateStr} 오늘의 연대기 성경읽기</div>
     ${rows}
-    <div style="margin-top:10px;font-size:11px;color:var(--text-sub);">출처: Jongtae Choi (missionworld.net)</div>
   `;
 }
 
