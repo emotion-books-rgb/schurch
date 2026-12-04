@@ -551,23 +551,29 @@ function loadBibleReading() {
 
   const [qtMain, qtSub, tdMain, tdSub] = data;
 
+  function renderPassage(main, sub) {
+    if (!main && !sub) return '';
+    if (main && sub) return `<span class="main">${main}</span> <span class="sub">/ ${sub}</span>`;
+    return `<span class="main">${main || sub}</span>`;
+  }
+
   let rows = '';
 
   // 큐티 (신약)
-  const qtText = [qtMain, qtSub].filter(Boolean).join(' / ');
-  if (qtText) {
+  const qtPassage = renderPassage(qtMain, qtSub);
+  if (qtPassage) {
     rows += `<div class="bible-reading-row">
       <div class="bible-reading-label qt">큐티<br>신약</div>
-      <div class="bible-reading-passages"><span class="main">${qtMain || ''}</span>${qtSub ? ' <span class="sub">/ '+qtSub+'</span>' : ''}</div>
+      <div class="bible-reading-passages">${qtPassage}</div>
     </div>`;
   }
 
   // 통독 (구약)
-  const tdText = [tdMain, tdSub].filter(Boolean).join(' / ');
-  if (tdText) {
+  const tdPassage = renderPassage(tdMain, tdSub);
+  if (tdPassage) {
     rows += `<div class="bible-reading-row">
       <div class="bible-reading-label">통독<br>구약</div>
-      <div class="bible-reading-passages"><span class="main">${tdMain || ''}</span>${tdSub ? ' <span class="sub">/ '+tdSub+'</span>' : ''}</div>
+      <div class="bible-reading-passages">${tdPassage}</div>
     </div>`;
   }
 
