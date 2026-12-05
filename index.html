@@ -204,6 +204,64 @@
   .bible-reading-passages .main { font-weight: 600; }
   .bible-reading-passages .sub { color: var(--text-sub); font-size: 13px; }
 
+  /* 실시간 예배현황 */
+  .live-card {
+    background: var(--white);
+    border: 2px solid #e53935;
+    border-radius: 10px;
+    overflow: hidden;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.2s;
+  }
+  .live-card:hover { box-shadow: 0 4px 16px rgba(229,57,53,0.18); }
+  .live-thumb {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    background: #000;
+  }
+  .live-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .live-badge {
+    position: absolute;
+    top: 10px; left: 10px;
+    background: #e53935;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .live-badge::before {
+    content: '';
+    display: inline-block;
+    width: 7px; height: 7px;
+    background: #fff;
+    border-radius: 50%;
+    animation: livePulse 1.2s infinite;
+  }
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .live-info {
+    padding: 14px 16px;
+  }
+  .live-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .live-viewers {
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+
   /* 추천영상 */
   .featured-card {
     background: var(--white);
@@ -330,6 +388,14 @@
       <div class="section-title">행사안내</div>
     </div>
     <div id="eventList" class="bulletin-list"></div>
+  </div>
+
+  <!-- 실시간 예배현황 -->
+  <div id="liveSection" style="display:none; margin-top:40px;">
+    <div class="section-header">
+      <div class="section-title">실시간 예배현황</div>
+    </div>
+    <div id="liveCard" class="bulletin-list"></div>
   </div>
 
   <!-- 주보 -->
@@ -882,6 +948,7 @@ loadBulletin();
 loadBibleReading();
 loadMemory();
 loadFeatured();
+loadLiveStatus();
 
 function loadBibleReading() {
   const now = new Date();
@@ -972,6 +1039,50 @@ function loadBibleReading() {
   `;
 }
 
+
+async function loadLiveStatus() {
+  const API_KEY = 'AIzaSyAtXb5ByorpX1zB2a1P-yLLDzwI-aszJ9g';
+  const CHANNEL_ID = 'UCh7gqGEY3CpxIj8ccGXcNUQ';
+  const section = document.getElementById('liveSection');
+  const card = document.getElementById('liveCard');
+
+  async function checkLive() {
+    try {
+      const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${CHANNEL_ID}&eventType=live&type=video&key=${API_KEY}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      const items = data.items || [];
+
+      if (items.length > 0) {
+        const item = items[0];
+        const videoId = item.id.videoId;
+        const title = item.snippet.title;
+        const thumb = item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.default?.url || '';
+
+        card.innerHTML = `
+          <a href="https://www.youtube.com/watch?v=${videoId}" target="_blank" rel="noopener" class="live-card">
+            <div class="live-thumb">
+              <img src="${thumb}" alt="${title}" loading="lazy">
+              <div class="live-badge">LIVE</div>
+            </div>
+            <div class="live-info">
+              <div class="live-title">${title}</div>
+              <div class="live-viewers">▶ 탭하여 실시간 예배 참여하기</div>
+            </div>
+          </a>`;
+        section.style.display = '';
+      } else {
+        section.style.display = 'none';
+      }
+    } catch (e) {
+      section.style.display = 'none';
+    }
+  }
+
+  await checkLive();
+  // 2분마다 재확인
+  setInterval(checkLive, 2 * 60 * 1000);
+}
 
 async function loadEvents() {
   try {
