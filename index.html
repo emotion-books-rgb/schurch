@@ -905,19 +905,48 @@ function loadBibleReading() {
 
   function formatPassage(val) {
     if (!val) return '';
-    // 절 형식(콜론 포함) → 그대로 반환 (예: "마가복음 1:1-13")
-    if (val.includes(':')) return val;
-    // 한글 책 이름 + 숫자 범위 형식 처리
-    // 예: "요한일서 3" → "요한일서 3장"
-    // 예: "역대상 26-27" → "역대상 26~27장"
-    // 예: "역대상17-18" → "역대상 17~18장" (공백 없는 경우)
-    const m = val.match(/^([가-힣]+)\s*([\d\-~,]+(?:,[\d\-~]+)*)$/);
-    if (m) {
-      const book = m[1];
-      const chapter = m[2].replace(/-/g, '~');
-      return `${book} ${chapter}장`;
+
+    // 한 구절(책이름+장/절)을 포맷하는 내부 함수
+    function formatSingle(s) {
+      s = s.trim();
+      if (!s) return '';
+      // 절 형식(콜론) → 그대로 (예: "마가복음 1:1-13")
+      if (s.includes(':')) return s;
+      // 책이름 + 숫자 패턴 (예: "시편 78", "역대상 26-27", "신명기1")
+      const m = s.match(/^([가-힣]+)\s*([\d\-~,]+(?:[,\-~][\d\-~,]+)*)$/);
+      if (m) {
+        const book = m[1];
+        const nums = m[2].replace(/-/g, '~');
+        const unit = book === '시편' ? '편' : '장';
+        return `${book} ${nums}${unit}`;
+      }
+      return s;
     }
-    return val.replace(/-/g, '~');
+
+    // "/" 구분자로 여러 책이 함께 있는 경우 (예: "신명기 33-34 / 시편 90")
+    // 또는 공백만으로 구분된 경우 (예: "신명기 1 시편 78") → 한글책이름 등장 시 분리
+    // 먼저 "/" 기준으로 나누기
+    let parts;
+    if (val.includes('/')) {
+      parts = val.split('/').map(p => p.trim()).filter(Boolean);
+    } else {
+      // 공백으로 연결된 복수 책: 한글이 나오면 새 항목 시작
+      // 예: "신명기 1 시편 78" → ["신명기 1", "시편 78"]
+      parts = [];
+      let cur = '';
+      const tokens = val.trim().split(/\s+/);
+      for (const t of tokens) {
+        if (/^[가-힣]/.test(t) && cur) {
+          parts.push(cur.trim());
+          cur = t;
+        } else {
+          cur += (cur ? ' ' : '') + t;
+        }
+      }
+      if (cur) parts.push(cur.trim());
+    }
+
+    return parts.map(formatSingle).filter(Boolean).join(' / ');
   }
 
   let rows = '';
