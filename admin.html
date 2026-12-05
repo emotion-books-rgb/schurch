@@ -41,64 +41,41 @@
     border: 1px solid var(--border);
     border-left: 4px solid var(--gold);
     border-radius: 8px;
-    padding: 20px 24px;
-    margin-bottom: 32px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
     font-size: 13px;
     color: #3a4a6a;
     line-height: 1.8;
   }
-  .guide-card h3 { font-size: 14px; color: var(--navy); margin-bottom: 10px; font-weight: 600; }
+  .guide-card h3 { font-size: 14px; color: var(--navy); margin-bottom: 8px; font-weight: 600; }
   .guide-card a { color: var(--navy-mid); font-weight: 600; }
 
   /* 현재 주보 목록 */
   .section-label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-sub);
-    letter-spacing: 0.5px;
-    margin-bottom: 12px;
-    text-transform: uppercase;
+    font-size: 13px; font-weight: 600; color: var(--text-sub);
+    letter-spacing: 0.5px; margin-bottom: 12px; text-transform: uppercase;
   }
 
-  .bulletin-list {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 36px;
-  }
+  .bulletin-list { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 36px; }
   .bulletin-list-header {
-    background: var(--navy);
-    color: #fff;
-    display: grid;
-    grid-template-columns: 130px 1fr 80px;
-    padding: 12px 20px;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.3px;
+    background: var(--navy); color: #fff;
+    display: grid; grid-template-columns: 130px 1fr 120px;
+    padding: 12px 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.3px;
   }
   .bulletin-item {
-    display: grid;
-    grid-template-columns: 130px 1fr 80px;
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--border);
-    align-items: center;
-    font-size: 14px;
-    transition: background 0.15s;
+    display: grid; grid-template-columns: 130px 1fr 120px;
+    padding: 14px 20px; border-bottom: 1px solid var(--border);
+    align-items: center; font-size: 14px; transition: background 0.15s;
   }
   .bulletin-item:last-child { border-bottom: none; }
   .bulletin-item:hover { background: #faf8f4; }
   .bulletin-date { color: var(--text-sub); font-size: 13px; }
-  .bulletin-title { font-weight: 500; color: var(--navy); }
+  .bulletin-title { font-weight: 500; color: var(--navy); padding-right: 12px; }
   .bulletin-actions { display: flex; gap: 6px; justify-content: flex-end; }
   .btn-sm {
-    padding: 4px 10px;
-    font-size: 11px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-family: 'Noto Sans KR', sans-serif;
-    font-weight: 500;
+    padding: 4px 10px; font-size: 11px; border: none;
+    border-radius: 4px; cursor: pointer;
+    font-family: 'Noto Sans KR', sans-serif; font-weight: 500;
   }
   .btn-edit { background: var(--navy); color: #fff; }
   .btn-del { background: #fdf0f0; color: var(--red); border: 1px solid #f5c6c6; }
@@ -109,89 +86,80 @@
   .empty-state .icon { font-size: 40px; margin-bottom: 12px; }
   .empty-state p { font-size: 14px; }
 
-  /* 등록 폼 */
-  .form-card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 32px;
-  }
-  .form-card-header {
-    background: var(--navy-mid);
-    color: #fff;
-    padding: 14px 24px;
-    font-size: 14px;
-    font-weight: 600;
-    font-family: 'Noto Serif KR', serif;
-  }
+  /* 등록/수정 폼 */
+  .form-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 32px; }
+  .form-card-header { background: var(--navy-mid); color: #fff; padding: 14px 24px; font-size: 14px; font-weight: 600; font-family: 'Noto Serif KR', serif; }
   .form-body { padding: 28px 24px; }
   .form-group { margin-bottom: 20px; }
   .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 7px; }
   .form-label .req { color: var(--gold); margin-left: 2px; }
   .form-input, .form-textarea {
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 10px 14px;
-    font-size: 14px;
-    font-family: 'Noto Sans KR', sans-serif;
-    color: var(--text-main);
-    background: #fafaf8;
-    transition: border-color 0.2s;
-    outline: none;
+    width: 100%; border: 1px solid var(--border); border-radius: 6px;
+    padding: 10px 14px; font-size: 14px;
+    font-family: 'Noto Sans KR', sans-serif; color: var(--text-main);
+    background: #fafaf8; transition: border-color 0.2s; outline: none;
   }
   .form-input:focus, .form-textarea:focus { border-color: var(--navy-mid); background: #fff; }
-  .form-textarea { min-height: 160px; resize: vertical; line-height: 1.7; }
+  .form-textarea { min-height: 320px; resize: vertical; line-height: 1.8; }
   .form-hint { font-size: 12px; color: var(--text-sub); margin-top: 5px; }
 
   .form-actions { display: flex; gap: 10px; justify-content: flex-end; padding-top: 4px; }
   .btn-primary {
-    padding: 10px 28px;
-    background: var(--navy);
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: 'Noto Sans KR', sans-serif;
-    transition: background 0.2s;
+    padding: 10px 28px; background: var(--navy); color: #fff;
+    border: none; border-radius: 6px; font-size: 14px; font-weight: 600;
+    cursor: pointer; font-family: 'Noto Sans KR', sans-serif; transition: background 0.2s;
   }
   .btn-primary:hover { background: var(--navy-mid); }
+  .btn-primary:disabled { background: #aaa; cursor: not-allowed; }
   .btn-secondary {
-    padding: 10px 20px;
-    background: #fff;
-    color: var(--text-sub);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    font-size: 14px;
-    cursor: pointer;
-    font-family: 'Noto Sans KR', sans-serif;
+    padding: 10px 20px; background: #fff; color: var(--text-sub);
+    border: 1px solid var(--border); border-radius: 6px; font-size: 14px;
+    cursor: pointer; font-family: 'Noto Sans KR', sans-serif;
   }
+  .btn-secondary:hover { background: #f5f0e8; }
+
+  /* GAS 연동 상태 */
+  .gas-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; padding: 4px 10px; border-radius: 20px; margin-bottom: 20px;
+  }
+  .gas-status.ok { background: #e8f5ed; color: var(--green); border: 1px solid #b8dfca; }
+  .gas-status.warn { background: #fff8e8; color: #a06000; border: 1px solid #f0d080; }
+  .gas-status.err { background: #fdf0f0; color: var(--red); border: 1px solid #f5c6c6; }
+  .gas-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  /* 모달 */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 200; align-items: center; justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: #fff; border-radius: 10px; padding: 28px 32px;
+    max-width: 420px; width: 90%; text-align: center;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+  }
+  .modal h3 { font-family: 'Noto Serif KR', serif; font-size: 18px; color: var(--navy); margin-bottom: 10px; }
+  .modal p { font-size: 14px; color: var(--text-sub); margin-bottom: 24px; line-height: 1.6; }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; }
 
   /* 알림 */
   .toast {
-    display: none;
-    position: fixed;
-    bottom: 28px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--navy);
-    color: #fff;
-    padding: 12px 24px;
-    border-radius: 8px;
-    font-size: 13px;
-    z-index: 999;
-    border-left: 4px solid var(--gold);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    white-space: nowrap;
+    display: none; position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+    background: var(--navy); color: #fff; padding: 12px 24px; border-radius: 8px;
+    font-size: 13px; z-index: 999; border-left: 4px solid var(--gold);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3); white-space: nowrap;
   }
   .toast.show { display: block; }
+  .toast.success { border-left-color: #2d7a4f; }
+  .toast.error { border-left-color: var(--red); }
+
+  /* 로딩 스피너 */
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
   @media(max-width:580px) {
-    .bulletin-list-header, .bulletin-item { grid-template-columns: 100px 1fr; }
-    .bulletin-list-header span:last-child, .bulletin-actions { display: none; }
+    .bulletin-list-header, .bulletin-item { grid-template-columns: 100px 1fr 90px; }
   }
 </style>
 </head>
@@ -204,20 +172,106 @@
 
 <div class="container">
   <h1 class="page-title">주보 관리</h1>
-  <p class="page-sub">구글 시트에서 주보를 관리합니다. 아래 링크에서 직접 수정하세요.</p>
+  <p class="page-sub">주보를 직접 입력하고 수정할 수 있습니다.</p>
 
-  <div class="guide-card">
-    <h3>📋 주보 관리 방법</h3>
-    <p>주보는 <a href="https://docs.google.com/spreadsheets/d/1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0/edit" target="_blank">구글 시트 바로가기 ↗</a>에서 직접 편집할 수 있습니다.</p>
-    <p style="margin-top:8px;">• <strong>A열</strong>: 날짜 (예: 2024-12-01)<br>
-    • <strong>B열</strong>: 제목 (예: 2024년 12월 첫째 주 주보)<br>
-    • <strong>C열</strong>: 내용 (텍스트로 작성)</p>
-    <p style="margin-top:8px; color:#888;">시트를 저장하면 메인 홈페이지의 주보가 자동으로 업데이트됩니다.</p>
+  <!-- GAS 연동 안내 -->
+  <div class="guide-card" id="gasGuide">
+    <h3>⚙️ Apps Script 웹앱 연동</h3>
+    <p>주보를 직접 입력하려면 Google Apps Script 웹앱 URL을 아래에 입력하세요.<br>
+    한 번 저장하면 브라우저에 기억되어 다음에는 바로 사용할 수 있습니다.</p>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <input type="text" id="gasUrlInput" class="form-input" style="flex:1;"
+        placeholder="https://script.google.com/macros/s/…/exec" />
+      <button class="btn-primary" style="padding:10px 16px;white-space:nowrap;" onclick="saveGasUrl()">저장</button>
+    </div>
+    <p style="margin-top:8px;font-size:12px;color:#888;">
+      아직 웹앱이 없다면 아래 <strong>Apps Script 설정 방법</strong>을 참고하세요.
+      · <a href="https://docs.google.com/spreadsheets/d/1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0/edit" target="_blank">구글 시트 직접 편집 ↗</a>도 가능합니다.
+    </p>
   </div>
 
-  <p class="section-label">현재 등록된 주보</p>
+  <!-- Apps Script 설정 가이드 (접힘) -->
+  <details style="margin-bottom:28px;">
+    <summary style="font-size:13px;font-weight:600;color:var(--text-sub);cursor:pointer;padding:10px 0;">
+      📖 Apps Script 설정 방법 (처음 1회)
+    </summary>
+    <div class="guide-card" style="margin-top:12px;margin-bottom:0;">
+      <ol style="padding-left:18px;line-height:2;">
+        <li><a href="https://docs.google.com/spreadsheets/d/1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0/edit" target="_blank">구글 시트 ↗</a>를 열고 <strong>확장 프로그램 → Apps Script</strong>를 클릭하세요.</li>
+        <li>기존 코드를 모두 지우고 아래 코드를 붙여넣으세요.</li>
+        <li><strong>배포 → 새 배포</strong>를 클릭하고, 유형: <strong>웹 앱</strong>, 액세스: <strong>모든 사용자</strong>로 설정 후 배포하세요.</li>
+        <li>생성된 웹앱 URL을 복사해서 위 입력칸에 붙여넣으세요.</li>
+      </ol>
+      <details style="margin-top:14px;">
+        <summary style="font-size:12px;font-weight:600;color:var(--navy);cursor:pointer;">Apps Script 코드 보기</summary>
+        <pre style="margin-top:10px;background:#f4f4f4;padding:14px;border-radius:6px;font-size:11px;overflow-x:auto;line-height:1.6;"><code>const SHEET_ID = '1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0';
+const SHEET_NAME = 'Sheet1';
 
-  <div class="bulletin-list" id="bulletinList">
+function doGet(e) {
+  return handleRequest(e);
+}
+function doPost(e) {
+  return handleRequest(e);
+}
+
+function handleRequest(e) {
+  const params = e.parameter;
+  const action = params.action;
+  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_NAME);
+  let result = {};
+
+  try {
+    if (action === 'list') {
+      const data = sheet.getDataRange().getValues();
+      const rows = data.map((r, i) => ({ row: i + 1, date: r[0], title: r[1], content: r[2] }));
+      result = { ok: true, data: rows };
+
+    } else if (action === 'add') {
+      const date = params.date || '';
+      const title = params.title || '';
+      const content = params.content || '';
+      sheet.appendRow([date, title, content]);
+      result = { ok: true, message: '등록되었습니다.' };
+
+    } else if (action === 'update') {
+      const row = parseInt(params.row);
+      const date = params.date || '';
+      const title = params.title || '';
+      const content = params.content || '';
+      sheet.getRange(row, 1, 1, 3).setValues([[date, title, content]]);
+      result = { ok: true, message: '수정되었습니다.' };
+
+    } else if (action === 'delete') {
+      const row = parseInt(params.row);
+      sheet.deleteRow(row);
+      result = { ok: true, message: '삭제되었습니다.' };
+
+    } else {
+      result = { ok: false, message: '알 수 없는 action' };
+    }
+  } catch(err) {
+    result = { ok: false, message: err.toString() };
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify(result))
+    .setMimeType(ContentService.MimeType.JSON);
+}</code></pre>
+      </details>
+    </div>
+  </details>
+
+  <!-- 연동 상태 표시 -->
+  <div id="gasStatusWrap" style="display:none;margin-bottom:16px;">
+    <span class="gas-status" id="gasStatus">
+      <span class="gas-dot"></span>
+      <span id="gasStatusText">연결 확인 중...</span>
+    </span>
+  </div>
+
+  <p class="section-label">등록된 주보</p>
+
+  <div class="bulletin-list">
     <div class="bulletin-list-header">
       <span>날짜</span>
       <span>제목</span>
@@ -231,16 +285,49 @@
     </div>
   </div>
 
+  <!-- 등록/수정 폼 -->
   <div class="form-card" id="formCard">
-    <div class="form-card-header" id="formTitle">➕ 새 주보 등록 (구글 시트에 직접 추가)</div>
+    <div class="form-card-header" id="formTitle">➕ 새 주보 등록</div>
     <div class="form-body">
-      <div class="guide-card" style="margin-bottom: 20px;">
-        <p>주보는 <a href="https://docs.google.com/spreadsheets/d/1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0/edit" target="_blank"><strong>구글 시트에서 직접 추가</strong> ↗</a>하세요. 새 행을 추가하고 A열(날짜), B열(제목), C열(내용)을 입력하면 자동으로 반영됩니다.</p>
+      <input type="hidden" id="editRow" value="">
+
+      <div class="form-group">
+        <label class="form-label" for="inDate">날짜 <span class="req">*</span></label>
+        <input type="date" id="inDate" class="form-input" />
+        <p class="form-hint">예: 2024-12-01 (주일 날짜)</p>
       </div>
-      <a href="https://docs.google.com/spreadsheets/d/1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0/edit" target="_blank" class="btn-primary" style="display:inline-block; text-decoration:none; text-align:center;">구글 시트 열기 ↗</a>
+
+      <div class="form-group">
+        <label class="form-label" for="inTitle">제목 <span class="req">*</span></label>
+        <input type="text" id="inTitle" class="form-input" placeholder="예: 2024년 12월 첫째 주 주보" maxlength="100" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inContent">내용 <span class="req">*</span></label>
+        <textarea id="inContent" class="form-textarea"
+          placeholder="주보 내용을 입력하세요.&#10;&#10;예)&#10;[예배 순서]&#10;묵도, 찬송, 대표기도, 성경봉독, 설교, 광고, 헌금, 축도&#10;&#10;[이번 주 말씀]&#10;제목: ...&#10;본문: ...&#10;&#10;[교회 소식]&#10;..."></textarea>
+        <p class="form-hint">줄바꿈, 들여쓰기 모두 가능합니다.</p>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-secondary" id="cancelBtn" onclick="cancelEdit()" style="display:none;">취소</button>
+        <button class="btn-primary" id="submitBtn" onclick="submitForm()">등록하기</button>
+      </div>
     </div>
   </div>
 
+</div>
+
+<!-- 삭제 확인 모달 -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal">
+    <h3>주보를 삭제할까요?</h3>
+    <p id="deleteModalDesc">삭제하면 복구할 수 없습니다.</p>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeDeleteModal()">취소</button>
+      <button class="btn-primary" id="confirmDeleteBtn" style="background:var(--red);" onclick="confirmDelete()">삭제</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -248,49 +335,252 @@
 <script>
 const SHEET_ID = '1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0';
 const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=Sheet1`;
+const GAS_KEY = 'sdmc_gas_url';
 
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3000);
-}
+let gasUrl = '';
+let deleteTargetRow = null;
+let allBulletins = [];
 
-async function loadBulletins() {
-  const container = document.getElementById('bulletinItems');
-  try {
-    const res = await fetch(SHEET_URL);
-    const text = await res.text();
-    const json = JSON.parse(text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\)/)[1]);
-    const rows = json.table.rows;
-
-    if (!rows || rows.length === 0) {
-      container.innerHTML = '<div class="empty-state"><div class="icon">📄</div><p>등록된 주보가 없습니다.</p></div>';
-      return;
-    }
-
-    const items = rows.map((row, i) => {
-      const date = row.c[0]?.v || '';
-      const title = row.c[1]?.v || '';
-      return `
-        <div class="bulletin-item">
-          <span class="bulletin-date">${date}</span>
-          <span class="bulletin-title">${title}</span>
-          <div class="bulletin-actions">
-            <button class="btn-sm btn-edit" onclick="openSheet()">수정</button>
-          </div>
-        </div>`;
-    }).reverse().join('');
-    container.innerHTML = items;
-  } catch(e) {
-    container.innerHTML = '<div class="empty-state"><div class="icon">⚠️</div><p>주보를 불러올 수 없습니다.<br>구글 시트가 공개로 설정되어 있는지 확인하세요.</p></div>';
+// ───── GAS URL 관리 ─────
+function loadGasUrl() {
+  gasUrl = localStorage.getItem(GAS_KEY) || '';
+  if (gasUrl) {
+    document.getElementById('gasUrlInput').value = gasUrl;
+    document.getElementById('gasGuide').style.display = 'none';
+    document.getElementById('gasStatusWrap').style.display = 'block';
+    checkGasConnection();
   }
 }
 
-function openSheet() {
+function saveGasUrl() {
+  const val = document.getElementById('gasUrlInput').value.trim();
+  if (!val || !val.startsWith('https://script.google.com')) {
+    showToast('올바른 Apps Script 웹앱 URL을 입력하세요.', 'error');
+    return;
+  }
+  gasUrl = val;
+  localStorage.setItem(GAS_KEY, gasUrl);
+  document.getElementById('gasGuide').style.display = 'none';
+  document.getElementById('gasStatusWrap').style.display = 'block';
+  showToast('저장되었습니다!', 'success');
+  loadBulletins();
+}
+
+async function checkGasConnection() {
+  const el = document.getElementById('gasStatus');
+  const txt = document.getElementById('gasStatusText');
+  el.className = 'gas-status warn';
+  txt.textContent = '연결 확인 중...';
+  try {
+    const res = await callGas({ action: 'list' });
+    if (res.ok) {
+      el.className = 'gas-status ok';
+      txt.textContent = 'Apps Script 연결됨';
+    } else {
+      el.className = 'gas-status err';
+      txt.textContent = '연결 실패: ' + res.message;
+    }
+  } catch {
+    el.className = 'gas-status err';
+    txt.textContent = 'Apps Script 연결 오류';
+  }
+}
+
+// ───── GAS 호출 ─────
+async function callGas(params) {
+  const url = new URL(gasUrl);
+  Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+  const res = await fetch(url.toString());
+  return res.json();
+}
+
+// ───── 주보 목록 ─────
+async function loadBulletins() {
+  const container = document.getElementById('bulletinItems');
+
+  if (gasUrl) {
+    // GAS로 불러오기
+    try {
+      container.innerHTML = '<div class="empty-state"><div class="icon">⏳</div><p>불러오는 중...</p></div>';
+      const res = await callGas({ action: 'list' });
+      if (!res.ok) throw new Error(res.message);
+      allBulletins = res.data.filter(r => r.date || r.title);
+      renderBulletins(container);
+    } catch(e) {
+      container.innerHTML = `<div class="empty-state"><div class="icon">⚠️</div><p>불러오기 실패: ${e.message}</p></div>`;
+    }
+  } else {
+    // GAS 없을 때 → 공개 시트로 읽기 전용 조회
+    try {
+      const res = await fetch(SHEET_URL);
+      const text = await res.text();
+      const json = JSON.parse(text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\)/)[1]);
+      const rows = json.table?.rows || [];
+      allBulletins = rows.map((row, i) => ({
+        row: i + 1,
+        date: row.c[0]?.v || '',
+        title: row.c[1]?.v || '',
+        content: row.c[2]?.v || ''
+      })).filter(r => r.date || r.title);
+      renderBulletins(container, true); // readOnly
+    } catch {
+      container.innerHTML = '<div class="empty-state"><div class="icon">⚠️</div><p>불러올 수 없습니다.<br>구글 시트가 공개로 설정되어 있는지 확인하세요.</p></div>';
+    }
+  }
+}
+
+function renderBulletins(container, readOnly = false) {
+  if (!allBulletins.length) {
+    container.innerHTML = '<div class="empty-state"><div class="icon">📄</div><p>등록된 주보가 없습니다.</p></div>';
+    return;
+  }
+  const sorted = [...allBulletins].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  container.innerHTML = sorted.map(b => `
+    <div class="bulletin-item">
+      <span class="bulletin-date">${formatDate(b.date)}</span>
+      <span class="bulletin-title">${escHtml(b.title)}</span>
+      <div class="bulletin-actions">
+        ${readOnly
+          ? `<button class="btn-sm btn-edit" onclick="openSheetEdit()">시트에서 편집</button>`
+          : `<button class="btn-sm btn-edit" onclick="editBulletin(${b.row})">수정</button>
+             <button class="btn-sm btn-del" onclick="askDelete(${b.row}, '${escAttr(b.title)}')">삭제</button>`
+        }
+      </div>
+    </div>`).join('');
+}
+
+function formatDate(d) {
+  if (!d) return '';
+  // Date 타입 처리 (gviz)
+  if (typeof d === 'string') return d;
+  return d;
+}
+function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escAttr(s) { return String(s).replace(/'/g,"\\'"); }
+
+// ───── 폼 ─────
+function resetForm() {
+  document.getElementById('editRow').value = '';
+  document.getElementById('inDate').value = '';
+  document.getElementById('inTitle').value = '';
+  document.getElementById('inContent').value = '';
+  document.getElementById('formTitle').textContent = '➕ 새 주보 등록';
+  document.getElementById('submitBtn').textContent = '등록하기';
+  document.getElementById('cancelBtn').style.display = 'none';
+}
+
+function editBulletin(row) {
+  const b = allBulletins.find(x => x.row === row);
+  if (!b) return;
+  document.getElementById('editRow').value = row;
+  document.getElementById('inDate').value = b.date || '';
+  document.getElementById('inTitle').value = b.title || '';
+  document.getElementById('inContent').value = b.content || '';
+  document.getElementById('formTitle').textContent = '✏️ 주보 수정';
+  document.getElementById('submitBtn').textContent = '수정 저장';
+  document.getElementById('cancelBtn').style.display = 'inline-block';
+  document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function cancelEdit() {
+  resetForm();
+}
+
+async function submitForm() {
+  if (!gasUrl) {
+    showToast('먼저 Apps Script 웹앱 URL을 입력해주세요.', 'error');
+    return;
+  }
+  const date = document.getElementById('inDate').value.trim();
+  const title = document.getElementById('inTitle').value.trim();
+  const content = document.getElementById('inContent').value.trim();
+
+  if (!date || !title || !content) {
+    showToast('날짜, 제목, 내용을 모두 입력해주세요.', 'error');
+    return;
+  }
+
+  const row = document.getElementById('editRow').value;
+  const isEdit = !!row;
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>' + (isEdit ? '저장 중...' : '등록 중...');
+
+  try {
+    const params = isEdit
+      ? { action: 'update', row, date, title, content }
+      : { action: 'add', date, title, content };
+    const res = await callGas(params);
+    if (!res.ok) throw new Error(res.message);
+    showToast(isEdit ? '✅ 수정되었습니다!' : '✅ 등록되었습니다!', 'success');
+    resetForm();
+    await loadBulletins();
+  } catch(e) {
+    showToast('오류: ' + e.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = isEdit ? '수정 저장' : '등록하기';
+  }
+}
+
+// ───── 삭제 ─────
+function askDelete(row, title) {
+  deleteTargetRow = row;
+  document.getElementById('deleteModalDesc').textContent = `"${title}" 주보를 삭제합니다. 복구할 수 없습니다.`;
+  document.getElementById('deleteModal').classList.add('show');
+}
+function closeDeleteModal() {
+  document.getElementById('deleteModal').classList.remove('show');
+  deleteTargetRow = null;
+}
+async function confirmDelete() {
+  if (!deleteTargetRow) return;
+  const btn = document.getElementById('confirmDeleteBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>삭제 중...';
+  try {
+    const res = await callGas({ action: 'delete', row: deleteTargetRow });
+    if (!res.ok) throw new Error(res.message);
+    showToast('🗑️ 삭제되었습니다.', 'success');
+    closeDeleteModal();
+    await loadBulletins();
+  } catch(e) {
+    showToast('삭제 오류: ' + e.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '삭제';
+  }
+}
+
+function openSheetEdit() {
   window.open(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit`, '_blank');
 }
 
+// ───── 토스트 ─────
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  setTimeout(() => t.className = 'toast', 3000);
+}
+
+// ───── 오늘 날짜 기본값 ─────
+function setDefaultDate() {
+  const today = new Date();
+  // 이번 주 일요일 계산
+  const day = today.getDay();
+  const diff = day === 0 ? 0 : 7 - day;
+  const nextSunday = new Date(today);
+  nextSunday.setDate(today.getDate() + diff);
+  const yyyy = nextSunday.getFullYear();
+  const mm = String(nextSunday.getMonth() + 1).padStart(2, '0');
+  const dd = String(nextSunday.getDate()).padStart(2, '0');
+  document.getElementById('inDate').value = `${yyyy}-${mm}-${dd}`;
+}
+
+// ───── 초기화 ─────
+loadGasUrl();
+setDefaultDate();
 loadBulletins();
 </script>
 </body>
