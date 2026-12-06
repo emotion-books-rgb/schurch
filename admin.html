@@ -386,18 +386,19 @@ const LOGIN_ID = 'schurch';
 const LOGIN_PW = '1411';
 
 // Google Sheets ID (gviz 읽기용)
+const MAIN_SHEET_ID = '1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0';
 const SHEET_IDS = {
-  events:   '1C2Zwxrlbi7J70HDnlbcZ0j7h4k06V0GH7-DlRiVyM94', // 행사안내
-  bulletin: '1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0', // 주보
-  memory:   '1S_sVk8AXYmeC07tnUEfKLqr4UvmXg9r2X2vROVr8Hwk', // 암송
-  video:    '1Lkql_LHbPZXQxsmkmBKhJCDozRYhsqSxOTpeTMRgRKI',  // 추천영상
+  events:   MAIN_SHEET_ID,
+  bulletin: MAIN_SHEET_ID,
+  memory:   MAIN_SHEET_ID,
+  video:    MAIN_SHEET_ID,
 };
 
 // Google Apps Script 웹앱 URL (설정 필요)
 // 각 시트에 대해 Apps Script 웹앱을 배포한 뒤 여기에 URL 입력
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxhP6wRitX1qzbBLni6jFTJT56T6E-poS3wKJ9AvXoBD0J4IIS8RIpADzd4u9dS7I6DUw/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzXfN8S4Sl3EMcBin9bsH1q0IBRyzbJEwy7Gqb6xn81I1wcKFICdA7wALrsjXKjyDfpOg/exec';
 const SCRIPT_URLS = {
-  events:   'https://script.google.com/macros/s/AKfycbwZf3XCwYLTZ7PDui2WxpGMOa6B7FFBEAPzjvkplBBDEw1QDj1p_y0OIOGfqQPoJ67QsA/exec',
+  events:   SCRIPT_URL,
   bulletin: SCRIPT_URL,
   memory:   SCRIPT_URL,
   video:    SCRIPT_URL,
