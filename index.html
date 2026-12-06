@@ -1051,6 +1051,11 @@ async function loadLiveStatus() {
       const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${CHANNEL_ID}&eventType=live&type=video&key=${API_KEY}`;
       const res = await fetch(url);
       const data = await res.json();
+      if (data.error) {
+        console.error('[라이브] API 오류:', data.error.code, data.error.message);
+        section.style.display = 'none';
+        return;
+      }
       const items = data.items || [];
 
       if (items.length > 0) {
@@ -1075,6 +1080,7 @@ async function loadLiveStatus() {
         section.style.display = 'none';
       }
     } catch (e) {
+      console.error('[라이브] 오류:', e);
       section.style.display = 'none';
     }
   }
