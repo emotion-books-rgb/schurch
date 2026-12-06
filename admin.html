@@ -463,7 +463,7 @@ function loadTab(tab) {
 // 공통 유틸
 // ══════════════════════════════════════════
 function gvizUrl(sheetId, sheetName) {
-  return `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+  return `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(sheetName)}`;
 }
 
 async function fetchSheet(sheetId, sheetName) {
