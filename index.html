@@ -1087,8 +1087,8 @@ async function loadLiveStatus() {
   }
 
   await checkLive();
-  // 2분마다 재확인
-  setInterval(checkLive, 2 * 60 * 1000);
+  // 30분마다 재확인 (하루 48회 × 100유닛 = 4,800유닛, 한도 10,000 이내)
+  setInterval(checkLive, 30 * 60 * 1000);
 }
 
 async function loadEvents() {
