@@ -487,17 +487,14 @@ function getCell(row, idx) {
 async function postToScript(tab, payload) {
   const url = SCRIPT_URLS[tab];
   if (!url) {
-    return { ok: false, msg: 'Apps Script URL이 설정되지 않았습니다. 아래 안내를 따라 설정해 주세요.' };
+    return { ok: false, msg: 'Apps Script URL이 설정되지 않았습니다.' };
   }
   try {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      redirect: 'follow'
-    });
-    const data = await res.json();
-    return data;
+    // Apps Script CORS 우회: GET 파라미터로 전송
+    const params = new URLSearchParams({ data: JSON.stringify(payload) });
+    const res = await fetch(url + '?' + params.toString(), { redirect: 'follow' });
+    const text = await res.text();
+    try { return JSON.parse(text); } catch { return { ok: true }; }
   } catch (e) {
     return { ok: false, msg: '서버 오류: ' + e.message };
   }
