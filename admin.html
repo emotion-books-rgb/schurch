@@ -3,585 +3,824 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>주보 관리 — 서대문교회</title>
+<title>관리자 — 서대문교회</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #1A2744; --navy-deep: #0F1A30; --navy-mid: #243459;
-    --gold: #C8A86B; --gold-light: #E2C98A;
-    --cream: #F5F0E8; --text-main: #1A2744; --text-sub: #5a6a8a;
-    --border: #E2DDD5; --white: #fff;
-    --green: #2d7a4f; --red: #c0392b;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Noto Sans KR', sans-serif; background: #f0ede8; color: var(--text-main); min-height: 100vh; }
+:root {
+  --navy: #1A2744; --navy-deep: #0F1A30; --navy-mid: #243459;
+  --gold: #C8A86B; --gold-light: #E2C98A;
+  --cream: #F5F0E8; --text-main: #1A2744; --text-sub: #5a6a8a;
+  --border: #E2DDD5; --white: #fff;
+  --green: #2d7a4f; --red: #c0392b;
+  --bg: #f0ede8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text-main); min-height: 100vh; }
 
-  header {
-    background: var(--navy-deep);
-    border-bottom: 3px solid var(--gold);
-    padding: 0 24px;
-    height: 56px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .header-logo { font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 700; color: #fff; text-decoration: none; }
-  .header-logo span { color: var(--gold-light); }
-  .header-badge { font-size: 11px; background: var(--gold); color: var(--navy-deep); padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+/* ── 로그인 화면 ── */
+#login-screen {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 20px;
+}
+.login-box {
+  background: #fff; border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(26,39,68,.15);
+  padding: 48px 40px; width: 100%; max-width: 380px; text-align: center;
+}
+.login-logo {
+  font-family: 'Noto Serif KR', serif; font-size: 20px;
+  font-weight: 700; color: var(--navy); margin-bottom: 4px;
+}
+.login-logo span { color: var(--gold); }
+.login-sub { font-size: 12px; color: var(--text-sub); margin-bottom: 36px; }
+.login-box label { display: block; text-align: left; font-size: 12px; font-weight: 500; color: var(--text-sub); margin-bottom: 6px; }
+.login-box input {
+  width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
+  border-radius: 8px; font-size: 15px; font-family: inherit;
+  outline: none; transition: border-color .2s; margin-bottom: 16px;
+}
+.login-box input:focus { border-color: var(--navy); }
+.login-btn {
+  width: 100%; padding: 13px; background: var(--navy);
+  color: #fff; border: none; border-radius: 8px; font-size: 15px;
+  font-weight: 600; cursor: pointer; transition: background .2s; font-family: inherit;
+}
+.login-btn:hover { background: var(--navy-mid); }
+.login-err { font-size: 13px; color: var(--red); margin-top: 12px; min-height: 20px; }
 
-  .container { max-width: 900px; margin: 0 auto; padding: 36px 20px 60px; }
+/* ── 관리자 화면 ── */
+#admin-screen { display: none; }
 
-  .page-title { font-family: 'Noto Serif KR', serif; font-size: 24px; color: var(--navy); margin-bottom: 6px; }
-  .page-sub { font-size: 13px; color: var(--text-sub); margin-bottom: 32px; }
+header {
+  background: var(--navy-deep); border-bottom: 3px solid var(--gold);
+  padding: 0 20px; height: 56px;
+  display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100;
+}
+.header-logo { font-family: 'Noto Serif KR', serif; font-size: 15px; font-weight: 700; color: #fff; text-decoration: none; }
+.header-logo span { color: var(--gold-light); }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.header-badge { font-size: 11px; background: var(--gold); color: var(--navy-deep); padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+.logout-btn { font-size: 12px; color: rgba(255,255,255,.6); background: none; border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 4px 10px; cursor: pointer; font-family: inherit; transition: all .2s; }
+.logout-btn:hover { color: #fff; border-color: rgba(255,255,255,.5); }
 
-  /* 안내 카드 */
-  .guide-card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--gold);
-    border-radius: 8px;
-    padding: 16px 20px;
-    margin-bottom: 28px;
-    font-size: 13px;
-    color: #3a4a6a;
-    line-height: 1.8;
-  }
-  .guide-card h3 { font-size: 14px; color: var(--navy); margin-bottom: 8px; font-weight: 600; }
-  .guide-card a { color: var(--navy-mid); font-weight: 600; }
+/* ── 탭 ── */
+.tabs-nav {
+  background: #fff; border-bottom: 1px solid var(--border);
+  display: flex; overflow-x: auto; padding: 0 16px;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.tabs-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex-shrink: 0; padding: 14px 20px; font-size: 14px; font-weight: 500;
+  color: var(--text-sub); border: none; background: none; cursor: pointer;
+  border-bottom: 3px solid transparent; transition: all .2s; font-family: inherit;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--navy); }
+.tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); font-weight: 600; }
 
-  /* 현재 주보 목록 */
-  .section-label {
-    font-size: 13px; font-weight: 600; color: var(--text-sub);
-    letter-spacing: 0.5px; margin-bottom: 12px; text-transform: uppercase;
-  }
+/* ── 콘텐츠 ── */
+.container { max-width: 860px; margin: 0 auto; padding: 28px 16px 80px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
 
-  .bulletin-list { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 36px; }
-  .bulletin-list-header {
-    background: var(--navy); color: #fff;
-    display: grid; grid-template-columns: 130px 1fr 120px;
-    padding: 12px 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.3px;
-  }
-  .bulletin-item {
-    display: grid; grid-template-columns: 130px 1fr 120px;
-    padding: 14px 20px; border-bottom: 1px solid var(--border);
-    align-items: center; font-size: 14px; transition: background 0.15s;
-  }
-  .bulletin-item:last-child { border-bottom: none; }
-  .bulletin-item:hover { background: #faf8f4; }
-  .bulletin-date { color: var(--text-sub); font-size: 13px; }
-  .bulletin-title { font-weight: 500; color: var(--navy); padding-right: 12px; }
-  .bulletin-actions { display: flex; gap: 6px; justify-content: flex-end; }
-  .btn-sm {
-    padding: 4px 10px; font-size: 11px; border: none;
-    border-radius: 4px; cursor: pointer;
-    font-family: 'Noto Sans KR', sans-serif; font-weight: 500;
-  }
-  .btn-edit { background: var(--navy); color: #fff; }
-  .btn-del { background: #fdf0f0; color: var(--red); border: 1px solid #f5c6c6; }
-  .btn-edit:hover { background: var(--navy-mid); }
-  .btn-del:hover { background: #fce4e4; }
+/* ── 카드 ── */
+.card {
+  background: #fff; border-radius: 12px; border: 1px solid var(--border);
+  padding: 24px; margin-bottom: 20px;
+}
+.card-title {
+  font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 600;
+  color: var(--navy); margin-bottom: 16px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.card-title span { font-size: 18px; }
 
-  .empty-state { text-align: center; padding: 48px 20px; color: var(--text-sub); }
-  .empty-state .icon { font-size: 40px; margin-bottom: 12px; }
-  .empty-state p { font-size: 14px; }
+/* ── 폼 요소 ── */
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-sub); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; }
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+  border-radius: 8px; font-size: 14px; font-family: inherit;
+  outline: none; transition: border-color .2s; resize: vertical;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--navy); }
+.form-group textarea { min-height: 80px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 540px) { .form-row { grid-template-columns: 1fr; } }
 
-  /* 등록/수정 폼 */
-  .form-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 32px; }
-  .form-card-header { background: var(--navy-mid); color: #fff; padding: 14px 24px; font-size: 14px; font-weight: 600; font-family: 'Noto Serif KR', serif; }
-  .form-body { padding: 28px 24px; }
-  .form-group { margin-bottom: 20px; }
-  .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 7px; }
-  .form-label .req { color: var(--gold); margin-left: 2px; }
-  .form-input, .form-textarea {
-    width: 100%; border: 1px solid var(--border); border-radius: 6px;
-    padding: 10px 14px; font-size: 14px;
-    font-family: 'Noto Sans KR', sans-serif; color: var(--text-main);
-    background: #fafaf8; transition: border-color 0.2s; outline: none;
-  }
-  .form-input:focus, .form-textarea:focus { border-color: var(--navy-mid); background: #fff; }
-  .form-textarea { min-height: 320px; resize: vertical; line-height: 1.8; }
-  .form-hint { font-size: 12px; color: var(--text-sub); margin-top: 5px; }
+/* ── 버튼 ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 18px; border-radius: 8px; font-size: 14px;
+  font-weight: 600; cursor: pointer; border: none; transition: all .2s; font-family: inherit;
+}
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: var(--navy-mid); }
+.btn-primary:disabled { background: #aaa; cursor: not-allowed; }
+.btn-danger { background: var(--red); color: #fff; }
+.btn-danger:hover { background: #9b2b1f; }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+.btn-outline { background: none; border: 1.5px solid var(--border); color: var(--text-main); }
+.btn-outline:hover { border-color: var(--navy); color: var(--navy); }
 
-  .form-actions { display: flex; gap: 10px; justify-content: flex-end; padding-top: 4px; }
-  .btn-primary {
-    padding: 10px 28px; background: var(--navy); color: #fff;
-    border: none; border-radius: 6px; font-size: 14px; font-weight: 600;
-    cursor: pointer; font-family: 'Noto Sans KR', sans-serif; transition: background 0.2s;
-  }
-  .btn-primary:hover { background: var(--navy-mid); }
-  .btn-primary:disabled { background: #aaa; cursor: not-allowed; }
-  .btn-secondary {
-    padding: 10px 20px; background: #fff; color: var(--text-sub);
-    border: 1px solid var(--border); border-radius: 6px; font-size: 14px;
-    cursor: pointer; font-family: 'Noto Sans KR', sans-serif;
-  }
-  .btn-secondary:hover { background: #f5f0e8; }
+/* ── 테이블 ── */
+.table-wrap { overflow-x: auto; margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 500px; }
+th { background: var(--cream); padding: 10px 12px; text-align: left; font-weight: 600; font-size: 11px; color: var(--text-sub); text-transform: uppercase; letter-spacing: .5px; border-bottom: 1px solid var(--border); }
+td { padding: 10px 12px; border-bottom: 1px solid #f0ede8; vertical-align: top; line-height: 1.6; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafaf8; }
+.td-actions { white-space: nowrap; }
 
-  /* GAS 연동 상태 */
-  .gas-status {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 12px; padding: 4px 10px; border-radius: 20px; margin-bottom: 20px;
-  }
-  .gas-status.ok { background: #e8f5ed; color: var(--green); border: 1px solid #b8dfca; }
-  .gas-status.warn { background: #fff8e8; color: #a06000; border: 1px solid #f0d080; }
-  .gas-status.err { background: #fdf0f0; color: var(--red); border: 1px solid #f5c6c6; }
-  .gas-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+/* ── 상태 ── */
+.status-msg {
+  font-size: 13px; padding: 10px 14px; border-radius: 8px; margin-top: 12px; display: none;
+}
+.status-msg.ok { background: #e8f5ee; color: var(--green); border: 1px solid #b8dfc8; }
+.status-msg.err { background: #fdecea; color: var(--red); border: 1px solid #f5c6c2; }
 
-  /* 모달 */
-  .modal-overlay {
-    display: none; position: fixed; inset: 0;
-    background: rgba(0,0,0,0.5); z-index: 200; align-items: center; justify-content: center;
-  }
-  .modal-overlay.show { display: flex; }
-  .modal {
-    background: #fff; border-radius: 10px; padding: 28px 32px;
-    max-width: 420px; width: 90%; text-align: center;
-    box-shadow: 0 8px 40px rgba(0,0,0,0.3);
-  }
-  .modal h3 { font-family: 'Noto Serif KR', serif; font-size: 18px; color: var(--navy); margin-bottom: 10px; }
-  .modal p { font-size: 14px; color: var(--text-sub); margin-bottom: 24px; line-height: 1.6; }
-  .modal-actions { display: flex; gap: 10px; justify-content: center; }
+/* ── 로딩 ── */
+.loading { text-align: center; padding: 40px; color: var(--text-sub); font-size: 14px; }
+.spinner { display: inline-block; width: 24px; height: 24px; border: 3px solid var(--border); border-top-color: var(--navy); border-radius: 50%; animation: spin .8s linear infinite; margin-right: 8px; vertical-align: middle; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
-  /* 알림 */
-  .toast {
-    display: none; position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
-    background: var(--navy); color: #fff; padding: 12px 24px; border-radius: 8px;
-    font-size: 13px; z-index: 999; border-left: 4px solid var(--gold);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3); white-space: nowrap;
-  }
-  .toast.show { display: block; }
-  .toast.success { border-left-color: #2d7a4f; }
-  .toast.error { border-left-color: var(--red); }
+/* ── 뱃지 ── */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+.badge-current { background: #e8f5ee; color: var(--green); }
+.badge-past { background: var(--cream); color: var(--text-sub); }
 
-  /* 로딩 스피너 */
-  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 6px; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  @media(max-width:580px) {
-    .bulletin-list-header, .bulletin-item { grid-template-columns: 100px 1fr 90px; }
-  }
+/* ── 설정 안내 ── */
+.setup-guide {
+  background: #fffbf2; border: 1px solid #f0d88a; border-left: 4px solid var(--gold);
+  border-radius: 8px; padding: 16px 20px; font-size: 13px; line-height: 1.8; color: #5a4a20;
+}
+.setup-guide h4 { font-size: 14px; color: var(--navy); margin-bottom: 8px; }
+.setup-guide code { background: #f0ede8; padding: 1px 6px; border-radius: 4px; font-family: monospace; font-size: 12px; }
 </style>
 </head>
 <body>
 
-<header>
-  <a href="index.html" class="header-logo">서대문<span>교회</span></a>
-  <span class="header-badge">관리자</span>
-</header>
-
-<div class="container">
-  <h1 class="page-title">주보 관리</h1>
-  <p class="page-sub">주보를 직접 입력하고 수정할 수 있습니다.</p>
-
-  <!-- GAS 연동 안내 -->
-  <div class="guide-card" id="gasGuide">
-    <h3>⚙️ Apps Script 웹앱 연동</h3>
-    <p>주보를 직접 입력하려면 Google Apps Script 웹앱 URL을 아래에 입력하세요.<br>
-    한 번 저장하면 브라우저에 기억되어 다음에는 바로 사용할 수 있습니다.</p>
-    <div style="display:flex;gap:8px;margin-top:12px;">
-      <input type="text" id="gasUrlInput" class="form-input" style="flex:1;"
-        placeholder="https://script.google.com/macros/s/…/exec" />
-      <button class="btn-primary" style="padding:10px 16px;white-space:nowrap;" onclick="saveGasUrl()">저장</button>
-    </div>
-    <p style="margin-top:8px;font-size:12px;color:#888;">
-      아직 웹앱이 없다면 아래 <strong>Apps Script 설정 방법</strong>을 참고하세요.
-      · <a href="https://docs.google.com/spreadsheets/d/1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0/edit" target="_blank">구글 시트 직접 편집 ↗</a>도 가능합니다.
-    </p>
-  </div>
-
-  <!-- Apps Script 설정 가이드 (접힘) -->
-  <details style="margin-bottom:28px;">
-    <summary style="font-size:13px;font-weight:600;color:var(--text-sub);cursor:pointer;padding:10px 0;">
-      📖 Apps Script 설정 방법 (처음 1회)
-    </summary>
-    <div class="guide-card" style="margin-top:12px;margin-bottom:0;">
-      <ol style="padding-left:18px;line-height:2;">
-        <li><a href="https://docs.google.com/spreadsheets/d/1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0/edit" target="_blank">구글 시트 ↗</a>를 열고 <strong>확장 프로그램 → Apps Script</strong>를 클릭하세요.</li>
-        <li>기존 코드를 모두 지우고 아래 코드를 붙여넣으세요.</li>
-        <li><strong>배포 → 새 배포</strong>를 클릭하고, 유형: <strong>웹 앱</strong>, 액세스: <strong>모든 사용자</strong>로 설정 후 배포하세요.</li>
-        <li>생성된 웹앱 URL을 복사해서 위 입력칸에 붙여넣으세요.</li>
-      </ol>
-      <details style="margin-top:14px;">
-        <summary style="font-size:12px;font-weight:600;color:var(--navy);cursor:pointer;">Apps Script 코드 보기</summary>
-        <pre style="margin-top:10px;background:#f4f4f4;padding:14px;border-radius:6px;font-size:11px;overflow-x:auto;line-height:1.6;"><code>const SHEET_ID = '1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0';
-const SHEET_NAME = 'Sheet1';
-
-function doGet(e) {
-  return handleRequest(e);
-}
-function doPost(e) {
-  return handleRequest(e);
-}
-
-function handleRequest(e) {
-  const params = e.parameter;
-  const action = params.action;
-  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_NAME);
-  let result = {};
-
-  try {
-    if (action === 'list') {
-      const data = sheet.getDataRange().getValues();
-      const rows = data.map((r, i) => ({ row: i + 1, date: r[0], title: r[1], content: r[2] }));
-      result = { ok: true, data: rows };
-
-    } else if (action === 'add') {
-      const date = params.date || '';
-      const title = params.title || '';
-      const content = params.content || '';
-      sheet.appendRow([date, title, content]);
-      result = { ok: true, message: '등록되었습니다.' };
-
-    } else if (action === 'update') {
-      const row = parseInt(params.row);
-      const date = params.date || '';
-      const title = params.title || '';
-      const content = params.content || '';
-      sheet.getRange(row, 1, 1, 3).setValues([[date, title, content]]);
-      result = { ok: true, message: '수정되었습니다.' };
-
-    } else if (action === 'delete') {
-      const row = parseInt(params.row);
-      sheet.deleteRow(row);
-      result = { ok: true, message: '삭제되었습니다.' };
-
-    } else {
-      result = { ok: false, message: '알 수 없는 action' };
-    }
-  } catch(err) {
-    result = { ok: false, message: err.toString() };
-  }
-
-  return ContentService
-    .createTextOutput(JSON.stringify(result))
-    .setMimeType(ContentService.MimeType.JSON);
-}</code></pre>
-      </details>
-    </div>
-  </details>
-
-  <!-- 연동 상태 표시 -->
-  <div id="gasStatusWrap" style="display:none;margin-bottom:16px;">
-    <span class="gas-status" id="gasStatus">
-      <span class="gas-dot"></span>
-      <span id="gasStatusText">연결 확인 중...</span>
-    </span>
-  </div>
-
-  <p class="section-label">등록된 주보</p>
-
-  <div class="bulletin-list">
-    <div class="bulletin-list-header">
-      <span>날짜</span>
-      <span>제목</span>
-      <span style="text-align:right;">관리</span>
-    </div>
-    <div id="bulletinItems">
-      <div class="empty-state">
-        <div class="icon">📄</div>
-        <p>불러오는 중...</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 등록/수정 폼 -->
-  <div class="form-card" id="formCard">
-    <div class="form-card-header" id="formTitle">➕ 새 주보 등록</div>
-    <div class="form-body">
-      <input type="hidden" id="editRow" value="">
-
-      <div class="form-group">
-        <label class="form-label" for="inDate">날짜 <span class="req">*</span></label>
-        <input type="date" id="inDate" class="form-input" />
-        <p class="form-hint">예: 2024-12-01 (주일 날짜)</p>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="inTitle">제목 <span class="req">*</span></label>
-        <input type="text" id="inTitle" class="form-input" placeholder="예: 2024년 12월 첫째 주 주보" maxlength="100" />
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="inContent">내용 <span class="req">*</span></label>
-        <textarea id="inContent" class="form-textarea"
-          placeholder="주보 내용을 입력하세요.&#10;&#10;예)&#10;[예배 순서]&#10;묵도, 찬송, 대표기도, 성경봉독, 설교, 광고, 헌금, 축도&#10;&#10;[이번 주 말씀]&#10;제목: ...&#10;본문: ...&#10;&#10;[교회 소식]&#10;..."></textarea>
-        <p class="form-hint">줄바꿈, 들여쓰기 모두 가능합니다.</p>
-      </div>
-
-      <div class="form-actions">
-        <button class="btn-secondary" id="cancelBtn" onclick="cancelEdit()" style="display:none;">취소</button>
-        <button class="btn-primary" id="submitBtn" onclick="submitForm()">등록하기</button>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<!-- 삭제 확인 모달 -->
-<div class="modal-overlay" id="deleteModal">
-  <div class="modal">
-    <h3>주보를 삭제할까요?</h3>
-    <p id="deleteModalDesc">삭제하면 복구할 수 없습니다.</p>
-    <div class="modal-actions">
-      <button class="btn-secondary" onclick="closeDeleteModal()">취소</button>
-      <button class="btn-primary" id="confirmDeleteBtn" style="background:var(--red);" onclick="confirmDelete()">삭제</button>
+<!-- ───────────── 로그인 화면 ───────────── -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">서대문<span>교회</span></div>
+    <div class="login-sub">관리자 페이지</div>
+    <div>
+      <label>아이디</label>
+      <input type="text" id="login-id" placeholder="아이디 입력" autocomplete="username">
+      <label>비밀번호</label>
+      <input type="password" id="login-pw" placeholder="비밀번호 입력" autocomplete="current-password">
+      <button class="login-btn" onclick="doLogin()">로그인</button>
+      <div class="login-err" id="login-err"></div>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<!-- ───────────── 관리자 화면 ───────────── -->
+<div id="admin-screen">
+  <header>
+    <a class="header-logo" href="/">서대문<span>교회</span></a>
+    <div class="header-right">
+      <span class="header-badge">관리자</span>
+      <button class="logout-btn" onclick="doLogout()">로그아웃</button>
+    </div>
+  </header>
+
+  <nav class="tabs-nav">
+    <button class="tab-btn active" onclick="switchTab('events')">📅 행사안내</button>
+    <button class="tab-btn" onclick="switchTab('bulletin')">📋 주보</button>
+    <button class="tab-btn" onclick="switchTab('memory')">📖 암송</button>
+    <button class="tab-btn" onclick="switchTab('video')">🎬 추천영상</button>
+  </nav>
+
+  <div class="container">
+
+    <!-- ══════════ 행사안내 ══════════ -->
+    <div class="tab-panel active" id="panel-events">
+
+      <!-- 새 행사 추가 -->
+      <div class="card">
+        <div class="card-title"><span>➕</span> 행사 추가</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>날짜</label>
+            <input type="date" id="ev-date">
+          </div>
+          <div class="form-group">
+            <label>시간 (선택)</label>
+            <input type="text" id="ev-time" placeholder="예: 오후 2시">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>행사명</label>
+          <input type="text" id="ev-title" placeholder="예: 성탄 감사예배">
+        </div>
+        <div class="form-group">
+          <label>상세 내용 (선택)</label>
+          <textarea id="ev-desc" placeholder="장소, 대상, 준비물 등"></textarea>
+        </div>
+        <button class="btn btn-primary" id="ev-add-btn" onclick="addEvent()">✓ 추가</button>
+        <div class="status-msg" id="ev-add-status"></div>
+      </div>
+
+      <!-- 목록 -->
+      <div class="card">
+        <div class="card-title"><span>📅</span> 등록된 행사</div>
+        <div id="ev-list"><div class="loading"><span class="spinner"></span>불러오는 중…</div></div>
+      </div>
+    </div>
+
+    <!-- ══════════ 주보 ══════════ -->
+    <div class="tab-panel" id="panel-bulletin">
+
+      <!-- 새 주보 추가 -->
+      <div class="card">
+        <div class="card-title"><span>➕</span> 주보 추가</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>날짜</label>
+            <input type="date" id="bl-date">
+          </div>
+          <div class="form-group">
+            <label>제목 (호수)</label>
+            <input type="text" id="bl-title" placeholder="예: 서대문 소식 (제1844호)">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>내용</label>
+          <textarea id="bl-content" rows="5" placeholder="• 항목1&#10;• 항목2"></textarea>
+        </div>
+        <button class="btn btn-primary" id="bl-add-btn" onclick="addBulletin()">✓ 추가</button>
+        <div class="status-msg" id="bl-add-status"></div>
+      </div>
+
+      <!-- 목록 -->
+      <div class="card">
+        <div class="card-title"><span>📋</span> 주보 목록</div>
+        <div id="bl-list"><div class="loading"><span class="spinner"></span>불러오는 중…</div></div>
+      </div>
+    </div>
+
+    <!-- ══════════ 암송 ══════════ -->
+    <div class="tab-panel" id="panel-memory">
+
+      <!-- 이번 주 암송 -->
+      <div class="card">
+        <div class="card-title"><span>📖</span> 이번 주 암송 등록</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>날짜 (주일)</label>
+            <input type="date" id="mem-date">
+          </div>
+          <div class="form-group">
+            <label>구절 (예: 시119:67)</label>
+            <input type="text" id="mem-ref" placeholder="예: 시119:67">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>본문</label>
+          <textarea id="mem-text" rows="2" placeholder="고난 당하기 전에는…"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>구절 2 (선택)</label>
+            <input type="text" id="mem-ref2" placeholder="예: 시119:68">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>본문 2 (선택)</label>
+          <textarea id="mem-text2" rows="2" placeholder="주는 선하사…"></textarea>
+        </div>
+        <button class="btn btn-primary" id="mem-add-btn" onclick="addMemory()">✓ 등록</button>
+        <div class="status-msg" id="mem-add-status"></div>
+      </div>
+
+      <!-- 목록 -->
+      <div class="card">
+        <div class="card-title"><span>📋</span> 암송 목록</div>
+        <div id="mem-list"><div class="loading"><span class="spinner"></span>불러오는 중…</div></div>
+      </div>
+    </div>
+
+    <!-- ══════════ 추천영상 ══════════ -->
+    <div class="tab-panel" id="panel-video">
+
+      <!-- 추가 -->
+      <div class="card">
+        <div class="card-title"><span>➕</span> 추천영상 추가</div>
+        <div class="form-group">
+          <label>YouTube URL 또는 영상 ID</label>
+          <input type="text" id="vid-url" placeholder="예: https://youtube.com/watch?v=xxxxx 또는 xxxxx">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>제목</label>
+            <input type="text" id="vid-title" placeholder="예: 2024 성탄 특별예배">
+          </div>
+          <div class="form-group">
+            <label>날짜</label>
+            <input type="date" id="vid-date">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>설명 (선택)</label>
+          <input type="text" id="vid-desc" placeholder="예: 담임목사 설교">
+        </div>
+        <button class="btn btn-primary" id="vid-add-btn" onclick="addVideo()">✓ 추가</button>
+        <div class="status-msg" id="vid-add-status"></div>
+      </div>
+
+      <!-- 목록 -->
+      <div class="card">
+        <div class="card-title"><span>🎬</span> 추천영상 목록</div>
+        <div id="vid-list"><div class="loading"><span class="spinner"></span>불러오는 중…</div></div>
+      </div>
+    </div>
+
+  </div><!-- .container -->
+</div><!-- #admin-screen -->
 
 <script>
-const SHEET_ID = '1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0';
-const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=Sheet1`;
-const GAS_KEY = 'sdmc_gas_url';
+// ══════════════════════════════════════════
+// 설정
+// ══════════════════════════════════════════
+const LOGIN_ID = 'schurch';
+const LOGIN_PW = '1411';
 
-let gasUrl = '';
-let deleteTargetRow = null;
-let allBulletins = [];
+// Google Sheets ID (gviz 읽기용)
+const SHEET_IDS = {
+  events:   '1QHIV9DRvQmJJvbkj-X7vMvJY_zzZVqeN88a7_MqXFHE', // 행사안내
+  bulletin: '1gZWDIrnAuRWEhSXoBatPmF4nzoBGU4CU2nkDW9oMpx0', // 주보
+  memory:   '1S_sVk8AXYmeC07tnUEfKLqr4UvmXg9r2X2vROVr8Hwk', // 암송
+  video:    '1pK8DdQRTfU7TQJLX59mj7_Qn1N2V3W4X5Y6Z7A8B9C',  // 추천영상 (등록 필요)
+};
 
-// ───── GAS URL 관리 ─────
-function loadGasUrl() {
-  gasUrl = localStorage.getItem(GAS_KEY) || '';
-  if (gasUrl) {
-    document.getElementById('gasUrlInput').value = gasUrl;
-    document.getElementById('gasGuide').style.display = 'none';
-    document.getElementById('gasStatusWrap').style.display = 'block';
-    checkGasConnection();
-  }
-}
+// Google Apps Script 웹앱 URL (설정 필요)
+// 각 시트에 대해 Apps Script 웹앱을 배포한 뒤 여기에 URL 입력
+const SCRIPT_URLS = {
+  events:   '',
+  bulletin: '',
+  memory:   '',
+  video:    '',
+};
 
-function saveGasUrl() {
-  const val = document.getElementById('gasUrlInput').value.trim();
-  if (!val || !val.startsWith('https://script.google.com')) {
-    showToast('올바른 Apps Script 웹앱 URL을 입력하세요.', 'error');
-    return;
-  }
-  gasUrl = val;
-  localStorage.setItem(GAS_KEY, gasUrl);
-  document.getElementById('gasGuide').style.display = 'none';
-  document.getElementById('gasStatusWrap').style.display = 'block';
-  showToast('저장되었습니다!', 'success');
-  loadBulletins();
-}
-
-async function checkGasConnection() {
-  const el = document.getElementById('gasStatus');
-  const txt = document.getElementById('gasStatusText');
-  el.className = 'gas-status warn';
-  txt.textContent = '연결 확인 중...';
-  try {
-    const res = await callGas({ action: 'list' });
-    if (res.ok) {
-      el.className = 'gas-status ok';
-      txt.textContent = 'Apps Script 연결됨';
-    } else {
-      el.className = 'gas-status err';
-      txt.textContent = '연결 실패: ' + res.message;
-    }
-  } catch {
-    el.className = 'gas-status err';
-    txt.textContent = 'Apps Script 연결 오류';
-  }
-}
-
-// ───── GAS 호출 ─────
-async function callGas(params) {
-  const url = new URL(gasUrl);
-  Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
-  const res = await fetch(url.toString());
-  return res.json();
-}
-
-// ───── 주보 목록 ─────
-async function loadBulletins() {
-  const container = document.getElementById('bulletinItems');
-
-  if (gasUrl) {
-    // GAS로 불러오기
-    try {
-      container.innerHTML = '<div class="empty-state"><div class="icon">⏳</div><p>불러오는 중...</p></div>';
-      const res = await callGas({ action: 'list' });
-      if (!res.ok) throw new Error(res.message);
-      allBulletins = res.data.filter(r => r.date || r.title);
-      renderBulletins(container);
-    } catch(e) {
-      container.innerHTML = `<div class="empty-state"><div class="icon">⚠️</div><p>불러오기 실패: ${e.message}</p></div>`;
-    }
+// ══════════════════════════════════════════
+// 로그인
+// ══════════════════════════════════════════
+function doLogin() {
+  const id = document.getElementById('login-id').value.trim();
+  const pw = document.getElementById('login-pw').value;
+  const err = document.getElementById('login-err');
+  if (id === LOGIN_ID && pw === LOGIN_PW) {
+    sessionStorage.setItem('admin_auth', '1');
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('admin-screen').style.display = 'block';
+    loadTab('events');
   } else {
-    // GAS 없을 때 → 공개 시트로 읽기 전용 조회
-    try {
-      const res = await fetch(SHEET_URL);
-      const text = await res.text();
-      const json = JSON.parse(text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\)/)[1]);
-      const rows = json.table?.rows || [];
-      allBulletins = rows.map((row, i) => ({
-        row: i + 1,
-        date: row.c[0]?.v || '',
-        title: row.c[1]?.v || '',
-        content: row.c[2]?.v || ''
-      })).filter(r => r.date || r.title);
-      renderBulletins(container, true); // readOnly
-    } catch {
-      container.innerHTML = '<div class="empty-state"><div class="icon">⚠️</div><p>불러올 수 없습니다.<br>구글 시트가 공개로 설정되어 있는지 확인하세요.</p></div>';
-    }
+    err.textContent = '아이디 또는 비밀번호가 올바르지 않습니다.';
   }
 }
+function doLogout() {
+  sessionStorage.removeItem('admin_auth');
+  document.getElementById('admin-screen').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('login-pw').value = '';
+  document.getElementById('login-err').textContent = '';
+}
+document.getElementById('login-pw').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+document.getElementById('login-id').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('login-pw').focus(); });
 
-function renderBulletins(container, readOnly = false) {
-  if (!allBulletins.length) {
-    container.innerHTML = '<div class="empty-state"><div class="icon">📄</div><p>등록된 주보가 없습니다.</p></div>';
-    return;
-  }
-  const sorted = [...allBulletins].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  container.innerHTML = sorted.map(b => `
-    <div class="bulletin-item">
-      <span class="bulletin-date">${formatDate(b.date)}</span>
-      <span class="bulletin-title">${escHtml(b.title)}</span>
-      <div class="bulletin-actions">
-        ${readOnly
-          ? `<button class="btn-sm btn-edit" onclick="openSheetEdit()">시트에서 편집</button>`
-          : `<button class="btn-sm btn-edit" onclick="editBulletin(${b.row})">수정</button>
-             <button class="btn-sm btn-del" onclick="askDelete(${b.row}, '${escAttr(b.title)}')">삭제</button>`
-        }
-      </div>
-    </div>`).join('');
+// 세션 복원
+if (sessionStorage.getItem('admin_auth') === '1') {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('admin-screen').style.display = 'block';
+  setTimeout(() => loadTab('events'), 0);
 }
 
-function formatDate(d) {
-  if (!d) return '';
-  // Date 타입 처리 (gviz)
-  if (typeof d === 'string') return d;
-  return d;
-}
-function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function escAttr(s) { return String(s).replace(/'/g,"\\'"); }
+// ══════════════════════════════════════════
+// 탭
+// ══════════════════════════════════════════
+let currentTab = 'events';
+const tabLoaded = {};
 
-// ───── 폼 ─────
-function resetForm() {
-  document.getElementById('editRow').value = '';
-  document.getElementById('inDate').value = '';
-  document.getElementById('inTitle').value = '';
-  document.getElementById('inContent').value = '';
-  document.getElementById('formTitle').textContent = '➕ 새 주보 등록';
-  document.getElementById('submitBtn').textContent = '등록하기';
-  document.getElementById('cancelBtn').style.display = 'none';
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  currentTab = tab;
+  loadTab(tab);
 }
 
-function editBulletin(row) {
-  const b = allBulletins.find(x => x.row === row);
-  if (!b) return;
-  document.getElementById('editRow').value = row;
-  document.getElementById('inDate').value = b.date || '';
-  document.getElementById('inTitle').value = b.title || '';
-  document.getElementById('inContent').value = b.content || '';
-  document.getElementById('formTitle').textContent = '✏️ 주보 수정';
-  document.getElementById('submitBtn').textContent = '수정 저장';
-  document.getElementById('cancelBtn').style.display = 'inline-block';
-  document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+function loadTab(tab) {
+  if (tab === 'events') loadEvents();
+  else if (tab === 'bulletin') loadBulletin();
+  else if (tab === 'memory') loadMemory();
+  else if (tab === 'video') loadVideo();
 }
 
-function cancelEdit() {
-  resetForm();
+// ══════════════════════════════════════════
+// 공통 유틸
+// ══════════════════════════════════════════
+function gvizUrl(sheetId, sheetName) {
+  return `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
 }
 
-async function submitForm() {
-  if (!gasUrl) {
-    showToast('먼저 Apps Script 웹앱 URL을 입력해주세요.', 'error');
-    return;
-  }
-  const date = document.getElementById('inDate').value.trim();
-  const title = document.getElementById('inTitle').value.trim();
-  const content = document.getElementById('inContent').value.trim();
-
-  if (!date || !title || !content) {
-    showToast('날짜, 제목, 내용을 모두 입력해주세요.', 'error');
-    return;
-  }
-
-  const row = document.getElementById('editRow').value;
-  const isEdit = !!row;
-  const btn = document.getElementById('submitBtn');
-  btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span>' + (isEdit ? '저장 중...' : '등록 중...');
-
+async function fetchSheet(sheetId, sheetName) {
   try {
-    const params = isEdit
-      ? { action: 'update', row, date, title, content }
-      : { action: 'add', date, title, content };
-    const res = await callGas(params);
-    if (!res.ok) throw new Error(res.message);
-    showToast(isEdit ? '✅ 수정되었습니다!' : '✅ 등록되었습니다!', 'success');
-    resetForm();
-    await loadBulletins();
-  } catch(e) {
-    showToast('오류: ' + e.message, 'error');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = isEdit ? '수정 저장' : '등록하기';
+    const res = await fetch(gvizUrl(sheetId, sheetName));
+    const text = await res.text();
+    const json = JSON.parse(text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\)/)[1]);
+    return json.table;
+  } catch (e) {
+    console.error('시트 로드 오류:', e);
+    return null;
   }
 }
 
-// ───── 삭제 ─────
-function askDelete(row, title) {
-  deleteTargetRow = row;
-  document.getElementById('deleteModalDesc').textContent = `"${title}" 주보를 삭제합니다. 복구할 수 없습니다.`;
-  document.getElementById('deleteModal').classList.add('show');
+function getCell(row, idx) {
+  if (!row.c || !row.c[idx]) return '';
+  const c = row.c[idx];
+  if (c.f) return c.f;
+  return c.v !== null && c.v !== undefined ? String(c.v) : '';
 }
-function closeDeleteModal() {
-  document.getElementById('deleteModal').classList.remove('show');
-  deleteTargetRow = null;
-}
-async function confirmDelete() {
-  if (!deleteTargetRow) return;
-  const btn = document.getElementById('confirmDeleteBtn');
-  btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span>삭제 중...';
+
+async function postToScript(tab, payload) {
+  const url = SCRIPT_URLS[tab];
+  if (!url) {
+    return { ok: false, msg: 'Apps Script URL이 설정되지 않았습니다. 아래 안내를 따라 설정해 주세요.' };
+  }
   try {
-    const res = await callGas({ action: 'delete', row: deleteTargetRow });
-    if (!res.ok) throw new Error(res.message);
-    showToast('🗑️ 삭제되었습니다.', 'success');
-    closeDeleteModal();
-    await loadBulletins();
-  } catch(e) {
-    showToast('삭제 오류: ' + e.message, 'error');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '삭제';
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    });
+    const data = await res.json();
+    return data;
+  } catch (e) {
+    return { ok: false, msg: '서버 오류: ' + e.message };
   }
 }
 
-function openSheetEdit() {
-  window.open(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit`, '_blank');
+function showStatus(id, msg, isOk) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.className = 'status-msg ' + (isOk ? 'ok' : 'err');
+  el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 4000);
 }
 
-// ───── 토스트 ─────
-function showToast(msg, type = '') {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'toast show' + (type ? ' ' + type : '');
-  setTimeout(() => t.className = 'toast', 3000);
+function todayStr() {
+  return new Date().toISOString().slice(0, 10);
 }
 
-// ───── 오늘 날짜 기본값 ─────
-function setDefaultDate() {
-  const today = new Date();
-  // 이번 주 일요일 계산
-  const day = today.getDay();
-  const diff = day === 0 ? 0 : 7 - day;
-  const nextSunday = new Date(today);
-  nextSunday.setDate(today.getDate() + diff);
-  const yyyy = nextSunday.getFullYear();
-  const mm = String(nextSunday.getMonth() + 1).padStart(2, '0');
-  const dd = String(nextSunday.getDate()).padStart(2, '0');
-  document.getElementById('inDate').value = `${yyyy}-${mm}-${dd}`;
+// ══════════════════════════════════════════
+// 행사안내
+// ══════════════════════════════════════════
+let eventsData = [];
+
+async function loadEvents() {
+  const el = document.getElementById('ev-list');
+  el.innerHTML = '<div class="loading"><span class="spinner"></span>불러오는 중…</div>';
+  const table = await fetchSheet(SHEET_IDS.events, '행사안내');
+  if (!table || !table.rows) {
+    el.innerHTML = renderSetupGuide('events', '행사안내');
+    return;
+  }
+  eventsData = table.rows.map((r, i) => ({
+    idx: i + 2, // 시트 행 번호 (헤더=1)
+    date: getCell(r, 0),
+    time: getCell(r, 1),
+    title: getCell(r, 2),
+    desc: getCell(r, 3),
+  })).filter(r => r.title);
+
+  if (eventsData.length === 0) {
+    el.innerHTML = '<div class="loading" style="color:var(--text-sub)">등록된 행사가 없습니다.</div>';
+    return;
+  }
+  el.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>날짜</th><th>시간</th><th>행사명</th><th>내용</th><th></th></tr></thead>
+        <tbody>
+          ${eventsData.map(r => `
+            <tr>
+              <td style="white-space:nowrap">${r.date}</td>
+              <td style="white-space:nowrap">${r.time}</td>
+              <td>${r.title}</td>
+              <td style="font-size:12px;color:var(--text-sub)">${r.desc.replace(/\n/g,'<br>')}</td>
+              <td class="td-actions">
+                <button class="btn btn-danger btn-sm" onclick="deleteRow('events',${r.idx})">삭제</button>
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
 }
 
-// ───── 초기화 ─────
-loadGasUrl();
-setDefaultDate();
-loadBulletins();
+async function addEvent() {
+  const date = document.getElementById('ev-date').value;
+  const time = document.getElementById('ev-time').value.trim();
+  const title = document.getElementById('ev-title').value.trim();
+  const desc = document.getElementById('ev-desc').value.trim();
+  if (!date || !title) { showStatus('ev-add-status', '날짜와 행사명을 입력해 주세요.', false); return; }
+  const btn = document.getElementById('ev-add-btn');
+  btn.disabled = true; btn.textContent = '저장 중…';
+  const res = await postToScript('events', { action: 'append', sheet: '행사안내', row: [date, time, title, desc] });
+  btn.disabled = false; btn.textContent = '✓ 추가';
+  if (res.ok) {
+    showStatus('ev-add-status', '행사가 추가되었습니다.', true);
+    document.getElementById('ev-date').value = '';
+    document.getElementById('ev-time').value = '';
+    document.getElementById('ev-title').value = '';
+    document.getElementById('ev-desc').value = '';
+    loadEvents();
+  } else {
+    showStatus('ev-add-status', res.msg || '오류가 발생했습니다.', false);
+    if (!SCRIPT_URLS.events) appendSetupGuide('ev-add-status', 'events');
+  }
+}
+
+// ══════════════════════════════════════════
+// 주보
+// ══════════════════════════════════════════
+let bulletinData = [];
+
+async function loadBulletin() {
+  const el = document.getElementById('bl-list');
+  el.innerHTML = '<div class="loading"><span class="spinner"></span>불러오는 중…</div>';
+  const table = await fetchSheet(SHEET_IDS.bulletin, '주보');
+  if (!table || !table.rows) {
+    el.innerHTML = renderSetupGuide('bulletin', '주보');
+    return;
+  }
+  bulletinData = table.rows.map((r, i) => ({
+    idx: i + 2,
+    date: getCell(r, 0),
+    title: getCell(r, 1),
+    content: getCell(r, 2),
+  })).filter(r => r.date || r.title);
+
+  if (bulletinData.length === 0) {
+    el.innerHTML = '<div class="loading" style="color:var(--text-sub)">등록된 주보가 없습니다.</div>';
+    return;
+  }
+  const today = todayStr().replace(/-/g, '.');
+  el.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>날짜</th><th>제목</th><th>내용</th><th></th></tr></thead>
+        <tbody>
+          ${bulletinData.map(r => `
+            <tr>
+              <td style="white-space:nowrap">
+                ${r.date}
+                ${r.date === today ? '<span class="badge badge-current">현재</span>' : ''}
+              </td>
+              <td>${r.title}</td>
+              <td style="font-size:12px;color:var(--text-sub);max-width:300px">${r.content.replace(/\n/g,'<br>').substring(0,120)}${r.content.length>120?'…':''}</td>
+              <td class="td-actions">
+                <button class="btn btn-danger btn-sm" onclick="deleteRow('bulletin',${r.idx})">삭제</button>
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+async function addBulletin() {
+  const date = document.getElementById('bl-date').value;
+  const title = document.getElementById('bl-title').value.trim();
+  const content = document.getElementById('bl-content').value.trim();
+  if (!date) { showStatus('bl-add-status', '날짜를 입력해 주세요.', false); return; }
+  const btn = document.getElementById('bl-add-btn');
+  btn.disabled = true; btn.textContent = '저장 중…';
+  const fmtDate = date.replace(/-/g, '.');
+  const res = await postToScript('bulletin', { action: 'append', sheet: '주보', row: [fmtDate, title, content] });
+  btn.disabled = false; btn.textContent = '✓ 추가';
+  if (res.ok) {
+    showStatus('bl-add-status', '주보가 추가되었습니다.', true);
+    document.getElementById('bl-date').value = '';
+    document.getElementById('bl-title').value = '';
+    document.getElementById('bl-content').value = '';
+    loadBulletin();
+  } else {
+    showStatus('bl-add-status', res.msg || '오류가 발생했습니다.', false);
+  }
+}
+
+// ══════════════════════════════════════════
+// 암송
+// ══════════════════════════════════════════
+let memoryData = [];
+
+async function loadMemory() {
+  const el = document.getElementById('mem-list');
+  el.innerHTML = '<div class="loading"><span class="spinner"></span>불러오는 중…</div>';
+  const table = await fetchSheet(SHEET_IDS.memory, '암송');
+  if (!table || !table.rows) {
+    el.innerHTML = renderSetupGuide('memory', '암송');
+    return;
+  }
+  memoryData = table.rows.map((r, i) => ({
+    idx: i + 2,
+    date: getCell(r, 0),
+    ref: getCell(r, 1),
+    text: getCell(r, 2),
+  })).filter(r => r.ref);
+
+  if (memoryData.length === 0) {
+    el.innerHTML = '<div class="loading" style="color:var(--text-sub)">등록된 암송이 없습니다.</div>';
+    return;
+  }
+  const today = todayStr().replace(/-/g, '.');
+  el.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>날짜</th><th>구절</th><th>본문</th><th></th></tr></thead>
+        <tbody>
+          ${memoryData.map(r => `
+            <tr>
+              <td style="white-space:nowrap">
+                ${r.date}
+                ${r.date === today ? '<span class="badge badge-current">이번 주</span>' : ''}
+              </td>
+              <td style="white-space:nowrap;font-weight:600">${r.ref}</td>
+              <td>${r.text}</td>
+              <td class="td-actions">
+                <button class="btn btn-danger btn-sm" onclick="deleteRow('memory',${r.idx})">삭제</button>
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+async function addMemory() {
+  const date = document.getElementById('mem-date').value;
+  const ref1 = document.getElementById('mem-ref').value.trim();
+  const text1 = document.getElementById('mem-text').value.trim();
+  const ref2 = document.getElementById('mem-ref2').value.trim();
+  const text2 = document.getElementById('mem-text2').value.trim();
+  if (!date || !ref1 || !text1) { showStatus('mem-add-status', '날짜, 구절, 본문을 입력해 주세요.', false); return; }
+  const btn = document.getElementById('mem-add-btn');
+  btn.disabled = true; btn.textContent = '저장 중…';
+  const fmtDate = date.replace(/-/g, '.');
+  const rows = [[fmtDate, ref1, text1]];
+  if (ref2 && text2) rows.push([fmtDate, ref2, text2]);
+  const res = await postToScript('memory', { action: 'appendMulti', sheet: '암송', rows });
+  btn.disabled = false; btn.textContent = '✓ 등록';
+  if (res.ok) {
+    showStatus('mem-add-status', '암송이 등록되었습니다.', true);
+    ['mem-date','mem-ref','mem-text','mem-ref2','mem-text2'].forEach(id => document.getElementById(id).value = '');
+    loadMemory();
+  } else {
+    showStatus('mem-add-status', res.msg || '오류가 발생했습니다.', false);
+  }
+}
+
+// ══════════════════════════════════════════
+// 추천영상
+// ══════════════════════════════════════════
+let videoData = [];
+
+async function loadVideo() {
+  const el = document.getElementById('vid-list');
+  el.innerHTML = '<div class="loading"><span class="spinner"></span>불러오는 중…</div>';
+  const table = await fetchSheet(SHEET_IDS.video, '추천영상');
+  if (!table || !table.rows) {
+    el.innerHTML = renderSetupGuide('video', '추천영상');
+    return;
+  }
+  videoData = table.rows.map((r, i) => ({
+    idx: i + 2,
+    date: getCell(r, 0),
+    videoId: getCell(r, 1),
+    title: getCell(r, 2),
+    desc: getCell(r, 3),
+  })).filter(r => r.videoId);
+
+  if (videoData.length === 0) {
+    el.innerHTML = '<div class="loading" style="color:var(--text-sub)">등록된 영상이 없습니다.</div>';
+    return;
+  }
+  el.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>날짜</th><th>썸네일</th><th>제목</th><th>설명</th><th></th></tr></thead>
+        <tbody>
+          ${videoData.map(r => `
+            <tr>
+              <td style="white-space:nowrap">${r.date}</td>
+              <td><a href="https://youtube.com/watch?v=${r.videoId}" target="_blank" rel="noopener">
+                <img src="https://img.youtube.com/vi/${r.videoId}/default.jpg" width="80" height="60" style="border-radius:4px;display:block" loading="lazy">
+              </a></td>
+              <td>${r.title}</td>
+              <td style="font-size:12px;color:var(--text-sub)">${r.desc}</td>
+              <td class="td-actions">
+                <button class="btn btn-danger btn-sm" onclick="deleteRow('video',${r.idx})">삭제</button>
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function extractYoutubeId(val) {
+  val = val.trim();
+  const m = val.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
+  return m ? m[1] : (val.length === 11 ? val : '');
+}
+
+async function addVideo() {
+  const url = document.getElementById('vid-url').value.trim();
+  const title = document.getElementById('vid-title').value.trim();
+  const date = document.getElementById('vid-date').value;
+  const desc = document.getElementById('vid-desc').value.trim();
+  const videoId = extractYoutubeId(url);
+  if (!videoId) { showStatus('vid-add-status', 'YouTube URL 또는 영상 ID를 올바르게 입력해 주세요.', false); return; }
+  if (!title) { showStatus('vid-add-status', '제목을 입력해 주세요.', false); return; }
+  const btn = document.getElementById('vid-add-btn');
+  btn.disabled = true; btn.textContent = '저장 중…';
+  const fmtDate = date ? date.replace(/-/g, '.') : '';
+  const res = await postToScript('video', { action: 'append', sheet: '추천영상', row: [fmtDate, videoId, title, desc] });
+  btn.disabled = false; btn.textContent = '✓ 추가';
+  if (res.ok) {
+    showStatus('vid-add-status', '영상이 추가되었습니다.', true);
+    ['vid-url','vid-title','vid-date','vid-desc'].forEach(id => document.getElementById(id).value = '');
+    loadVideo();
+  } else {
+    showStatus('vid-add-status', res.msg || '오류가 발생했습니다.', false);
+  }
+}
+
+// ══════════════════════════════════════════
+// 삭제
+// ══════════════════════════════════════════
+async function deleteRow(tab, rowIdx) {
+  if (!confirm(rowIdx + '번 행을 삭제하시겠습니까?')) return;
+  const sheetNames = { events:'행사안내', bulletin:'주보', memory:'암송', video:'추천영상' };
+  const res = await postToScript(tab, { action: 'delete', sheet: sheetNames[tab], row: rowIdx });
+  if (res.ok) {
+    loadTab(tab);
+  } else {
+    alert(res.msg || '삭제 중 오류가 발생했습니다.');
+  }
+}
+
+// ══════════════════════════════════════════
+// Apps Script 설정 안내
+// ══════════════════════════════════════════
+function renderSetupGuide(tab, name) {
+  return `
+    <div class="setup-guide">
+      <h4>⚙️ Google Sheets 연결 필요</h4>
+      <p><strong>${name}</strong> 시트를 읽어올 수 없습니다.<br>
+      아래 단계를 따라 Google Apps Script 웹앱을 설정한 뒤<br>
+      이 파일의 <code>SCRIPT_URLS.${tab}</code>에 URL을 입력해 주세요.</p>
+    </div>
+    <div style="margin-top:12px">
+      <button class="btn btn-outline" onclick="showScriptGuide()">📄 Apps Script 설정 방법 보기</button>
+    </div>`;
+}
+
+function showScriptGuide() {
+  alert(`Google Apps Script 웹앱 설정 방법:
+
+1. 해당 Google Sheets를 열기
+2. 메뉴 → 확장 프로그램 → Apps Script
+3. 아래 코드를 붙여넣고 저장:
+
+function doPost(e) {
+  const data = JSON.parse(e.postData.contents);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(data.sheet);
+
+  if (data.action === 'append') {
+    sheet.appendRow(data.row);
+  } else if (data.action === 'appendMulti') {
+    data.rows.forEach(r => sheet.appendRow(r));
+  } else if (data.action === 'delete') {
+    sheet.deleteRow(data.row);
+  }
+
+  return ContentService.createTextOutput(
+    JSON.stringify({ok:true})
+  ).setMimeType(ContentService.MimeType.JSON);
+}
+
+4. 배포 → 새 배포 → 웹 앱
+5. 액세스 권한: 모든 사용자
+6. 배포 URL을 복사해서 admin.html의 SCRIPT_URLS에 입력
+
+※ 각 시트(행사안내/주보/암송/추천영상)마다 별도로 설정 필요`);
+}
 </script>
 </body>
 </html>
