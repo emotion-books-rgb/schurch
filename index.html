@@ -1130,21 +1130,21 @@ async function loadFeatured() {
     if (rows.length === 0) return;
 
     const items = rows.map(r => ({
-      date:  r.c[0]?.v || '',
-      title: r.c[1]?.v || '',
-      url:   r.c[2]?.v || ''
-    })).filter(i => i.url && !i.url.includes('YouTube URL'));
+      date:    r.c[0]?.v || '',
+      videoId: (r.c[1]?.v || '').trim(),
+      title:   r.c[2]?.v || '',
+      desc:    r.c[3]?.v || ''
+    })).filter(i => i.videoId && i.videoId.length === 11);
 
     if (items.length === 0) return;
 
     document.getElementById('featuredSection').style.display = '';
     document.getElementById('featuredList').innerHTML = items.map(item => {
-      const videoId = extractVideoId(item.url);
-      const thumb = videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : '';
+      const thumb = `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`;
       return `
         <div class="featured-card">
-          <div class="featured-thumb" onclick="playFeatured(this, '${videoId}')">
-            ${thumb ? `<img src="${thumb}" alt="${item.title}">` : ''}
+          <div class="featured-thumb" onclick="playFeatured(this, '${item.videoId}')">
+            <img src="${thumb}" alt="${item.title}">
             <div class="featured-play">
               <svg viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="34" cy="34" r="34" fill="white" fill-opacity="0.9"/>
