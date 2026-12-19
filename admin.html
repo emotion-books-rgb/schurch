@@ -302,8 +302,9 @@ tr:hover td { background: #fafaf8; }
         <div class="card-title"><span>📖</span> 이번 주 암송 등록</div>
         <div class="form-row">
           <div class="form-group">
-            <label>날짜 (주일)</label>
-            <input type="date" id="mem-date">
+            <label>주간 (아무 날짜나 선택 → 그 주 주일로 저장)</label>
+            <input type="date" id="mem-date" onchange="showMemWeekHint()">
+            <div id="mem-week-hint" style="font-size:.8rem;color:var(--text-sub);margin-top:4px"></div>
           </div>
           <div class="form-group">
             <label>구절 (예: 시119:67)</label>
@@ -647,7 +648,7 @@ async function addBulletin() {
   if (!date) { showStatus('bl-add-status', '날짜를 입력해 주세요.', false); return; }
   const btn = document.getElementById('bl-add-btn');
   btn.disabled = true; btn.textContent = '저장 중…';
-  const fmtDate = date.replace(/-/g, '.');
+  const fmtDate = ymdDot(weekStart(parseYmd(date)));  // 해당 주의 주일 날짜로 저장
   const res = await postToScript('bulletin', { action: 'append', sheet: '주보', row: [fmtDate, title, content] });
   btn.disabled = false; btn.textContent = '✓ 추가';
   if (res.ok) {
@@ -664,6 +665,32 @@ async function addBulletin() {
 // ══════════════════════════════════════════
 // 암송
 // ══════════════════════════════════════════
+// ── 주간(주일~토요일) 계산 ──
+function parseYmd(s) {
+  const m = String(s || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+}
+function weekStart(d) {            // 해당 날짜가 속한 주의 주일(일요일) 0시
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  x.setDate(x.getDate() - x.getDay());
+  return x;
+}
+function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function ymdDot(d) {
+  return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+}
+
+function showMemWeekHint() {
+  const el = document.getElementById('mem-week-hint');
+  const d = parseYmd(document.getElementById('mem-date').value);
+  if (!d) { el.textContent = '미리 입력해 두세요. 홈페이지에는 이번 주와 다음 주만 보입니다.'; return; }
+  const s = weekStart(d), thisWk = weekStart(new Date());
+  const diff = Math.round((s - thisWk) / (7 * 86400000));
+  const tag = diff === 0 ? '이번 주' : diff === 1 ? '다음 주' : diff > 1 ? diff + '주 뒤' : '지난 주';
+  el.textContent = '→ ' + ymdDot(s) + ' ~ ' + ymdDot(addDays(s, 6)) + ' (' + tag + ')';
+}
+document.addEventListener('DOMContentLoaded', showMemWeekHint);
+
 let memoryData = [];
 
 async function loadMemory() {
@@ -685,17 +712,25 @@ async function loadMemory() {
     el.innerHTML = '<div class="loading" style="color:var(--text-sub)">등록된 암송이 없습니다.</div>';
     return;
   }
-  const today = todayStr().replace(/-/g, '.');
+  const thisWk = weekStart(new Date()).getTime();
+  const wkOf = r => { const d = parseYmd(r.date); return d ? weekStart(d).getTime() : 0; };
+  memoryData.sort((x, y) => wkOf(y) - wkOf(x) || x.idx - y.idx);   // 최근/미래 주가 위로
+  const wkBadge = r => {
+    const diff = Math.round((wkOf(r) - thisWk) / (7 * 86400000));
+    return diff === 0 ? '<span class="badge badge-current">이번 주</span>'
+         : diff === 1 ? '<span class="badge badge-current" style="background:#e8eefc;color:#1A2744">다음 주</span>'
+         : diff > 1 ? '<span class="badge" style="background:#f2f2f2;color:#888">예정</span>' : '';
+  };
   el.innerHTML = `
     <div class="table-wrap">
       <table>
-        <thead><tr><th>날짜</th><th>구절</th><th>본문</th><th></th></tr></thead>
+        <thead><tr><th>주간</th><th>구절</th><th>본문</th><th></th></tr></thead>
         <tbody>
           ${memoryData.map(r => `
             <tr>
               <td style="white-space:nowrap">
                 ${r.date}
-                ${r.date === today ? '<span class="badge badge-current">이번 주</span>' : ''}
+                ${wkBadge(r)}
               </td>
               <td style="white-space:nowrap;font-weight:600">${r.ref}</td>
               <td>${r.text}</td>
@@ -726,6 +761,7 @@ async function addMemory() {
   if (res.ok) {
     showStatus('mem-add-status', '암송이 등록되었습니다.', true);
     ['mem-date','mem-ref','mem-text','mem-ref2','mem-text2'].forEach(id => document.getElementById(id).value = '');
+    showMemWeekHint();
     loadMemory();
   } else {
     showStatus('mem-add-status', res.msg || '오류가 발생했습니다.', false);
