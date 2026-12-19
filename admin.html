@@ -307,23 +307,13 @@ tr:hover td { background: #fafaf8; }
             <div id="mem-week-hint" style="font-size:.8rem;color:var(--text-sub);margin-top:4px"></div>
           </div>
           <div class="form-group">
-            <label>구절 (예: 시119:67)</label>
+            <label>구절 (예: 시119:67) — 한 주에 1구절</label>
             <input type="text" id="mem-ref" placeholder="예: 시119:67">
           </div>
         </div>
         <div class="form-group">
           <label>본문</label>
           <textarea id="mem-text" rows="2" placeholder="고난 당하기 전에는…"></textarea>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>구절 2 (선택)</label>
-            <input type="text" id="mem-ref2" placeholder="예: 시119:68">
-          </div>
-        </div>
-        <div class="form-group">
-          <label>본문 2 (선택)</label>
-          <textarea id="mem-text2" rows="2" placeholder="주는 선하사…"></textarea>
         </div>
         <button class="btn btn-primary" id="mem-add-btn" onclick="addMemory()">✓ 등록</button>
         <div class="status-msg" id="mem-add-status"></div>
@@ -648,7 +638,7 @@ async function addBulletin() {
   if (!date) { showStatus('bl-add-status', '날짜를 입력해 주세요.', false); return; }
   const btn = document.getElementById('bl-add-btn');
   btn.disabled = true; btn.textContent = '저장 중…';
-  const fmtDate = ymdDot(weekStart(parseYmd(date)));  // 해당 주의 주일 날짜로 저장
+  const fmtDate = date.replace(/-/g, '.');
   const res = await postToScript('bulletin', { action: 'append', sheet: '주보', row: [fmtDate, title, content] });
   btn.disabled = false; btn.textContent = '✓ 추가';
   if (res.ok) {
@@ -748,19 +738,19 @@ async function addMemory() {
   const date = document.getElementById('mem-date').value;
   const ref1 = document.getElementById('mem-ref').value.trim();
   const text1 = document.getElementById('mem-text').value.trim();
-  const ref2 = document.getElementById('mem-ref2').value.trim();
-  const text2 = document.getElementById('mem-text2').value.trim();
   if (!date || !ref1 || !text1) { showStatus('mem-add-status', '날짜, 구절, 본문을 입력해 주세요.', false); return; }
+  const wkTime = weekStart(parseYmd(date)).getTime();
+  const dup = memoryData.find(r => { const d = parseYmd(r.date); return d && weekStart(d).getTime() === wkTime; });
+  if (dup) { showStatus('mem-add-status', '이미 이 주(' + dup.date + ')의 암송이 등록되어 있습니다. 아래 목록에서 수정해 주세요.', false); return; }
   const btn = document.getElementById('mem-add-btn');
   btn.disabled = true; btn.textContent = '저장 중…';
-  const fmtDate = date.replace(/-/g, '.');
+  const fmtDate = ymdDot(weekStart(parseYmd(date)));  // 해당 주의 주일 날짜로 저장
   const rows = [[fmtDate, ref1, text1]];
-  if (ref2 && text2) rows.push([fmtDate, ref2, text2]);
   const res = await postToScript('memory', { action: 'appendMulti', sheet: '암송', rows });
   btn.disabled = false; btn.textContent = '✓ 등록';
   if (res.ok) {
     showStatus('mem-add-status', '암송이 등록되었습니다.', true);
-    ['mem-date','mem-ref','mem-text','mem-ref2','mem-text2'].forEach(id => document.getElementById(id).value = '');
+    ['mem-date','mem-ref','mem-text'].forEach(id => document.getElementById(id).value = '');
     showMemWeekHint();
     loadMemory();
   } else {

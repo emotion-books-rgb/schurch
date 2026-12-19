@@ -538,7 +538,7 @@ async function loadMemory() {
       if (!d || !ref) return;
       const key = weekStart(d).getTime();
       if (!weeks.has(key)) weeks.set(key, []);
-      weeks.get(key).push({ ref, verse: r.c[2]?.v || '' });
+      weeks.get(key).push({ ref, verse: r.c[2]?.v || '' });  // 한 주 1구절: 같은 주가 여럿이면 마지막 입력을 사용
     });
 
     // 이번 주 + 다음 주만 표시 (없으면 가장 최근 지난 주)
@@ -557,7 +557,7 @@ async function loadMemory() {
     }
 
     document.getElementById('memoryList').innerHTML = show.map(w => {
-      const versesHtml = weeks.get(w.start.getTime()).map(v =>
+      const versesHtml = weeks.get(w.start.getTime()).slice(-1).map(v =>
         `<div class="memory-verse"><span class="memory-ref">${v.ref}</span><span class="memory-text">${v.verse}</span></div>`
       ).join('');
       return `
