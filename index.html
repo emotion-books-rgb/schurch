@@ -545,8 +545,8 @@ async function loadMemory() {
     const thisWk = weekStart(new Date());
     const nextWk = addDays(thisWk, 7);
     const show = [];
-    if (weeks.has(thisWk.getTime())) show.push({ start: thisWk, label: '이번 주' });
-    if (weeks.has(nextWk.getTime())) show.push({ start: nextWk, label: '다음 주' });
+    if (weeks.has(thisWk.getTime())) show.push({ start: thisWk, label: '이번주' });
+    if (weeks.has(nextWk.getTime())) show.push({ start: nextWk, label: '다음주' });
     if (!show.length) {
       const past = [...weeks.keys()].filter(k => k < thisWk.getTime()).sort((a, b) => b - a)[0];
       if (past !== undefined) show.push({ start: new Date(past), label: '최근' });
@@ -565,7 +565,7 @@ async function loadMemory() {
         <div class="bulletin-top">
           <div>
             <div class="bulletin-date">${ymdDot(w.start)} ~ ${ymdDot(addDays(w.start, 6))}</div>
-            <div class="bulletin-title">${w.label} 암송구절</div>
+            <div class="bulletin-title">${w.label} 구절</div>
           </div>
         </div>
         <div class="bulletin-content" style="display:block;">${versesHtml}</div>
