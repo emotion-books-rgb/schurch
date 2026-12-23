@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "서대문교회",
+  "short_name": "서대문교회",
+  "description": "서대문교회 — 사랑으로 하나되는 공동체",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "라이브 예배", "url": "/live.html", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "주일설교", "url": "/sunday.html", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

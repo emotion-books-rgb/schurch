@@ -1,0 +1,47 @@
+/* 서대문교회 앱 전용 모양. 색은 각 페이지의 --navy-deep, --gold를 그대로 따라갑니다. */
+.app-tabs { display: none; }
+.app-offline { display: none; }
+#bulletinHeader { scroll-margin-top: 72px; }
+
+/* 앱으로 열었을 때만 하단 메뉴 표시 */
+html.is-app .app-tabs {
+  display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 110;
+  background: var(--navy-deep); border-top: 2px solid var(--gold);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html.is-app body { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+.app-tabs a {
+  flex: 1; min-width: 0; height: 64px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px;
+  color: rgba(255,255,255,0.78); font-size: 13px; font-weight: 500; text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.app-tabs a.on { color: var(--gold-light); }
+.app-tabs a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: -4px; }
+.app-tabs svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 인터넷이 끊겼을 때 */
+html.is-offline .app-offline {
+  display: block; background: #5b4a1f; color: #fff; text-align: center;
+  font-size: 14px; line-height: 1.5; padding: 9px 16px;
+}
+
+/* 홈 화면의 설치 안내 */
+.app-invite {
+  max-width: 728px; margin: 20px auto 0; padding: 14px 8px 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+}
+.app-invite-wrap { padding: 0 16px; }
+.app-invite img { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--border); flex: none; }
+.app-invite p { flex: 1; font-size: 15px; font-weight: 500; line-height: 1.45; color: var(--text-main); word-break: keep-all; }
+.app-invite .go {
+  flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; cursor: pointer;
+  background: var(--navy); color: #fff; font: 500 15px 'Noto Sans KR', sans-serif;
+}
+.app-invite .no {
+  flex: none; width: 40px; height: 44px; border: 0; background: none; cursor: pointer;
+  color: var(--text-sub); font-size: 20px; line-height: 1;
+}
+.app-foot-link { display: inline-block; margin-top: 10px; padding: 8px 4px; color: rgba(255,255,255,0.75); font-size: 13px; }
+html.is-app .app-foot-link { display: none; }

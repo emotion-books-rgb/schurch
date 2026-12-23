@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>연결할 수 없습니다 — 서대문교회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A2744; --navy-deep: #0F1A30; --navy-mid: #243459;
+    --gold: #C8A86B; --gold-light: #E2C98A;
+    --cream: #F5F0E8; --text-main: #1A2744; --text-sub: #5a6a8a;
+    --border: #E2DDD5; --white: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--cream); color: var(--text-main); }
+
+  nav { background: var(--navy-deep); border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 54px; }
+  .nav-logo { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 1px; }
+  .nav-logo span { color: var(--gold-light); }
+  .nav-menu { display: flex; align-items: center; gap: 1px; list-style: none; }
+  .nav-menu li { position: relative; }
+  .nav-menu a { display: block; padding: 6px 7px; font-size: 12px; color: rgba(255,255,255,0.75); text-decoration: none; border-radius: 4px; transition: color 0.2s, background 0.2s; white-space: nowrap; }
+  .nav-menu a:hover { color: var(--gold); background: rgba(255,255,255,0.06); }
+  .live-menu { color: #ff4444 !important; font-weight: 600; }
+  .live-menu:hover { color: #ff6666 !important; }
+  .nav-menu a.external::after { content: ' ↗'; font-size: 10px; opacity: 0.6; }
+  .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: var(--navy-mid); border-top: 2px solid var(--gold); min-width: 130px; border-radius: 0 0 6px 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .dropdown-menu a { font-size: 12px; padding: 9px 14px; }
+  .nav-menu li:hover .dropdown-menu { display: block; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; }
+  @media(max-width:680px) {
+    .nav-menu { display: none; flex-direction: column; position: absolute; top: 54px; left: 0; right: 0; background: var(--navy-deep); padding: 8px 0; gap: 0; }
+    .nav-menu.open { display: flex; }
+    .nav-menu a { padding: 14px 20px; border-radius: 0; font-size: 14px; }
+    .dropdown-menu { position: static; box-shadow: none; border-top: none; border-left: 3px solid var(--gold); margin-left: 16px; border-radius: 0; display: none; }
+    .dropdown-menu a { padding: 12px 20px; font-size: 14px; }
+    .nav-menu li:hover .dropdown-menu { display: none; }
+    .nav-menu li.open .dropdown-menu { display: block; }
+    .hamburger { display: flex; }
+  }
+
+  .page-header { background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%); color: #fff; text-align: center; padding: 60px 20px 50px; border-bottom: 3px solid var(--gold); }
+  .page-header h1 { font-family: 'Noto Serif KR', serif; font-size: 32px; font-weight: 700; margin-bottom: 10px; }
+  .page-header p { color: rgba(255,255,255,0.65); font-size: 15px; }
+
+  .content { max-width: 620px; margin: 0 auto; padding: 32px 16px 64px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 24px 20px; margin-bottom: 20px; }
+  .card h2 { font-family: 'Noto Serif KR', serif; font-size: 21px; color: var(--navy); margin-bottom: 6px; }
+  .card .with { font-size: 15px; color: var(--text-sub); margin-bottom: 18px; line-height: 1.6; }
+  .steps { list-style: none; counter-reset: n; }
+  .steps li { counter-increment: n; position: relative; padding: 0 0 20px 46px; font-size: 18px; line-height: 1.6; word-break: keep-all; }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 17px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
+  .steps small { display: block; font-size: 15px; color: var(--text-sub); }
+  .key { display: inline-flex; align-items: center; justify-content: center; vertical-align: -9px; width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 8px; background: var(--cream); }
+  .key svg { width: 20px; height: 20px; fill: none; stroke: #1769d2; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .key.dots svg { fill: #333; stroke: none; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 11px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--cream); font-size: 17px; font-weight: 500; }
+  .row svg { width: 22px; height: 22px; fill: none; stroke: #333; stroke-width: 1.8; stroke-linecap: round; flex: none; }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; border: 0; border-radius: 10px; background: var(--navy); color: #fff; font: 500 19px 'Noto Sans KR', sans-serif; text-decoration: none; cursor: pointer; }
+  .finish { display: flex; align-items: center; gap: 16px; }
+  .finish img { width: 72px; height: 72px; border-radius: 16px; border: 1px solid var(--border); flex: none; }
+  .finish p { font-size: 17px; line-height: 1.6; word-break: keep-all; }
+  .other { text-align: center; font-size: 16px; }
+  .other button { min-height: 48px; padding: 0 10px; background: none; border: 0; color: var(--navy); font: 500 16px 'Noto Sans KR', sans-serif; text-decoration: underline; cursor: pointer; }
+  [hidden] { display: none !important; }
+  footer { background: var(--navy-deep); color: rgba(255,255,255,0.5); text-align: center; padding: 28px 16px; font-size: 12px; border-top: 2px solid var(--gold); }
+  footer strong { color: rgba(255,255,255,0.8); }
+</style>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-title" content="서대문교회">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">서대문<span>교회</span></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="about.html">교회소개</a></li>
+      <li><a href="worship.html">예배안내</a></li>
+      <li class="has-dropdown">
+        <a href="sunday.html">설교영상</a>
+        <div class="dropdown-menu">
+          <a href="sunday.html">주일설교</a>
+          <a href="wednesday.html">수요말씀</a>
+          <a href="https://sermon.schurch.kr" target="_blank">전체 설교 아카이브</a>
+        </div>
+      </li>
+      <li><a href="location.html">교회위치</a></li>
+      <li><a href="ministry.html">부서</a></li>
+      <li><a href="live.html" class="live-menu">🔴 라이브</a></li>
+      <li><a href="https://febc.schurch.kr" target="_blank">극동방송설교</a></li>
+      <li><a href="https://book.schurch.kr" target="_blank">도서관</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>연결할 수 없습니다</h1>
+  <p>인터넷 연결을 확인해 주세요</p>
+</div>
+
+<div class="content">
+  <div class="card">
+    <p class="with">와이파이나 데이터가 켜져 있는지 확인한 뒤 다시 눌러 주세요.</p>
+    <button class="btn" type="button" onclick="location.reload()">다시 시도</button>
+  </div>
+</div>
+
+
+</body>
+</html>
