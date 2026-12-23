@@ -42,7 +42,7 @@
       ['home', '/', '홈', '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],
       ['live', '/live.html', '라이브', '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M10.5 9.8v5.4l4.5-2.7z"/>'],
       ['sermon', '/sunday.html', '설교', '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/>'],
-      ['bulletin', '/index.html#bulletinHeader', '주보', '<path d="M6 3h9l4 4v14H6z"/><path d="M9.5 10h6M9.5 13.5h6M9.5 17h4"/>'],
+      ['febc', 'https://febc.schurch.kr', '극동방송', '<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9l10-5"/><circle cx="8.5" cy="14.5" r="2.5"/><path d="M14.5 13h3.500M14.5 16h3.500"/>'],
       ['book', 'https://book.schurch.kr', '도서관', '<path d="M12 6.5C10 5 7 4.500 3.500 4.700v13.500C7 18 10 18.500 12 20c2-1.500 5-2 8.500-1.800V4.700C17 4.500 14 5 12 6.500zM12 6.500V20"/>']
     ];
     var nav = document.createElement('div');
@@ -56,7 +56,7 @@
     document.body.appendChild(nav);
 
     function mark() {
-      var now = page === 'index.html' ? (location.hash === '#bulletinHeader' ? 'bulletin' : 'home')
+      var now = page === 'index.html' ? 'home'
         : page === 'live.html' ? 'live'
         : (page === 'sunday.html' || page === 'wednesday.html') ? 'sermon' : '';
       nav.querySelectorAll('a').forEach(function (a) {
@@ -66,7 +66,6 @@
       });
     }
     mark();
-    window.addEventListener('hashchange', mark);
 
     if (page !== 'index.html') return;
     nav.addEventListener('click', function (e) {
@@ -76,30 +75,8 @@
         e.preventDefault();
         history.replaceState(null, '', '/');
         window.scrollTo(0, 0);
-        mark();
-      } else if (a.dataset.tab === 'bulletin') {
-        e.preventDefault();
-        history.replaceState(null, '', '#bulletinHeader');
-        mark();
-        showBulletin();
       }
     });
-  }
-
-  // 행사안내가 늦게 뜨면 주보 위치가 밀리므로, 화면을 만지기 전까지 위치를 다시 맞춤
-  function showBulletin() {
-    var head = document.getElementById('bulletinHeader');
-    var main = document.querySelector('.main');
-    if (!head) return;
-    head.scrollIntoView();
-    if (!main || !window.ResizeObserver) return;
-    var watch = new ResizeObserver(function () { head.scrollIntoView(); });
-    watch.observe(main);
-    function stop() { watch.disconnect(); }
-    ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (n) {
-      window.addEventListener(n, stop, { once: true, passive: true });
-    });
-    setTimeout(stop, 5000);
   }
 
   function addOfflineBar() {
@@ -161,7 +138,6 @@
     addTabs();
     addOfflineBar();
     addInvite();
-    if (page === 'index.html' && location.hash === '#bulletinHeader') showBulletin();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
