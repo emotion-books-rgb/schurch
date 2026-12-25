@@ -299,16 +299,14 @@
   .bt-title { font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 700; line-height: 1.5; }
   .bt-sub { font-size: 13px; color: rgba(255,255,255,0.78); line-height: 1.7; margin-top: 8px; }
   .bt-scripture { font-size: 12px; color: var(--gold-light); margin-top: 10px; }
-  .bt-books { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 18px 18px 6px; }
-  .bt-book { text-decoration: none; color: inherit; display: block; }
-  .bt-cover { width: 100%; padding-top: 140%; position: relative; background: #eef1ec; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
-  .bt-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .bt-cover .bt-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--gold); }
-  .bt-bt { font-family: 'Noto Serif KR', serif; font-size: 13px; font-weight: 600; color: var(--navy); line-height: 1.45; margin-top: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .bt-ba { font-size: 11px; color: #888; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bt-list { list-style: none; margin: 0; padding: 8px 22px 4px; }
+  .bt-list li { border-bottom: 1px solid var(--border); }
+  .bt-list li:last-child { border-bottom: none; }
+  .bt-item { display: flex; align-items: baseline; gap: 10px; padding: 11px 0; text-decoration: none; color: inherit; }
+  .bt-item::before { content: '·'; color: var(--gold); font-weight: 700; }
+  .bt-bt { font-family: 'Noto Serif KR', serif; font-size: 14px; font-weight: 600; color: var(--navy); line-height: 1.5; }
   .bt-more { display: block; text-align: center; padding: 14px; margin: 8px 18px 18px; border: 1px solid var(--gold); border-radius: 8px; color: var(--navy); font-size: 13px; font-weight: 600; text-decoration: none; }
   .bt-more:hover { background: var(--gold); color: #fff; }
-  @media (max-width: 600px) { .bt-books { grid-template-columns: repeat(2, 1fr); } }
 
   /* 바로가기 */
   .shortcut-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
@@ -1244,7 +1242,7 @@ function playFeatured(el, videoId) {
    도서관 주소에 연결할 수 없으면 이 구역은 조용히 숨겨집니다. */
 (function () {
   const LIB = 'https://book.schurch.kr/';
-  const MAX_BOOKS = 4;
+  const MAX_BOOKS = 8;
   const bust = Math.floor(Date.now() / 300000);
 
   function load(src) {
@@ -1293,17 +1291,6 @@ function playFeatured(el, videoId) {
     return picked.concat(rest);
   }
 
-  async function cover(isbn) {
-    try {
-      const clean = (isbn || '').replace(/[-\s]/g, '');
-      if (!clean) return null;
-      const r = await fetch(CONFIG.APPS_SCRIPT_URL + '?action=kakaoBook&isbn=' + encodeURIComponent(clean));
-      const j = await r.json();
-      const it = j.data && j.data.documents && j.data.documents[0];
-      return (it && it.thumbnail) || null;
-    } catch (e) { return null; }
-  }
-
   async function run() {
     try {
       await load(LIB + 'config.js?v=' + bust);
@@ -1315,20 +1302,17 @@ function playFeatured(el, videoId) {
       if (!books.length) return;                                            // 소개할 책이 없으면 구역을 숨김
 
       const [y, m] = t.month.split('-');
-      const covers = await Promise.all(books.map(b => cover(b['ISBN'])));
       document.getElementById('bookThemeBox').innerHTML =
         '<div class="bt-card"><div class="bt-head">' +
           '<div class="bt-month">' + esc(y) + '년 ' + parseInt(m, 10) + '월 · 이달의 테마</div>' +
           '<div class="bt-title">' + esc((t.emoji ? t.emoji + ' ' : '') + t.title) + '</div>' +
           (t.subtitle ? '<div class="bt-sub">' + esc(t.subtitle) + '</div>' : '') +
           (t.scripture ? '<div class="bt-scripture">' + esc(t.scripture) + '</div>' : '') +
-        '</div><div class="bt-books">' +
-        books.map((b, i) =>
-          '<a class="bt-book" href="' + LIB + 'theme.html" target="_blank" rel="noopener">' +
-            '<div class="bt-cover">' + (covers[i] ? '<img src="' + esc(covers[i]) + '" alt="" loading="lazy">' : '<div class="bt-ph">📖</div>') + '</div>' +
-            '<div class="bt-bt">' + esc(b['도서명']) + '</div>' +
-            '<div class="bt-ba">' + esc(b['저자']) + '</div></a>').join('') +
-        '</div><a class="bt-more" href="' + LIB + 'theme.html" target="_blank" rel="noopener">테마 전체 보기 →</a></div>';
+        '</div><ul class="bt-list">' +
+        books.map(b =>
+          '<li><a class="bt-item" href="' + LIB + 'theme.html" target="_blank" rel="noopener">' +
+            '<span class="bt-bt">' + esc(b['도서명']) + '</span></a></li>').join('') +
+        '</ul><a class="bt-more" href="' + LIB + 'theme.html" target="_blank" rel="noopener">테마 전체 보기 →</a></div>';
       document.getElementById('bookThemeSection').style.display = '';
     } catch (e) { /* 도서관에 연결되지 않으면 이 구역은 보이지 않음 */ }
   }
