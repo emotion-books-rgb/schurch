@@ -291,6 +291,25 @@
   .featured-title { font-family: 'Noto Serif KR', serif; font-size: 15px; font-weight: 600; color: var(--navy); line-height: 1.5; }
   .featured-iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
 
+
+  /* 이달의 추천도서 (도서관 테마 연동) */
+  .bt-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .bt-head { background: var(--navy); color: #fff; padding: 22px 22px 20px; }
+  .bt-month { font-size: 11px; letter-spacing: 2px; color: var(--gold); font-weight: 500; margin-bottom: 8px; }
+  .bt-title { font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 700; line-height: 1.5; }
+  .bt-sub { font-size: 13px; color: rgba(255,255,255,0.78); line-height: 1.7; margin-top: 8px; }
+  .bt-scripture { font-size: 12px; color: var(--gold-light); margin-top: 10px; }
+  .bt-books { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 18px 18px 6px; }
+  .bt-book { text-decoration: none; color: inherit; display: block; }
+  .bt-cover { width: 100%; padding-top: 140%; position: relative; background: #eef1ec; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
+  .bt-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bt-cover .bt-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--gold); }
+  .bt-bt { font-family: 'Noto Serif KR', serif; font-size: 13px; font-weight: 600; color: var(--navy); line-height: 1.45; margin-top: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bt-ba { font-size: 11px; color: #888; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bt-more { display: block; text-align: center; padding: 14px; margin: 8px 18px 18px; border: 1px solid var(--gold); border-radius: 8px; color: var(--navy); font-size: 13px; font-weight: 600; text-decoration: none; }
+  .bt-more:hover { background: var(--gold); color: #fff; }
+  @media (max-width: 600px) { .bt-books { grid-template-columns: repeat(2, 1fr); } }
+
   /* 바로가기 */
   .shortcut-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
   .shortcut-card {
@@ -433,6 +452,14 @@
       <div class="section-title">추천영상</div>
     </div>
     <div id="featuredList" class="bulletin-list"></div>
+  </div>
+
+  <!-- 이달의 추천도서 (book.schurch.kr 테마와 같은 자료를 읽어 옴, 책이 없으면 숨김) -->
+  <div id="bookThemeSection" style="display:none; margin-top:40px;">
+    <div class="section-header">
+      <div class="section-title">이달의 추천도서</div>
+    </div>
+    <div id="bookThemeBox"></div>
   </div>
   </div>
 
@@ -1209,6 +1236,104 @@ function playFeatured(el, videoId) {
   if (!videoId) return;
   el.innerHTML = `<iframe class="featured-iframe" src="https://www.youtube.com/embed/${videoId}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
 }
+</script>
+
+<script>
+/* ===== 이달의 추천도서: 도서관(book.schurch.kr)의 테마·도서 자료를 그대로 읽습니다 =====
+   테마 문구는 도서관 저장소의 theme.js, 책 지정은 관리자 화면에서 바꾸면 여기도 같이 바뀝니다.
+   도서관 주소에 연결할 수 없으면 이 구역은 조용히 숨겨집니다. */
+(function () {
+  const LIB = 'https://book.schurch.kr/';
+  const MAX_BOOKS = 4;
+  const bust = Math.floor(Date.now() / 300000);
+
+  function load(src) {
+    return new Promise((ok, fail) => {
+      const el = document.createElement('script');
+      el.src = src; el.onload = ok; el.onerror = () => fail(new Error(src));
+      document.head.appendChild(el);
+    });
+  }
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function csvToArray(csv) {
+    const rows = []; let row = [], cur = '', inQ = false;
+    for (let i = 0; i < csv.length; i++) {
+      const c = csv[i];
+      if (inQ) { if (c === '"' && csv[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') inQ = false; else cur += c; }
+      else if (c === '"') inQ = true;
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else if (c !== '\r') cur += c;
+    }
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    if (rows.length < 2) return [];
+    const h = rows[0].map(x => x.trim());
+    return rows.slice(1).filter(r => r.some(v => v.trim())).map(r => { const o = {}; h.forEach((k, i) => { o[k] = (r[i] || '').trim(); }); return o; });
+  }
+
+  function pickTheme(list) {
+    const d = new Date();
+    const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const start = t => t.from || (t.month + '-01');
+    const sorted = [...list].sort((a, b) => b.month.localeCompare(a.month));
+    const live = sorted.filter(t => start(t) <= today).sort((x, y) => start(y).localeCompare(start(x)));
+    return live[0] || sorted[sorted.length - 1];
+  }
+
+  function matchBooks(all, t) {
+    const ids = (t.ids || []).map(String), kws = t.keywords || [];
+    const picked = [], rest = [];
+    all.forEach(b => {
+      if (!b['도서명']) return;
+      const tm = String(b['테마'] || '').split(',').map(x => x.trim());
+      if (t.month && tm.includes(t.month)) picked.push(b);                 // 관리자가 지정한 책을 먼저
+      else if (ids.includes(String(b['번호'])) || kws.some(k => k && b['도서명'].includes(k))) rest.push(b);
+    });
+    return picked.concat(rest);
+  }
+
+  async function cover(isbn) {
+    try {
+      const clean = (isbn || '').replace(/[-\s]/g, '');
+      if (!clean) return null;
+      const r = await fetch(CONFIG.APPS_SCRIPT_URL + '?action=kakaoBook&isbn=' + encodeURIComponent(clean));
+      const j = await r.json();
+      const it = j.data && j.data.documents && j.data.documents[0];
+      return (it && it.thumbnail) || null;
+    } catch (e) { return null; }
+  }
+
+  async function run() {
+    try {
+      await load(LIB + 'config.js?v=' + bust);
+      await load(LIB + 'theme.js?v=' + bust);
+      if (typeof THEMES === 'undefined' || !THEMES.length) return;
+      const t = pickTheme(THEMES);
+      const res = await fetch('https://docs.google.com/spreadsheets/d/' + CONFIG.SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent(CONFIG.SHEETS.BOOKS));
+      const books = matchBooks(csvToArray(await res.text()), t).slice(0, MAX_BOOKS);
+      if (!books.length) return;                                            // 소개할 책이 없으면 구역을 숨김
+
+      const [y, m] = t.month.split('-');
+      const covers = await Promise.all(books.map(b => cover(b['ISBN'])));
+      document.getElementById('bookThemeBox').innerHTML =
+        '<div class="bt-card"><div class="bt-head">' +
+          '<div class="bt-month">' + esc(y) + '년 ' + parseInt(m, 10) + '월 · 이달의 테마</div>' +
+          '<div class="bt-title">' + esc((t.emoji ? t.emoji + ' ' : '') + t.title) + '</div>' +
+          (t.subtitle ? '<div class="bt-sub">' + esc(t.subtitle) + '</div>' : '') +
+          (t.scripture ? '<div class="bt-scripture">' + esc(t.scripture) + '</div>' : '') +
+        '</div><div class="bt-books">' +
+        books.map((b, i) =>
+          '<a class="bt-book" href="' + LIB + 'theme.html" target="_blank" rel="noopener">' +
+            '<div class="bt-cover">' + (covers[i] ? '<img src="' + esc(covers[i]) + '" alt="" loading="lazy">' : '<div class="bt-ph">📖</div>') + '</div>' +
+            '<div class="bt-bt">' + esc(b['도서명']) + '</div>' +
+            '<div class="bt-ba">' + esc(b['저자']) + '</div></a>').join('') +
+        '</div><a class="bt-more" href="' + LIB + 'theme.html" target="_blank" rel="noopener">테마 전체 보기 →</a></div>';
+      document.getElementById('bookThemeSection').style.display = '';
+    } catch (e) { /* 도서관에 연결되지 않으면 이 구역은 보이지 않음 */ }
+  }
+  run();
+})();
 </script>
 </body>
 </html>
