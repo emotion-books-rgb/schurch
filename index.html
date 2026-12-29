@@ -160,14 +160,24 @@
   .memory-text { font-size: 14px; color: var(--navy); line-height: 1.8; }
 
   .memory-practice-link {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    margin-top: 12px; padding: 13px 16px;
-    background: var(--navy); color: #fff; text-decoration: none;
-    border-radius: 10px; font-size: 14px; font-weight: 600;
-    border: 1px solid var(--gold);
+    display: flex; align-items: center; gap: 16px;
+    margin-top: 14px; padding: 18px 20px;
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+    color: #fff; text-decoration: none;
+    border-radius: 14px; border: 1px solid var(--gold);
+    box-shadow: 0 4px 14px rgba(13,34,24,0.18);
+    transition: transform .15s, box-shadow .15s;
   }
-  .memory-practice-link:hover { background: var(--navy-mid); }
-  .memory-practice-link span { color: var(--gold-light); }
+  .memory-practice-link:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(13,34,24,0.28); }
+  .mpl-icon {
+    flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(200,168,107,0.18); border: 1px solid rgba(200,168,107,0.6);
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .mpl-body { flex: 1; min-width: 0; }
+  .mpl-title { font-size: 16px; font-weight: 700; color: var(--gold-light); margin-bottom: 3px; }
+  .mpl-desc { font-size: 12.5px; line-height: 1.5; color: rgba(255,255,255,0.78); }
+  .mpl-arrow { flex-shrink: 0; font-size: 20px; color: var(--gold); }
 
   /* 연대기 성경읽기 */
   .bible-reading-card {
@@ -456,7 +466,12 @@
     <div class="status"><div class="spinner"></div>암송구절을 불러오는 중…</div>
   </div>
   <a class="memory-practice-link" href="https://kaporas.github.io/bible-memory/" target="_blank" rel="noopener">
-    📖 성경 암송 연습·채점 <span>바로가기 →</span>
+    <div class="mpl-icon">📖</div>
+    <div class="mpl-body">
+      <div class="mpl-title">성경 암송 연습·채점</div>
+      <div class="mpl-desc">구절을 가리고 외워 보고, 빈칸 채우기와 채점까지 해볼 수 있어요</div>
+    </div>
+    <div class="mpl-arrow">→</div>
   </a>
 
   <!-- 추천영상 -->
