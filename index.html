@@ -159,6 +159,16 @@
   .memory-ref { font-size: 11px; font-weight: 600; color: var(--gold); white-space: nowrap; min-width: 70px; padding-top: 1px; }
   .memory-text { font-size: 14px; color: var(--navy); line-height: 1.8; }
 
+  .memory-practice-link {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 12px; padding: 13px 16px;
+    background: var(--navy); color: #fff; text-decoration: none;
+    border-radius: 10px; font-size: 14px; font-weight: 600;
+    border: 1px solid var(--gold);
+  }
+  .memory-practice-link:hover { background: var(--navy-mid); }
+  .memory-practice-link span { color: var(--gold-light); }
+
   /* 연대기 성경읽기 */
   .bible-reading-card {
     background: var(--white);
@@ -445,6 +455,9 @@
   <div class="bulletin-list" id="memoryList">
     <div class="status"><div class="spinner"></div>암송구절을 불러오는 중…</div>
   </div>
+  <a class="memory-practice-link" href="https://kaporas.github.io/bible-memory/" target="_blank" rel="noopener">
+    📖 성경 암송 연습·채점 <span>바로가기 →</span>
+  </a>
 
   <!-- 추천영상 -->
   <div id="featuredSection" style="display:none; margin-top:40px;">
