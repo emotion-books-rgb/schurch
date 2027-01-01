@@ -8,10 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --navy: #1A2744; --navy-deep: #0F1A30; --navy-mid: #243459;
-  --gold: #C8A86B; --gold-light: #E2C98A;
-  --cream: #F5F0E8; --text-main: #1A2744; --text-sub: #5a6a8a;
-  --border: #E2DDD5; --white: #fff;
+  --navy: #5A3B2A; --navy-deep: #3A261B; --navy-mid: #4A3024;
+  --gold: #C98A3E; --gold-light: #F0C27A;
+  --cream: #FBF4E8; --text-main: #3A261B; --text-sub: #7A6250;
+  --border: #EADBC4; --white: #fff;
   --green: #2d7a4f; --red: #c0392b;
   --bg: #f0ede8;
 }
@@ -25,7 +25,7 @@ body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: va
 }
 .login-box {
   background: #fff; border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(26,39,68,.15);
+  box-shadow: 0 8px 32px rgba(58,38,27,.15);
   padding: 48px 40px; width: 100%; max-width: 380px; text-align: center;
 }
 .login-logo {
@@ -708,7 +708,7 @@ async function loadMemory() {
   const wkBadge = r => {
     const diff = Math.round((wkOf(r) - thisWk) / (7 * 86400000));
     return diff === 0 ? '<span class="badge badge-current">이번 주</span>'
-         : diff === 1 ? '<span class="badge badge-current" style="background:#e8eefc;color:#1A2744">다음 주</span>'
+         : diff === 1 ? '<span class="badge badge-current" style="background:#e8eefc;color:#3A261B">다음 주</span>'
          : diff > 1 ? '<span class="badge" style="background:#f2f2f2;color:#888">예정</span>' : '';
   };
   el.innerHTML = `
